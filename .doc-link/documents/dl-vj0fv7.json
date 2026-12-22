@@ -1,0 +1,156 @@
+{
+  "applied_hash": "a67824969391bd87e4572816dbe8ea1b66499f438cc409760407c72c2a25fad2",
+  "content_hash": "",
+  "doc_link_id": "dl-vj0fv7",
+  "keywords": [],
+  "last_check": {
+    "result": "success"
+  },
+  "path": "specs/log-reader/requirements/functions/FNC-105_session_search_spec.md",
+  "purpose": "",
+  "references": [
+    {
+      "check": {
+        "found_path": "specs/log-reader/glossary/GLS-001_log_reader_glossary.md",
+        "result": "match",
+        "scope": "specs/log-reader/glossary"
+      },
+      "kind": "document",
+      "position": 0,
+      "recorded_path": "../../glossary/GLS-001_log_reader_glossary.md",
+      "source_section_id": null,
+      "target_doc_id": "dl-1bvvqh",
+      "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "specs/log-reader/requirements/APP-002_log_reader_overview_spec.md",
+        "result": "match",
+        "scope": "specs/log-reader/requirements"
+      },
+      "kind": "section",
+      "position": 4,
+      "recorded_path": "../APP-002_log_reader_overview_spec.md#2-前提条件",
+      "source_section_id": null,
+      "target_doc_id": "dl-8n9m57",
+      "target_section_id": "dl-wny0bb"
+    },
+    {
+      "check": {
+        "found_path": "specs/log-reader/requirements/APP-002_log_reader_overview_spec.md",
+        "result": "match",
+        "scope": "specs/log-reader/requirements"
+      },
+      "kind": "section",
+      "position": 5,
+      "recorded_path": "../APP-002_log_reader_overview_spec.md#6-守ること",
+      "source_section_id": null,
+      "target_doc_id": "dl-8n9m57",
+      "target_section_id": "dl-4bpaqz"
+    },
+    {
+      "check": {
+        "found_path": "specs/log-reader/requirements/functions/FNC-106_session_overview_spec.md",
+        "result": "match",
+        "scope": "specs/log-reader/requirements/functions"
+      },
+      "kind": "document",
+      "position": 1,
+      "recorded_path": "FNC-106_session_overview_spec.md",
+      "source_section_id": null,
+      "target_doc_id": "dl-3s1f03",
+      "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "specs/log-reader/requirements/functions/FNC-107_scene_detail_spec.md",
+        "result": "match",
+        "scope": "specs/log-reader/requirements/functions"
+      },
+      "kind": "document",
+      "position": 2,
+      "recorded_path": "FNC-107_scene_detail_spec.md",
+      "source_section_id": null,
+      "target_doc_id": "dl-mjgkd5",
+      "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "specs/log-reader/requirements/functions/FNC-109_file_history_lookup_spec.md",
+        "result": "match",
+        "scope": "specs/log-reader/requirements/functions"
+      },
+      "kind": "document",
+      "position": 3,
+      "recorded_path": "FNC-109_file_history_lookup_spec.md",
+      "source_section_id": null,
+      "target_doc_id": "dl-71xdnp",
+      "target_section_id": null
+    }
+  ],
+  "sections": [
+    {
+      "content_hash": "41190f2ef34f9951c8da4fbb9512455eeab7ecf738b479a2684efe7839673b98",
+      "heading": "4. ビジネスルール",
+      "position": 8,
+      "section_id": "dl-tjp69f"
+    },
+    {
+      "content_hash": "9287932bfead0959928b9da6ad31018aadd9f19f179c05b5225d1fa66d2b596f",
+      "heading": "FNC-105 セッションを探す 要件定義書",
+      "position": 0,
+      "section_id": "dl-b9g3rz"
+    },
+    {
+      "content_hash": "96f64cb11cc404cbe75edc5def0d5fe176fa9aeadb710b508aa8a136c79b95e9",
+      "heading": "3.3 得られる結果",
+      "position": 7,
+      "section_id": "dl-fa3kgw"
+    },
+    {
+      "content_hash": "9aa77fa1e1a5fd5d38d8cb92e82c85195ba92ff6d9b6cb51830b0dcb456a54fc",
+      "heading": "5. 制約事項",
+      "position": 9,
+      "section_id": "dl-yfwr4m"
+    },
+    {
+      "content_hash": "ba3a3f4b19ab3859f6626607c00416e0afa9d2359869a2e817e2a9669d4eeed9",
+      "heading": "2. ユースケース",
+      "position": 3,
+      "section_id": "dl-mcpg31"
+    },
+    {
+      "content_hash": "be0c046814953fdf94bfa51bb3e1b028ce7c7a9df45362b78920ee98c217bfc3",
+      "heading": "3.2 キーワードの検索対象",
+      "position": 6,
+      "section_id": "dl-sx49w4"
+    },
+    {
+      "content_hash": "cfef73b364a5f8a09fc3155ccd99ab0cbb609db1aaec50e1ea453b52323fe0dc",
+      "heading": "メタデータ",
+      "position": 1,
+      "section_id": "dl-nbq0f2"
+    },
+    {
+      "content_hash": "d6f4036dbfa3df9b9327927f168dcdfb6a0443237f43b00d0f9b0e83a95941e8",
+      "heading": "3. 機能の振る舞い",
+      "position": 4,
+      "section_id": "dl-xhpvns"
+    },
+    {
+      "content_hash": "f4f7d8b234e745440738905b53af2e97aabad33e710ac218fd2d3580714d3e3d",
+      "heading": "1. 機能概要",
+      "position": 2,
+      "section_id": "dl-x1cbk0"
+    },
+    {
+      "content_hash": "f5bf22f43bf9012beb2044ff1cec34035fdcb8271f3d17579d44c36bb5d040b6",
+      "heading": "3.1 指定できる条件",
+      "position": 5,
+      "section_id": "dl-am5t6w"
+    }
+  ],
+  "summary": [],
+  "tasks": [],
+  "title": "FNC-105 セッションを探す 要件定義書"
+}

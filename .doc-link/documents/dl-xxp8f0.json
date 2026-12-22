@@ -1,0 +1,230 @@
+{
+  "applied_hash": "6266db8c3a0b9137f55870775c62c97df325161725ef65ae97ffa595cae261d0",
+  "content_hash": "",
+  "doc_link_id": "dl-xxp8f0",
+  "keywords": [],
+  "last_check": {
+    "result": "success"
+  },
+  "path": "specs/log-reader/design/DES-106_log_reader_basic_design.md",
+  "purpose": "",
+  "references": [
+    {
+      "check": {
+        "found_path": "specs/log-reader/glossary/GLS-001_log_reader_glossary.md",
+        "result": "match",
+        "scope": "specs/log-reader/glossary"
+      },
+      "kind": "document",
+      "position": 0,
+      "recorded_path": "../glossary/GLS-001_log_reader_glossary.md",
+      "source_section_id": null,
+      "target_doc_id": "dl-1bvvqh",
+      "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "specs/log-reader/requirements/APP-002_log_reader_overview_spec.md",
+        "result": "match",
+        "scope": "specs/log-reader/requirements"
+      },
+      "kind": "document",
+      "position": 1,
+      "recorded_path": "../requirements/APP-002_log_reader_overview_spec.md",
+      "source_section_id": null,
+      "target_doc_id": "dl-8n9m57",
+      "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "specs/log-reader/requirements/APP-002_log_reader_overview_spec.md",
+        "result": "match",
+        "scope": "specs/log-reader/requirements"
+      },
+      "kind": "section",
+      "position": 4,
+      "recorded_path": "../requirements/APP-002_log_reader_overview_spec.md#6-守ること",
+      "source_section_id": null,
+      "target_doc_id": "dl-8n9m57",
+      "target_section_id": "dl-4bpaqz"
+    },
+    {
+      "check": {
+        "found_path": "specs/log-reader/requirements/APP-002_log_reader_overview_spec.md",
+        "result": "match",
+        "scope": "specs/log-reader/requirements"
+      },
+      "kind": "section",
+      "position": 5,
+      "recorded_path": "../requirements/APP-002_log_reader_overview_spec.md#7-非機能要件",
+      "source_section_id": null,
+      "target_doc_id": "dl-8n9m57",
+      "target_section_id": "dl-51f5dj"
+    },
+    {
+      "check": {
+        "found_path": "specs/log-reader/requirements/functions/FNC-105_session_search_spec.md",
+        "result": "match",
+        "scope": "specs/log-reader/requirements/functions"
+      },
+      "kind": "document",
+      "position": 2,
+      "recorded_path": "../requirements/functions/FNC-105_session_search_spec.md",
+      "source_section_id": null,
+      "target_doc_id": "dl-vj0fv7",
+      "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "specs/log-reader/requirements/functions/FNC-109_file_history_lookup_spec.md",
+        "result": "match",
+        "scope": "specs/log-reader/requirements/functions"
+      },
+      "kind": "document",
+      "position": 3,
+      "recorded_path": "../requirements/functions/FNC-109_file_history_lookup_spec.md",
+      "source_section_id": null,
+      "target_doc_id": "dl-71xdnp",
+      "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "specs/shared/CLAUDE_CODE_LOG_SPEC.md",
+        "result": "match",
+        "scope": "specs/shared"
+      },
+      "kind": "section",
+      "position": 6,
+      "recorded_path": "../../shared/CLAUDE_CODE_LOG_SPEC.md#9-秘密情報個人情報-mandatory",
+      "source_section_id": null,
+      "target_doc_id": "dl-q6myca",
+      "target_section_id": "dl-vy77mk"
+    },
+    {
+      "check": {
+        "found_path": "specs/shared/CLAUDE_CODE_LOG_SPEC.md",
+        "result": "match",
+        "scope": "specs/shared"
+      },
+      "kind": "section",
+      "position": 7,
+      "recorded_path": "../../shared/CLAUDE_CODE_LOG_SPEC.md#512-人間の入力の見分け方",
+      "source_section_id": null,
+      "target_doc_id": "dl-q6myca",
+      "target_section_id": "dl-f2xn12"
+    }
+  ],
+  "sections": [
+    {
+      "content_hash": "0ad78dc6511a264efbed05063fcb44fee8de20cb4026938197a78d7ecf4874bb",
+      "heading": "5.3 セッションを探す",
+      "position": 8,
+      "section_id": "dl-1sjahr"
+    },
+    {
+      "content_hash": "27f4aaaa58ebab62080d36b02cbd4abf4eb2b04f96078ba9b0892b0f70e982dd",
+      "heading": "5.2 セッションを組み立てる（共通）",
+      "position": 7,
+      "section_id": "dl-cfv559"
+    },
+    {
+      "content_hash": "2a413bc41df0cc935450b2cdad9b0987fcda8fee130bf22959a77e77c4db7ce7",
+      "heading": "4. クラス図",
+      "position": 4,
+      "section_id": "dl-83rpzn"
+    },
+    {
+      "content_hash": "43b65f6ee368a8bcdf997df54f293782124afa866d39b17af51789b57c24bbe6",
+      "heading": "7. モジュール表",
+      "position": 16,
+      "section_id": "dl-nttdhc"
+    },
+    {
+      "content_hash": "4927f19c9c5d91b2e4f20b7bf5e821db8bf3e593a56f2f5a4aec1d3297c64b6e",
+      "heading": "5.6 ツール呼び出し却下記録とツール呼び出し実行エラー記録を抽出する",
+      "position": 11,
+      "section_id": "dl-fbxn24"
+    },
+    {
+      "content_hash": "4d9c7b339cf8ec4198aad7b6b1316c5aa45f668550a81606035825df91de8f3a",
+      "heading": "5.7 ファイルから逆引きする",
+      "position": 12,
+      "section_id": "dl-bww261"
+    },
+    {
+      "content_hash": "4ffa80e2e8490a200d8228fffac452041aa08eaed1b0b65c54b1be672d8c1f7c",
+      "heading": "5.1 読む対象を決める（共通）",
+      "position": 6,
+      "section_id": "dl-1hxvfj"
+    },
+    {
+      "content_hash": "56278e1d63d81e4570e158597f61a5b1f2943d8d22eec5b3435e24aa6c1995d5",
+      "heading": "3. クラス定義",
+      "position": 3,
+      "section_id": "dl-0kbrka"
+    },
+    {
+      "content_hash": "5d825183c922f55da627fd10d741c7a15b34b76384e452b561e5813d0484463a",
+      "heading": "DES-106 log-reader 基本設計",
+      "position": 0,
+      "section_id": "dl-qb395d"
+    },
+    {
+      "content_hash": "7d74334875da2b537e6d5402eca3744a775ad1c7bf499a71164520a4efe70d94",
+      "heading": "5.4 セッションの全体を見る",
+      "position": 9,
+      "section_id": "dl-x8e7rj"
+    },
+    {
+      "content_hash": "8eb91348ff5c6d5b9794fe99bb50f9aab4c93f91a8b90fda8ccc179faec548c2",
+      "heading": "8. 入力への質問",
+      "position": 17,
+      "section_id": "dl-8n1xka"
+    },
+    {
+      "content_hash": "adbb0dedd542e1e76b3e1159c6cd6e16f3a92605c7d2c7045a329af6fa4b6660",
+      "heading": "2. シナリオ表",
+      "position": 2,
+      "section_id": "dl-8gmed2"
+    },
+    {
+      "content_hash": "af4dfa9f5f42bf98f88c43d0e4c17cd6972cd366c5f9c050804c33b14618bd1c",
+      "heading": "5. シーケンス図",
+      "position": 5,
+      "section_id": "dl-q4neqs"
+    },
+    {
+      "content_hash": "bf8b3e3672e57c9a1456bf3c355a4dddbbab80afac9bf5d05ac40ee5c18877eb",
+      "heading": "1. この文書の範囲",
+      "position": 1,
+      "section_id": "dl-51j7zh"
+    },
+    {
+      "content_hash": "da7a1e7018e24bd457c18d95f832b9531e304a1584afe998eaeb3458b70472d2",
+      "heading": "5.9 Subagent に調査を任せる",
+      "position": 14,
+      "section_id": "dl-q81s0t"
+    },
+    {
+      "content_hash": "f326f0be8f59f0adb97c7884de243241c486b4890ee42c021738108c23bf5041",
+      "heading": "5.5 起点区切りの作業区間を詳しく見る",
+      "position": 10,
+      "section_id": "dl-h08pqy"
+    },
+    {
+      "content_hash": "f7a0118efaa94ebb7e2f4ad5c3bbb7b5e1b2465e464c8350406b01423101f81f",
+      "heading": "6. 共有データ定義",
+      "position": 15,
+      "section_id": "dl-t53ney"
+    },
+    {
+      "content_hash": "fa18e09aa9bb25b007a78f2e2fb556212ba07ee39911123baea31acac984b4a1",
+      "heading": "5.8 量を先に得る・続きを得る",
+      "position": 13,
+      "section_id": "dl-y3yzak"
+    }
+  ],
+  "summary": [],
+  "tasks": [],
+  "title": "DES-106 log-reader 基本設計"
+}

@@ -1,0 +1,155 @@
+{
+  "applied_hash": "2c899d1616db3aade2fb89a061a5f4dea6a8f9da8073bccd04ca25c0fd9700e9",
+  "content_hash": "",
+  "doc_link_id": "dl-tqwgve",
+  "keywords": [],
+  "last_check": {
+    "result": "success"
+  },
+  "path": "rules/core/review_criteria.md",
+  "purpose": "",
+  "references": [],
+  "sections": [
+    {
+      "content_hash": "087d5ad14aa359a4e02b9c974071e8f4775149fb8edf616108b2c5f79af7bae0",
+      "heading": "3. 計画書レビュー観点",
+      "position": 11,
+      "section_id": "dl-rdxh70"
+    },
+    {
+      "content_hash": "0b8ca81185ee9e1c797adf5e26c5f3928090e6aca64bcfe4d9b520ae7e998ba0",
+      "heading": "🟢改善",
+      "position": 22,
+      "section_id": "dl-z2hnqs"
+    },
+    {
+      "content_hash": "24a4f6b38c249b20323601f037a3fed614f19637f21c52fe81c5b32aee6e3455",
+      "heading": "🟢改善",
+      "position": 10,
+      "section_id": "dl-f76kpf"
+    },
+    {
+      "content_hash": "25ad675f576c6822c7efef199fc8d7707e925b38b2c51ca7a8276fdab8c3fa8b",
+      "heading": "4. コードレビュー観点",
+      "position": 15,
+      "section_id": "dl-rb4353"
+    },
+    {
+      "content_hash": "3666998ba3f4470327bdef4f108be6fe4fc75c72c507cdbf1c4f8306f4ae6974",
+      "heading": "🟡品質",
+      "position": 21,
+      "section_id": "dl-jgcsk0"
+    },
+    {
+      "content_hash": "38e61f0b714b063d2038fa5348f71784473dd86af6a731e00d0e77dc0156035a",
+      "heading": "🔴致命的",
+      "position": 4,
+      "section_id": "dl-yhnexc"
+    },
+    {
+      "content_hash": "4353cea27f8d3ce10b0cc30507a3397d394b7731d8956d28534711011c664623",
+      "heading": "2. 設計書レビュー観点",
+      "position": 7,
+      "section_id": "dl-vkzagn"
+    },
+    {
+      "content_hash": "50b18a451ecd0a911f2fede6c8310c59bacce6b9368afd8a2dd4226cde6c2aa9",
+      "heading": "🟢改善",
+      "position": 6,
+      "section_id": "dl-wcd465"
+    },
+    {
+      "content_hash": "512f862f0debc3d8398667bd9d58e815f7448b74b0f1649080ddca7d57e8043b",
+      "heading": "レビュー観点定義",
+      "position": 0,
+      "section_id": "dl-mjjq08"
+    },
+    {
+      "content_hash": "55e686aec02ba9072b26a2627b361c1399714a758ac3455dca47d2b8f4bd7fb1",
+      "heading": "カテゴリ定義",
+      "position": 2,
+      "section_id": "dl-avk0a0"
+    },
+    {
+      "content_hash": "57f18d5a29a86a1e10bb1f5f2fe9016ee4c9fa4fe865d0a02b8f68b68d94b9cf",
+      "heading": "🟢改善",
+      "position": 18,
+      "section_id": "dl-r9s65w"
+    },
+    {
+      "content_hash": "71db1057012632c22e7c42d02319826d160c75c67389fee0f832bb73ea7a1651",
+      "heading": "🟡品質",
+      "position": 17,
+      "section_id": "dl-jg357d"
+    },
+    {
+      "content_hash": "86c93a55abd748eab907838e92b749c3b3c8b7deb4a2a0b2ece77574d1c3d304",
+      "heading": "🟡品質",
+      "position": 13,
+      "section_id": "dl-d958p8"
+    },
+    {
+      "content_hash": "8fb9e36c647e8d3ff0d2294ec33b127aa185106cc3e22d5dc8d41bff2d72201e",
+      "heading": "🔴致命的",
+      "position": 20,
+      "section_id": "dl-0rkjwx"
+    },
+    {
+      "content_hash": "91dbe642c9af4be370349f1ac1c5819dd408ae4e2ce7d3b9ac8f8b4dc77f1284",
+      "heading": "🔴致命的",
+      "position": 12,
+      "section_id": "dl-51yxmh"
+    },
+    {
+      "content_hash": "af7ab0a34acbd528ab405bb4829470872ab0618d2e4686d21fcc246d886b169f",
+      "heading": "🔴致命的",
+      "position": 16,
+      "section_id": "dl-4vbxk3"
+    },
+    {
+      "content_hash": "beb16abda1f512f70e7c70799ac7f577f485e285205901f6d3b0a9cf6d06519f",
+      "heading": "🟡品質",
+      "position": 9,
+      "section_id": "dl-vef53q"
+    },
+    {
+      "content_hash": "d300b25e462663b15217a1cd5d19eea491609312eaf2ee5fd589c99d40331ef8",
+      "heading": "共通ルール",
+      "position": 1,
+      "section_id": "dl-sr825c"
+    },
+    {
+      "content_hash": "d68c66d2d573b288cdfff232de30d0d456b39087095e32dff839f2a5cbc895fc",
+      "heading": "🔴致命的",
+      "position": 8,
+      "section_id": "dl-awscx1"
+    },
+    {
+      "content_hash": "d9ccd588a049376f1fbe1124c1406c7c9d6ec4b3d209f2122604c19e984532a4",
+      "heading": "🟡品質",
+      "position": 5,
+      "section_id": "dl-jpkkk5"
+    },
+    {
+      "content_hash": "e99043e84caf00e0f2355b18d75626ea3e6621a31da3c6ed606035f8866f1171",
+      "heading": "1. 要件定義書レビュー観点",
+      "position": 3,
+      "section_id": "dl-whm656"
+    },
+    {
+      "content_hash": "f65e3e67fb763663fc4c5c987e90e4abdc92cbb7a3bc245525b601558c80161c",
+      "heading": "🟢改善",
+      "position": 14,
+      "section_id": "dl-fkxzyv"
+    },
+    {
+      "content_hash": "fa2a7bb1a515b01b49af7dd63096124d367f43c983f9b9e4e0bfa93b2c539d78",
+      "heading": "5. 汎用文書レビュー観点",
+      "position": 19,
+      "section_id": "dl-2vab0m"
+    }
+  ],
+  "summary": [],
+  "tasks": [],
+  "title": "レビュー観点定義"
+}

@@ -1,0 +1,130 @@
+{
+  "applied_hash": "f1811a63180582039e9fd64855af281cc6d50fcfa129b6901daac3cb738dbb2b",
+  "content_hash": "",
+  "doc_link_id": "dl-a4b2yn",
+  "keywords": [],
+  "last_check": {
+    "result": "success"
+  },
+  "path": "specs/log-reader/requirements/functions/FNC-108_denial_error_extraction_spec.md",
+  "purpose": "",
+  "references": [
+    {
+      "check": {
+        "found_path": "specs/log-reader/glossary/GLS-001_log_reader_glossary.md",
+        "result": "match",
+        "scope": "specs/log-reader/glossary"
+      },
+      "kind": "document",
+      "position": 0,
+      "recorded_path": "../../glossary/GLS-001_log_reader_glossary.md",
+      "source_section_id": null,
+      "target_doc_id": "dl-1bvvqh",
+      "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "specs/log-reader/requirements/APP-002_log_reader_overview_spec.md",
+        "result": "match",
+        "scope": "specs/log-reader/requirements"
+      },
+      "kind": "section",
+      "position": 2,
+      "recorded_path": "../APP-002_log_reader_overview_spec.md#2-前提条件",
+      "source_section_id": null,
+      "target_doc_id": "dl-8n9m57",
+      "target_section_id": "dl-wny0bb"
+    },
+    {
+      "check": {
+        "found_path": "specs/log-reader/requirements/APP-002_log_reader_overview_spec.md",
+        "result": "match",
+        "scope": "specs/log-reader/requirements"
+      },
+      "kind": "section",
+      "position": 3,
+      "recorded_path": "../APP-002_log_reader_overview_spec.md#6-守ること",
+      "source_section_id": null,
+      "target_doc_id": "dl-8n9m57",
+      "target_section_id": "dl-4bpaqz"
+    },
+    {
+      "check": {
+        "found_path": "specs/log-reader/requirements/functions/FNC-107_scene_detail_spec.md",
+        "result": "match",
+        "scope": "specs/log-reader/requirements/functions"
+      },
+      "kind": "document",
+      "position": 1,
+      "recorded_path": "FNC-107_scene_detail_spec.md",
+      "source_section_id": null,
+      "target_doc_id": "dl-mjgkd5",
+      "target_section_id": null
+    }
+  ],
+  "sections": [
+    {
+      "content_hash": "19ad74f318c87883949748fc4f240c4fcc0d19a2a6578f2ed5f3644b00c02b65",
+      "heading": "3.1 指定できる条件",
+      "position": 5,
+      "section_id": "dl-4z32bx"
+    },
+    {
+      "content_hash": "1d1643473ea9c2d829ee7e1c97cdd2826862aa854afd28160f1aaba5b923ec12",
+      "heading": "3. 機能の振る舞い",
+      "position": 4,
+      "section_id": "dl-0are8z"
+    },
+    {
+      "content_hash": "2b4981641b74bb87d57013ce0197e81b52943fed12d142f136a1bf1554e3775d",
+      "heading": "メタデータ",
+      "position": 1,
+      "section_id": "dl-y1m4cm"
+    },
+    {
+      "content_hash": "695f606168ae05b915f80d53b440ade4ea0a566efd12d8087cab00d26e6e0c85",
+      "heading": "FNC-108 ツール呼び出し却下記録とツール呼び出し実行エラー記録を抽出する 要件定義書",
+      "position": 0,
+      "section_id": "dl-9ek8hv"
+    },
+    {
+      "content_hash": "8946b630b2fcf15bf25ee0f852feb1d4d21056ab1fd4cc209c8c07d15afa58fb",
+      "heading": "5. 制約事項",
+      "position": 8,
+      "section_id": "dl-qxs086"
+    },
+    {
+      "content_hash": "965a7939b33599d91c5f92f521c278212d3bbe3f5d3d0f909e3926e21ecb370b",
+      "heading": "3.2 得られる結果",
+      "position": 6,
+      "section_id": "dl-exthaf"
+    },
+    {
+      "content_hash": "9ba3dbbda7787ab79f88fa17b9dca4c929bf375837b9f483fc09907b6e977794",
+      "heading": "2. ユースケース",
+      "position": 3,
+      "section_id": "dl-gf2sv6"
+    },
+    {
+      "content_hash": "b5a3f05b2657d8881e690d4f091e9c5eafca2fcc1de4d70cd0cd7e499adf9cef",
+      "heading": "未確定事項",
+      "position": 9,
+      "section_id": "dl-0tj6aw"
+    },
+    {
+      "content_hash": "cec007b1cc549af8203c42958cace1e0beec992d12538f0eb697251f9d3cfe7b",
+      "heading": "1. 機能概要",
+      "position": 2,
+      "section_id": "dl-gb8twt"
+    },
+    {
+      "content_hash": "eb27caad4d69967559de2e7601de8fb1b899d872040fd0ebc0e43f169903796e",
+      "heading": "4. ビジネスルール",
+      "position": 7,
+      "section_id": "dl-1tcv0s"
+    }
+  ],
+  "summary": [],
+  "tasks": [],
+  "title": "FNC-108 却下とエラーを抽出する 要件定義書"
+}

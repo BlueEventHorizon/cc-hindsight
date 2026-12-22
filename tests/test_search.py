@@ -1,0 +1,137 @@
+"""セッション検索係（search.py）のテスト。DES-107 §3.2・§4.2・§7.1・§8.3。
+
+Created by k2moons
+"""
+
+import os
+import unittest
+
+import logfixture  # noqa: F401
+from logfixture import SyntheticLog, TempDir, ConfigDir, run_cli
+
+
+class InRepo:
+    """作業ディレクトリを一時的に変える（今のリポジトリ別ログを決めるため）。"""
+
+    def __init__(self, path):
+        self.path = path
+
+    def __enter__(self):
+        self.saved = os.getcwd()
+        os.chdir(self.path)
+
+    def __exit__(self, *exc):
+        os.chdir(self.saved)
+
+
+def session(cwd, sid, start, prompt, response="", **extra):
+    log = SyntheticLog(session_id=sid, cwd=cwd, start=start)
+    log.user(prompt, promptSource="typed")
+    if response:
+        log.assistant_text(response)
+    return log
+
+
+class TestSearch(unittest.TestCase):
+    def setUp(self):
+        self._td = TempDir()
+        self.dir = os.path.realpath(self._td.__enter__())
+        self.repo = os.path.join(self.dir, "repo")
+        os.makedirs(self.repo)
+        self.cfg = ConfigDir(os.path.join(self.dir, "cfg")).__enter__()
+
+    def tearDown(self):
+        self.cfg.__exit__()
+        self._td.__exit__()
+
+    def search(self, *argv):
+        with InRepo(self.repo):
+            return run_cli("search", *argv)
+
+    def test_words_case_title_compact_subagent(self):
+        a = session(self.repo, "aaaaaaaa-1", "2026-12-01T10:00:00.000Z", "Doc-Link を直す", "索引を作り直した")
+        b = session(self.repo, "bbbbbbbb-2", "2026-12-02T10:00:00.000Z", "doc-link の話")
+        b.user("別の作業区間", promptSource="typed")
+        b.assistant_text("索引")  # 語が別々の作業区間にあるだけでは一致しない
+        c = session(self.repo, "cccccccc-3", "2026-12-03T10:00:00.000Z", "依頼")
+        c.raw({"type": "custom-title", "customTitle": "DOC-LINK 索引の整理", "sessionId": "cccccccc-3"})
+        d = session(self.repo, "dddddddd-4", "2026-12-04T10:00:00.000Z", "依頼")
+        d.user("compact の要約: doc-link の索引", isCompactSummary=True)
+        e = session(self.repo, "eeeeeeee-5", "2026-12-05T10:00:00.000Z", "依頼")
+        for log in (a, b, c, d, e):
+            self.cfg.add_session("p", log)
+        tid = e.tool_use("Agent", {"subagent_type": "Explore", "description": "x"})
+        e.tool_result(tid, "done")
+        self.cfg.add_session("p", e)
+        sub = SyntheticLog(session_id="eeeeeeee-5")
+        sub.user("指示")
+        sub.assistant_text("doc-link の索引を調べた")
+        self.cfg.add_subagent("p", "eeeeeeee-5", "s1", sub, meta={"toolUseId": tid})
+        code, _, data = self.search("--keyword", "DOC-link 索引")
+        self.assertEqual(code, 0)
+        found = {i["session_id"]: i for i in data["items"]}
+        self.assertEqual(set(found), {"aaaaaaaa-1", "cccccccc-3", "dddddddd-4", "eeeeeeee-5"})
+        self.assertEqual([i["session_id"] for i in data["items"]],
+                         ["eeeeeeee-5", "dddddddd-4", "cccccccc-3", "aaaaaaaa-1"])
+        self.assertTrue(found["cccccccc-3"]["title_matched"])
+        self.assertEqual(found["dddddddd-4"]["matched_sections"][0]["source"], "compact_summary")
+        self.assertEqual(found["eeeeeeee-5"]["matched_sections"][0]["source"], "subagent")
+        self.assertEqual(found["aaaaaaaa-1"]["matched_sections"][0]["source"], "prompt")
+        self.assertIn("Doc-Link", found["aaaaaaaa-1"]["matched_sections"][0]["excerpt"])
+        self.assertEqual(data["conditions"]["repo_log"], self.repo)
+
+    def test_include_tools(self):
+        log = session(self.repo, "aaaaaaaa-1", "2026-12-01T10:00:00.000Z", "依頼")
+        tid = log.tool_use("Bash", {"command": "grep needle-word"})
+        log.tool_result(tid, "結果")
+        self.cfg.add_session("p", log)
+        _, _, without = self.search("--keyword", "needle-word")
+        _, _, with_tools = self.search("--keyword", "needle-word", "--include-tools")
+        self.assertEqual(without["items"], [])
+        self.assertEqual(with_tools["items"][0]["matched_sections"][0]["source"], "tool")
+
+    def test_no_keyword_and_period_and_repo_scope(self):
+        self.cfg.add_session("p", session(self.repo, "aaaaaaaa-1", "2026-11-01T10:00:00.000Z", "古い"))
+        self.cfg.add_session("p", session(self.repo, "bbbbbbbb-2", "2026-12-10T10:00:00.000Z", "新しい"))
+        other = os.path.join(self.dir, "other")
+        self.cfg.add_session("q", session(other, "cccccccc-3", "2026-12-10T10:00:00.000Z", "別のリポジトリ"))
+        _, _, data = self.search()
+        self.assertEqual([i["session_id"] for i in data["items"]], ["bbbbbbbb-2", "aaaaaaaa-1"])
+        self.assertNotIn("matched_sections", data["items"][0])
+        _, _, data = self.search("--since", "2026-12-01")
+        self.assertEqual([i["session_id"] for i in data["items"]], ["bbbbbbbb-2"])
+        _, _, data = self.search("--all-repos")
+        self.assertEqual(len(data["items"]), 3)
+
+    def test_cursor_ignores_later_records(self):
+        logs = []
+        for n in range(80):
+            log = session(self.repo, "%08d-0000" % n, "2026-12-01T%02d:%02d:00.000Z" % (n // 60, n % 60),
+                          "依頼 " + "あ" * 300)
+            self.cfg.add_session("p", log)
+            logs.append(log)
+        code, _, first = self.search()
+        self.assertTrue(first["next_cursor"])
+        returned = [i["session_id"] for i in first["items"]]
+        # まだ返していない古いセッションと、返し終えたセッションに追記する
+        late = logs[0]
+        late.raw({"type": "user", "uuid": "late", "timestamp": "2099-01-01T00:00:00.000Z", "sessionId": late.session_id,
+                  "cwd": self.repo, "promptSource": "typed", "message": {"content": "後の依頼"}})
+        self.cfg.add_session("p", late)
+        done = logs[-1]
+        done.raw({"type": "user", "uuid": "late2", "timestamp": "2099-01-01T00:00:00.000Z",
+                  "sessionId": done.session_id, "cwd": self.repo, "promptSource": "typed",
+                  "message": {"content": "後の依頼"}})
+        self.cfg.add_session("p", done)
+        cursor = first["next_cursor"]
+        while cursor:
+            code, _, page = self.search("--cursor", cursor)
+            self.assertEqual(code, 0)
+            returned.extend(i["session_id"] for i in page["items"])
+            cursor = page["next_cursor"]
+        self.assertEqual(len(returned), 80)
+        self.assertEqual(len(set(returned)), 80)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,137 @@
+{
+  "applied_hash": "482e687b2fc24edff227eaeeeea429f3c4f84a3f0055bbb2653c53a63bc8dbd6",
+  "content_hash": "",
+  "doc_link_id": "dl-3s1f03",
+  "keywords": [],
+  "last_check": {
+    "result": "success"
+  },
+  "path": "specs/log-reader/requirements/functions/FNC-106_session_overview_spec.md",
+  "purpose": "",
+  "references": [
+    {
+      "check": {
+        "found_path": "specs/log-reader/glossary/GLS-001_log_reader_glossary.md",
+        "result": "match",
+        "scope": "specs/log-reader/glossary"
+      },
+      "kind": "document",
+      "position": 0,
+      "recorded_path": "../../glossary/GLS-001_log_reader_glossary.md",
+      "source_section_id": null,
+      "target_doc_id": "dl-1bvvqh",
+      "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "specs/log-reader/requirements/APP-002_log_reader_overview_spec.md",
+        "result": "match",
+        "scope": "specs/log-reader/requirements"
+      },
+      "kind": "section",
+      "position": 3,
+      "recorded_path": "../APP-002_log_reader_overview_spec.md#2-前提条件",
+      "source_section_id": null,
+      "target_doc_id": "dl-8n9m57",
+      "target_section_id": "dl-wny0bb"
+    },
+    {
+      "check": {
+        "found_path": "specs/log-reader/requirements/APP-002_log_reader_overview_spec.md",
+        "result": "match",
+        "scope": "specs/log-reader/requirements"
+      },
+      "kind": "section",
+      "position": 4,
+      "recorded_path": "../APP-002_log_reader_overview_spec.md#6-守ること",
+      "source_section_id": null,
+      "target_doc_id": "dl-8n9m57",
+      "target_section_id": "dl-4bpaqz"
+    },
+    {
+      "check": {
+        "found_path": "specs/log-reader/requirements/functions/FNC-105_session_search_spec.md",
+        "result": "match",
+        "scope": "specs/log-reader/requirements/functions"
+      },
+      "kind": "document",
+      "position": 1,
+      "recorded_path": "FNC-105_session_search_spec.md",
+      "source_section_id": null,
+      "target_doc_id": "dl-vj0fv7",
+      "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "specs/log-reader/requirements/functions/FNC-107_scene_detail_spec.md",
+        "result": "match",
+        "scope": "specs/log-reader/requirements/functions"
+      },
+      "kind": "document",
+      "position": 2,
+      "recorded_path": "FNC-107_scene_detail_spec.md",
+      "source_section_id": null,
+      "target_doc_id": "dl-mjgkd5",
+      "target_section_id": null
+    }
+  ],
+  "sections": [
+    {
+      "content_hash": "2697697559ea08b50d00a9d14fd6953c19b78a0293e4b2c0a89990d69365ec65",
+      "heading": "4. ビジネスルール",
+      "position": 7,
+      "section_id": "dl-wf34hn"
+    },
+    {
+      "content_hash": "2cdab7b7766d88a136e65426c62c237b407fcb6b3058798c2abb8c08eb07efbb",
+      "heading": "FNC-106 セッションの全体を見る 要件定義書",
+      "position": 0,
+      "section_id": "dl-xbshx5"
+    },
+    {
+      "content_hash": "3ee8189f9c6ec6861c6b378cdf473106b7fb73172447d5ebec2ca9149b678a02",
+      "heading": "5. 制約事項",
+      "position": 8,
+      "section_id": "dl-qjwppn"
+    },
+    {
+      "content_hash": "55e3ce25136ef5e435cede594748207377b50ab35714c90513b10d6fe946e4b8",
+      "heading": "2. ユースケース",
+      "position": 3,
+      "section_id": "dl-0ce7pj"
+    },
+    {
+      "content_hash": "af2fb5770ae381dda0527ccfb53615e26d8950d5b0d5e60f472b71c4985c8177",
+      "heading": "メタデータ",
+      "position": 1,
+      "section_id": "dl-xdte31"
+    },
+    {
+      "content_hash": "d0b8f8d1f20e107d8af8a8575359871f1b84edba17d822fb2cf2f7a3444ee157",
+      "heading": "3.1 入力",
+      "position": 5,
+      "section_id": "dl-t0fcws"
+    },
+    {
+      "content_hash": "e5e3895713bf0934df95ea01048dc83724fd7fe06b33d8c63149e395db53756f",
+      "heading": "3.2 得られる結果",
+      "position": 6,
+      "section_id": "dl-et400r"
+    },
+    {
+      "content_hash": "f3462e52e8abdeac19aa2f5d22e95ae8856208f2c4ab6c84bb0ab782d6891ed5",
+      "heading": "1. 機能概要",
+      "position": 2,
+      "section_id": "dl-0qh592"
+    },
+    {
+      "content_hash": "f99297680c6b48b56d9842d5cf0f97f1fa2aade3c96395ea6677fa8ab3271a83",
+      "heading": "3. 機能の振る舞い",
+      "position": 4,
+      "section_id": "dl-fazanr"
+    }
+  ],
+  "summary": [],
+  "tasks": [],
+  "title": "FNC-106 セッションの全体を見る 要件定義書"
+}

@@ -1,0 +1,125 @@
+{
+  "applied_hash": "86600f8e2153637633e1599b84774d07d91cc516cc5220b907d289cb25caefcc",
+  "content_hash": "",
+  "doc_link_id": "dl-es8jpg",
+  "keywords": [],
+  "last_check": {
+    "result": "success"
+  },
+  "path": "rules/core/project_rule.md",
+  "purpose": "",
+  "references": [],
+  "sections": [
+    {
+      "content_hash": "08b675fd0b77a01d009ae53e40a159fe48b623e706dad55268732f1a957491a3",
+      "heading": "1.2 コメント記述",
+      "position": 3,
+      "section_id": "dl-5jqs91"
+    },
+    {
+      "content_hash": "2a2968b1d7fabdcb237daafd04e493c8990e4fd6d61d9c2a70c365eff7233ee8",
+      "heading": "3. 開発の前提条件",
+      "position": 8,
+      "section_id": "dl-say4wq"
+    },
+    {
+      "content_hash": "31a8826f159b4d5cedd2e97a396d5be5eb5d58493a1eb7b018f32217afaf6fc4",
+      "heading": "3.1 開発ルール",
+      "position": 9,
+      "section_id": "dl-77vxks"
+    },
+    {
+      "content_hash": "38e5ae066d928d13506d8de4eaa5ca915e9251dfcaa96226e3d966afe5a60994",
+      "heading": "2.3 用語の命名 [MANDATORY]",
+      "position": 7,
+      "section_id": "dl-09yj32"
+    },
+    {
+      "content_hash": "3b7e27aa16c1ae5250e579e48a7bf7a325ebdb9c5107c93a32b05233a8c0ec23",
+      "heading": "2.1 スタイルガイド",
+      "position": 5,
+      "section_id": "dl-ys345b"
+    },
+    {
+      "content_hash": "441a2de6e144d6a11fcd4f4f935884de721af8daeff5218854c4779fdb8a171c",
+      "heading": "2. 小さく試してから大きく展開する",
+      "position": 16,
+      "section_id": "dl-gefdfn"
+    },
+    {
+      "content_hash": "4ef335276765d6e8b4773d8bb8eb76b9059af86e8dd54825c12f90a795c5aa3c",
+      "heading": "人間の役割",
+      "position": 12,
+      "section_id": "dl-v7vca4"
+    },
+    {
+      "content_hash": "584a3ec5b179e63f4eabc4d693e72f782c111f07e45721296c95a06d375338d3",
+      "heading": "1. 言語ルール",
+      "position": 1,
+      "section_id": "dl-02hb76"
+    },
+    {
+      "content_hash": "621fc7d7bf6ab426ca14f106499261660594bbe960b2104a744262eb53fc9058",
+      "heading": "3. 品質を最優先する",
+      "position": 17,
+      "section_id": "dl-xcazhx"
+    },
+    {
+      "content_hash": "78c8b2278b39896c0b5301edce5f4876082ace1cf679cc5a85d5a4f91dae3310",
+      "heading": "1. 仕様を必ず最初に確認する",
+      "position": 15,
+      "section_id": "dl-gjv0zv"
+    },
+    {
+      "content_hash": "89074ad4f40e307c58a94a20ef40093389634d2afbb8c4740f28f881e7636761",
+      "heading": "2.2 ファイルヘッダー [MANDATORY]",
+      "position": 6,
+      "section_id": "dl-bw788z"
+    },
+    {
+      "content_hash": "a479be42f7666bf54caa6d895bc8addf25f4b693c54e9f609b7ff4fa1c65311c",
+      "heading": "3.2 優先順位 [MANDATORY]",
+      "position": 10,
+      "section_id": "dl-bwxt6j"
+    },
+    {
+      "content_hash": "b835681a69c8c7a6d676c9e8a8c861a5782540714906eb2f3487962d9f7bbddb",
+      "heading": "AI対話・開発ルール",
+      "position": 0,
+      "section_id": "dl-7pwd0t"
+    },
+    {
+      "content_hash": "bece37def0fe517acc635711beee23fee153aa223c24002110d5cd20cb39b88f",
+      "heading": "5. 開発時の基本原則",
+      "position": 14,
+      "section_id": "dl-55twgt"
+    },
+    {
+      "content_hash": "c7972667140ec7775827cb821a965bfa9c258cc8814ee6ad22ace1ad35ec351e",
+      "heading": "1.1 対話言語",
+      "position": 2,
+      "section_id": "dl-qaxc76"
+    },
+    {
+      "content_hash": "e54130bba9636ca6f17a79a47e1027cde8070d7362a213b2cedd71bde0905b9c",
+      "heading": "2. ドキュメント作成ルール",
+      "position": 4,
+      "section_id": "dl-g0m3yx"
+    },
+    {
+      "content_hash": "e5b6ac809cba71750598c3c0cc2bf338e7a411bf4fe4af5e6fb07cd3064b92c1",
+      "heading": "生成AIの役割",
+      "position": 13,
+      "section_id": "dl-pmjvh4"
+    },
+    {
+      "content_hash": "ff576b8f08c54cf61568a9cf013159e6eb7c58cd8b7e58a125d99b5e4ead2541",
+      "heading": "4. 開発の役割分担",
+      "position": 11,
+      "section_id": "dl-kvb5tk"
+    }
+  ],
+  "summary": [],
+  "tasks": [],
+  "title": "AI対話・開発ルール"
+}

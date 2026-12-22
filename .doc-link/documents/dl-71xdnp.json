@@ -1,0 +1,124 @@
+{
+  "applied_hash": "55fb7c7d55cd91c874967368a79f05dae5f42f5c233afc171a88c4178e0c274d",
+  "content_hash": "",
+  "doc_link_id": "dl-71xdnp",
+  "keywords": [],
+  "last_check": {
+    "result": "success"
+  },
+  "path": "specs/log-reader/requirements/functions/FNC-109_file_history_lookup_spec.md",
+  "purpose": "",
+  "references": [
+    {
+      "check": {
+        "found_path": "specs/log-reader/glossary/GLS-001_log_reader_glossary.md",
+        "result": "match",
+        "scope": "specs/log-reader/glossary"
+      },
+      "kind": "document",
+      "position": 0,
+      "recorded_path": "../../glossary/GLS-001_log_reader_glossary.md",
+      "source_section_id": null,
+      "target_doc_id": "dl-1bvvqh",
+      "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "specs/log-reader/requirements/APP-002_log_reader_overview_spec.md",
+        "result": "match",
+        "scope": "specs/log-reader/requirements"
+      },
+      "kind": "section",
+      "position": 2,
+      "recorded_path": "../APP-002_log_reader_overview_spec.md#2-前提条件",
+      "source_section_id": null,
+      "target_doc_id": "dl-8n9m57",
+      "target_section_id": "dl-wny0bb"
+    },
+    {
+      "check": {
+        "found_path": "specs/log-reader/requirements/APP-002_log_reader_overview_spec.md",
+        "result": "match",
+        "scope": "specs/log-reader/requirements"
+      },
+      "kind": "section",
+      "position": 3,
+      "recorded_path": "../APP-002_log_reader_overview_spec.md#6-守ること",
+      "source_section_id": null,
+      "target_doc_id": "dl-8n9m57",
+      "target_section_id": "dl-4bpaqz"
+    },
+    {
+      "check": {
+        "found_path": "specs/log-reader/requirements/functions/FNC-107_scene_detail_spec.md",
+        "result": "match",
+        "scope": "specs/log-reader/requirements/functions"
+      },
+      "kind": "document",
+      "position": 1,
+      "recorded_path": "FNC-107_scene_detail_spec.md",
+      "source_section_id": null,
+      "target_doc_id": "dl-mjgkd5",
+      "target_section_id": null
+    }
+  ],
+  "sections": [
+    {
+      "content_hash": "04896d2167effab47271443d3fd2affaee0196c9644238949521c74a3233c37f",
+      "heading": "メタデータ",
+      "position": 1,
+      "section_id": "dl-rzcym2"
+    },
+    {
+      "content_hash": "270f5ffb8005df436ef19d24a22970dcfa1dfa5d9baae3e0df73e267bdf04010",
+      "heading": "FNC-109 ファイルから逆引きする 要件定義書",
+      "position": 0,
+      "section_id": "dl-8bfc9f"
+    },
+    {
+      "content_hash": "65c6a410284636bb630875e127fcf42b800a8facc420c12686b546a9b872db76",
+      "heading": "1. 機能概要",
+      "position": 2,
+      "section_id": "dl-0vgwqb"
+    },
+    {
+      "content_hash": "a3506b3b055805bab688b4d48e698d9b68f5e30cf31193b1a00b0397bd93180a",
+      "heading": "3. 機能の振る舞い",
+      "position": 4,
+      "section_id": "dl-rah9cd"
+    },
+    {
+      "content_hash": "b4006d81005edc70c43932a0dc46c98251bd6c556374e397f0b582304396eec4",
+      "heading": "3.2 得られる結果",
+      "position": 6,
+      "section_id": "dl-g855yb"
+    },
+    {
+      "content_hash": "cd590e94c8c6d12361199fa9d11ef2bf43263b056b25e4cd2fc932590882cdb9",
+      "heading": "2. ユースケース",
+      "position": 3,
+      "section_id": "dl-f7f1tf"
+    },
+    {
+      "content_hash": "e181d5c9e30d3a6a3dc2abff0b9a5885857da12a8077f794b07b6c39adb7653d",
+      "heading": "3.1 指定できる条件",
+      "position": 5,
+      "section_id": "dl-vcsbz0"
+    },
+    {
+      "content_hash": "f79a957032bc8195d1097b35253cf4c1b9ecd279d14319a340e204135e6a1ca5",
+      "heading": "5. 制約事項",
+      "position": 8,
+      "section_id": "dl-5fswm1"
+    },
+    {
+      "content_hash": "fdbc00331db85ad103f46d7b782777935d799a6e83c4b8ad9750ddc70a2643de",
+      "heading": "4. ビジネスルール",
+      "position": 7,
+      "section_id": "dl-6wnk0v"
+    }
+  ],
+  "summary": [],
+  "tasks": [],
+  "title": "FNC-109 ファイルから逆引きする 要件定義書"
+}

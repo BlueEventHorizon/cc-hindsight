@@ -1,0 +1,224 @@
+{
+  "applied_hash": "be161fc229df8545b24685eb1568a1dcd0a269d93caa977c51840fe1ea8ff826",
+  "content_hash": "",
+  "doc_link_id": "dl-8n9m57",
+  "keywords": [],
+  "last_check": {
+    "result": "success"
+  },
+  "path": "specs/log-reader/requirements/APP-002_log_reader_overview_spec.md",
+  "purpose": "",
+  "references": [
+    {
+      "check": {
+        "found_path": "specs/log-reader/glossary/GLS-001_log_reader_glossary.md",
+        "result": "match",
+        "scope": "specs/log-reader/glossary"
+      },
+      "kind": "document",
+      "position": 0,
+      "recorded_path": "../glossary/GLS-001_log_reader_glossary.md",
+      "source_section_id": null,
+      "target_doc_id": "dl-1bvvqh",
+      "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "specs/log-reader/requirements/functions/FNC-105_session_search_spec.md",
+        "result": "match",
+        "scope": "specs/log-reader/requirements/functions"
+      },
+      "kind": "document",
+      "position": 2,
+      "recorded_path": "functions/FNC-105_session_search_spec.md",
+      "source_section_id": null,
+      "target_doc_id": "dl-vj0fv7",
+      "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "specs/log-reader/requirements/functions/FNC-106_session_overview_spec.md",
+        "result": "match",
+        "scope": "specs/log-reader/requirements/functions"
+      },
+      "kind": "document",
+      "position": 3,
+      "recorded_path": "functions/FNC-106_session_overview_spec.md",
+      "source_section_id": null,
+      "target_doc_id": "dl-3s1f03",
+      "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "specs/log-reader/requirements/functions/FNC-107_scene_detail_spec.md",
+        "result": "match",
+        "scope": "specs/log-reader/requirements/functions"
+      },
+      "kind": "document",
+      "position": 4,
+      "recorded_path": "functions/FNC-107_scene_detail_spec.md",
+      "source_section_id": null,
+      "target_doc_id": "dl-mjgkd5",
+      "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "specs/log-reader/requirements/functions/FNC-108_denial_error_extraction_spec.md",
+        "result": "match",
+        "scope": "specs/log-reader/requirements/functions"
+      },
+      "kind": "document",
+      "position": 5,
+      "recorded_path": "functions/FNC-108_denial_error_extraction_spec.md",
+      "source_section_id": null,
+      "target_doc_id": "dl-a4b2yn",
+      "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "specs/log-reader/requirements/functions/FNC-109_file_history_lookup_spec.md",
+        "result": "match",
+        "scope": "specs/log-reader/requirements/functions"
+      },
+      "kind": "document",
+      "position": 6,
+      "recorded_path": "functions/FNC-109_file_history_lookup_spec.md",
+      "source_section_id": null,
+      "target_doc_id": "dl-71xdnp",
+      "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "specs/shared/CLAUDE_CODE_LOG_SPEC.md",
+        "result": "match",
+        "scope": "specs/shared"
+      },
+      "kind": "document",
+      "position": 1,
+      "recorded_path": "../../shared/CLAUDE_CODE_LOG_SPEC.md",
+      "source_section_id": null,
+      "target_doc_id": "dl-q6myca",
+      "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "specs/shared/CLAUDE_CODE_LOG_SPEC.md",
+        "result": "match",
+        "scope": "specs/shared"
+      },
+      "kind": "section",
+      "position": 7,
+      "recorded_path": "../../shared/CLAUDE_CODE_LOG_SPEC.md#9-秘密情報個人情報-mandatory",
+      "source_section_id": null,
+      "target_doc_id": "dl-q6myca",
+      "target_section_id": "dl-vy77mk"
+    }
+  ],
+  "sections": [
+    {
+      "content_hash": "010611fae43782c5ac9f4d2494265374e58be3ff3730b029ef43a42cb3a14178",
+      "heading": "未確定事項",
+      "position": 16,
+      "section_id": "dl-y0f40m"
+    },
+    {
+      "content_hash": "1a1e62951bc0a66680747ce5b0598d9957cab5e6d87b0777e83e22e4e9f35641",
+      "heading": "3.3 含めないもの",
+      "position": 7,
+      "section_id": "dl-4kx8qx"
+    },
+    {
+      "content_hash": "227694365614bda609ec1029d089cdd4edea8e94b262201b9376ac8e553664a0",
+      "heading": "3.1 使う人と使い方",
+      "position": 5,
+      "section_id": "dl-nxnh1g"
+    },
+    {
+      "content_hash": "3000a72086dfe1a468bcf95b8b3ff7031a1cc9b51ac4bb8d38fd93c5cffbaaae",
+      "heading": "5. 主要シナリオ",
+      "position": 9,
+      "section_id": "dl-qk3tb1"
+    },
+    {
+      "content_hash": "3b50a435160535acdcc89d70f4fc5b8df0ba7bfdf23bc8d87455cb5c8208684e",
+      "heading": "3. 対象範囲",
+      "position": 4,
+      "section_id": "dl-6x4vrn"
+    },
+    {
+      "content_hash": "4a91ef842b5a59ec30efb90f5fc62f20a5a5bf22ae79cc19f3a2420c5ef391cb",
+      "heading": "5.2 失敗を繰り返さない",
+      "position": 11,
+      "section_id": "dl-7jghkp"
+    },
+    {
+      "content_hash": "572cdccf5af5a211368b48945407bc0bd9c1fa03e46ab5467b497cba718c79d1",
+      "heading": "1. 概要",
+      "position": 2,
+      "section_id": "dl-je6c03"
+    },
+    {
+      "content_hash": "76a8fccd74332d9688894f5710527396e862499903939c3071c6cd2d467bc9b9",
+      "heading": "5.3 ファイルの経緯を知る",
+      "position": 12,
+      "section_id": "dl-947n6n"
+    },
+    {
+      "content_hash": "85b0d6dfd0a2ab5ce96db9c302060f94804d3ac98f6ab970b258c702396b488d",
+      "heading": "3.2 含めるもの",
+      "position": 6,
+      "section_id": "dl-148rhs"
+    },
+    {
+      "content_hash": "9cb0585b420e2cb7e1795f23dbf5c26574218d5dfde96fabb93d3434ee0351f0",
+      "heading": "6. 守ること",
+      "position": 13,
+      "section_id": "dl-4bpaqz"
+    },
+    {
+      "content_hash": "9f81d74afb79b48cac757daa0ab310b543e072da71f0cca3305011559f3bb968",
+      "heading": "メタデータ",
+      "position": 1,
+      "section_id": "dl-mb9b7m"
+    },
+    {
+      "content_hash": "9ffaafa81fe7e45c7466371030cb73a0a82d7c437686fc6392f371585a056f3b",
+      "heading": "2. 前提条件",
+      "position": 3,
+      "section_id": "dl-wny0bb"
+    },
+    {
+      "content_hash": "b0e6135661ceab73117f81b49e71f0d0e3adc891e789de4df31441e25d12a71c",
+      "heading": "4. 主要機能",
+      "position": 8,
+      "section_id": "dl-ks2xsa"
+    },
+    {
+      "content_hash": "b126e0fb81988db6872bf328acd3f0138418ec6593d4595dc2e0d9e3be1efc08",
+      "heading": "APP-002 log-reader 全体概要 要件定義書",
+      "position": 0,
+      "section_id": "dl-e2r4az"
+    },
+    {
+      "content_hash": "b545c4ff42a9d87277b47598faf5b553e1130479c008d925b5d60ec3eca8f4a6",
+      "heading": "8. エラーケース",
+      "position": 15,
+      "section_id": "dl-sk2mvj"
+    },
+    {
+      "content_hash": "de76152687ce953ed1b9179360524ea67dba50b0ce4fc63a9e3a8398c9180cea",
+      "heading": "5.1 以前の実装を思い出す",
+      "position": 10,
+      "section_id": "dl-d3zx6m"
+    },
+    {
+      "content_hash": "efbafb8fd7abd50ea5861ccc665bd7a7f66262831c7449dbec8f0fc9682f5117",
+      "heading": "7. 非機能要件",
+      "position": 14,
+      "section_id": "dl-51f5dj"
+    }
+  ],
+  "summary": [],
+  "tasks": [],
+  "title": "APP-002 log-reader 全体概要 要件定義書"
+}

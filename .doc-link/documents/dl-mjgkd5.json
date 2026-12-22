@@ -1,0 +1,137 @@
+{
+  "applied_hash": "345fa0ef86bd93e359dcf40482107aab484d48cfa5fa49a320712fa8e840f677",
+  "content_hash": "",
+  "doc_link_id": "dl-mjgkd5",
+  "keywords": [],
+  "last_check": {
+    "result": "success"
+  },
+  "path": "specs/log-reader/requirements/functions/FNC-107_scene_detail_spec.md",
+  "purpose": "",
+  "references": [
+    {
+      "check": {
+        "found_path": "specs/log-reader/glossary/GLS-001_log_reader_glossary.md",
+        "result": "match",
+        "scope": "specs/log-reader/glossary"
+      },
+      "kind": "document",
+      "position": 0,
+      "recorded_path": "../../glossary/GLS-001_log_reader_glossary.md",
+      "source_section_id": null,
+      "target_doc_id": "dl-1bvvqh",
+      "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "specs/log-reader/requirements/APP-002_log_reader_overview_spec.md",
+        "result": "match",
+        "scope": "specs/log-reader/requirements"
+      },
+      "kind": "section",
+      "position": 3,
+      "recorded_path": "../APP-002_log_reader_overview_spec.md#2-前提条件",
+      "source_section_id": null,
+      "target_doc_id": "dl-8n9m57",
+      "target_section_id": "dl-wny0bb"
+    },
+    {
+      "check": {
+        "found_path": "specs/log-reader/requirements/APP-002_log_reader_overview_spec.md",
+        "result": "match",
+        "scope": "specs/log-reader/requirements"
+      },
+      "kind": "section",
+      "position": 4,
+      "recorded_path": "../APP-002_log_reader_overview_spec.md#6-守ること",
+      "source_section_id": null,
+      "target_doc_id": "dl-8n9m57",
+      "target_section_id": "dl-4bpaqz"
+    },
+    {
+      "check": {
+        "found_path": "specs/log-reader/requirements/functions/FNC-105_session_search_spec.md",
+        "result": "match",
+        "scope": "specs/log-reader/requirements/functions"
+      },
+      "kind": "document",
+      "position": 1,
+      "recorded_path": "FNC-105_session_search_spec.md",
+      "source_section_id": null,
+      "target_doc_id": "dl-vj0fv7",
+      "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "specs/log-reader/requirements/functions/FNC-106_session_overview_spec.md",
+        "result": "match",
+        "scope": "specs/log-reader/requirements/functions"
+      },
+      "kind": "document",
+      "position": 2,
+      "recorded_path": "FNC-106_session_overview_spec.md",
+      "source_section_id": null,
+      "target_doc_id": "dl-3s1f03",
+      "target_section_id": null
+    }
+  ],
+  "sections": [
+    {
+      "content_hash": "05f442de57538126d8b59868f2584cdd54229145da591abdf86b94ddf6ddcd10",
+      "heading": "3.2 得られる結果",
+      "position": 6,
+      "section_id": "dl-sby9mb"
+    },
+    {
+      "content_hash": "0fc8833c83b2a8e9fb2e53121970ab1ad69b8aa9b37fa017161b83b02b90496b",
+      "heading": "FNC-107 詳しく見る 要件定義書",
+      "position": 0,
+      "section_id": "dl-dhc2j6"
+    },
+    {
+      "content_hash": "2bf9c736aec6d360325682b42b1d5a91a1379a47f195f763583c07bdc1cb40af",
+      "heading": "5. 制約事項",
+      "position": 8,
+      "section_id": "dl-bcx8r5"
+    },
+    {
+      "content_hash": "381ca021669153e2428749bf0b04d516de112799c934c4e7832f3ae128c3ccfb",
+      "heading": "1. 機能概要",
+      "position": 2,
+      "section_id": "dl-wkaf19"
+    },
+    {
+      "content_hash": "65d7b25f3c77f7b37449870bcb012a6d6e00341eb4f52c93883a171df29bb484",
+      "heading": "4. ビジネスルール",
+      "position": 7,
+      "section_id": "dl-gn3he5"
+    },
+    {
+      "content_hash": "948101841c51f9d070f7bedf8e1deb41b4bb141ffd6a01e2f0629ebb29b85889",
+      "heading": "メタデータ",
+      "position": 1,
+      "section_id": "dl-8ggnyj"
+    },
+    {
+      "content_hash": "c59d3c7ca59d04a2a8fa77c93d0d6397a1f746aed7e833a12a44f86e7c55d3b1",
+      "heading": "2. ユースケース",
+      "position": 3,
+      "section_id": "dl-fvnbgm"
+    },
+    {
+      "content_hash": "c737c3da5f75a499ab38baf5e6663dae8dadf9f28db673a9476971881ec2d173",
+      "heading": "3. 機能の振る舞い",
+      "position": 4,
+      "section_id": "dl-5bhwz3"
+    },
+    {
+      "content_hash": "f750e43a3555b712e05f6059299c333f3121cfc341f22f85637fc1ca7ce0e012",
+      "heading": "3.1 入力",
+      "position": 5,
+      "section_id": "dl-keqn20"
+    }
+  ],
+  "summary": [],
+  "tasks": [],
+  "title": "FNC-107 詳しく見る 要件定義書"
+}

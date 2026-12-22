@@ -1,0 +1,65 @@
+{
+  "applied_hash": "e1decc1c9cf796c857ac0ff8c9dce7100d4a28462b1bbfe2ddf4af7950189b24",
+  "content_hash": "",
+  "doc_link_id": "dl-d7n4f4",
+  "keywords": [],
+  "last_check": {
+    "result": "success"
+  },
+  "path": "specs/shared/requirements_glossary.md",
+  "purpose": "",
+  "references": [],
+  "sections": [
+    {
+      "content_hash": "0b397fa387e0e587a87e513d21916e4a7a3b995a3ef5a892501898d0c19a0530",
+      "heading": "3.1 「スキャン」は3種類ある",
+      "position": 4,
+      "section_id": "dl-qp3fnw"
+    },
+    {
+      "content_hash": "22a630d2328ada5fb24e59822a6a41bd3f5ec597a2b8721427452188a3304ff4",
+      "heading": "3. 処理の区別",
+      "position": 3,
+      "section_id": "dl-r1d998"
+    },
+    {
+      "content_hash": "41ea7f2e26ee122a91c24128fe953f37ad5e6c9c15821bd10ffccb4a8b2b2c17",
+      "heading": "3.2 「パース」は2種類ある",
+      "position": 5,
+      "section_id": "dl-2hyztg"
+    },
+    {
+      "content_hash": "673cd05589015c2e6f7979b2c6cb4a61dfd62e11ea71a9d238f35387a75cb0c6",
+      "heading": "4. UI概念",
+      "position": 6,
+      "section_id": "dl-0k0yfs"
+    },
+    {
+      "content_hash": "7d347f3a2b8c17d65361f188d1dc50ebe0c8bcea00eb0475d155b81af7b8b334",
+      "heading": "改定履歴",
+      "position": 7,
+      "section_id": "dl-h5m9m3"
+    },
+    {
+      "content_hash": "b4e80d447b75065c58dc53e0e50b59857865f8181f5d93788403cd197e9a4484",
+      "heading": "2. セッション関連",
+      "position": 2,
+      "section_id": "dl-p5h09y"
+    },
+    {
+      "content_hash": "ccca07c3b1e091fa02ec0eeee99724dae3e2392d22c71d47da0b552162367161",
+      "heading": "CCMonitor 要件定義用語集",
+      "position": 0,
+      "section_id": "dl-rnzszp"
+    },
+    {
+      "content_hash": "e2b2144b05ce2edfbe3508f3ff10848ded6f95108b16004f26482e716b241b8b",
+      "heading": "1. データの段階",
+      "position": 1,
+      "section_id": "dl-3qfbcr"
+    }
+  ],
+  "summary": [],
+  "tasks": [],
+  "title": "CCMonitor 要件定義用語集"
+}

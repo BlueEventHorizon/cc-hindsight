@@ -1,0 +1,215 @@
+{
+  "applied_hash": "de8d8b59cd665da63a34dc4e8773efc4db1655567f30639ced84a05283cc62f4",
+  "content_hash": "",
+  "doc_link_id": "dl-zn2wq5",
+  "keywords": [],
+  "last_check": {
+    "result": "success"
+  },
+  "path": "rules/format/design_format.md",
+  "purpose": "",
+  "references": [],
+  "sections": [
+    {
+      "content_hash": "02d2cddbfadcbcd7ed0afca913f80cea356977595d352e37ad728c1f5f9c1e5d",
+      "heading": "図表の使用",
+      "position": 28,
+      "section_id": "dl-cjz1f7"
+    },
+    {
+      "content_hash": "068664a35687274e3d2194a6f9b36df1b16523c2ed16984e563d1f5188a8edab",
+      "heading": "記載上の注意事項",
+      "position": 27,
+      "section_id": "dl-w34bke"
+    },
+    {
+      "content_hash": "06d4ff26b8c8f9503cb6aec46be9cf86f4996e2699eab0d9bf9141493195b942",
+      "heading": "テンプレートの柔軟性 [IMPORTANT]",
+      "position": 19,
+      "section_id": "dl-533cq0"
+    },
+    {
+      "content_hash": "0d65a10deae824464dd3a442c26824842230cb887f740e4f71c9906cb519fb06",
+      "heading": "設計書フォーマットルール",
+      "position": 0,
+      "section_id": "dl-k54tjy"
+    },
+    {
+      "content_hash": "1aa03e92dbf62847743a802d30774042ce52f1b65adaba40fd08f29b2696324b",
+      "heading": "階層構造の例",
+      "position": 12,
+      "section_id": "dl-ptzfj0"
+    },
+    {
+      "content_hash": "1cffa81ab4c69740f159217fc2d3907ec740fdd430e4fa20cbfe18e6745923bc",
+      "heading": "実装層の判定",
+      "position": 24,
+      "section_id": "dl-qn38ck"
+    },
+    {
+      "content_hash": "2a6641db75b1f4b63c4aa064100793badc23d76325efc1be53a66fb29b668c78",
+      "heading": "判断基準",
+      "position": 6,
+      "section_id": "dl-vdxhtn"
+    },
+    {
+      "content_hash": "3d65bdd86ee37856cf5681ee3b83c7221688d505be88b7bbc54c02fcbc94bd12",
+      "heading": "ファイル命名規則",
+      "position": 16,
+      "section_id": "dl-gqw88v"
+    },
+    {
+      "content_hash": "3de2753a38cd6d1ac1a249d0e603236f6b9faff2a89d9b746f4c8fa9c36e9cba",
+      "heading": "改定履歴セクション [MANDATORY]",
+      "position": 31,
+      "section_id": "dl-4cfmmh"
+    },
+    {
+      "content_hash": "440256cc010163741d1ec2dd5529846972920671da41557396e5089a915000a9",
+      "heading": "設計書テンプレート",
+      "position": 18,
+      "section_id": "dl-9444vb"
+    },
+    {
+      "content_hash": "4655912f9f7650cdf7ec098a371f4514c7f7e7c6dff40b303e162a675867c73d",
+      "heading": "オプション項目の追加",
+      "position": 23,
+      "section_id": "dl-16m344"
+    },
+    {
+      "content_hash": "4e337d5dd698d0ca7269e1f21d00083b5cbcdcc0802d9bc3826a4b2645c148c2",
+      "heading": "記載上の重要な原則 [MANDATORY]",
+      "position": 2,
+      "section_id": "dl-6mg84p"
+    },
+    {
+      "content_hash": "56d16daeb254b8eda0f008a6efb08988f458145d42ab384a1c3adb338006f1ff",
+      "heading": "Mermaid図（推奨）",
+      "position": 29,
+      "section_id": "dl-qxxbg9"
+    },
+    {
+      "content_hash": "59bdd903f75987ff9fbc8cb5d0f35f2a54aecc57f9b663f2d93a8e3c9e4db2ba",
+      "heading": "子設計書でのトップレベル参照",
+      "position": 14,
+      "section_id": "dl-79bh5c"
+    },
+    {
+      "content_hash": "5cf494e7ddceb6587851b0b13f5163a59eab24f8a94bdd7b440b6feecf483992",
+      "heading": "標準形式",
+      "position": 32,
+      "section_id": "dl-zjjys9"
+    },
+    {
+      "content_hash": "6b67f5a14939d46ee9ffb2d047ac26d376a0372da32cfc7adc36e294f390597e",
+      "heading": "分割基準",
+      "position": 11,
+      "section_id": "dl-gpya35"
+    },
+    {
+      "content_hash": "7dfaf075ed87cfa0ac7c81bb3e1d75a9154d1be76258271223046763fe7c4798",
+      "heading": "基本ルール",
+      "position": 17,
+      "section_id": "dl-qh457v"
+    },
+    {
+      "content_hash": "85abc81128988f8bba2d75aa1bd5d90dc707b967039da505171c5dff4f130cc4",
+      "heading": "設計ID体系",
+      "position": 15,
+      "section_id": "dl-97qaqz"
+    },
+    {
+      "content_hash": "8c89b679ffb5bf7504762e72f7bf17ccaf187352d1e27092e8bded1fc210ceda",
+      "heading": "設計書の必須構成要素 [MANDATORY]",
+      "position": 3,
+      "section_id": "dl-z4e6y4"
+    },
+    {
+      "content_hash": "903162364804985eb0794786b94d3eb6b3006a178f1b518db78d49a7e7e39ece",
+      "heading": "記載すべき内容",
+      "position": 4,
+      "section_id": "dl-n5dpyw"
+    },
+    {
+      "content_hash": "9e96d15e58b3cbf1125f82f01511e1afaa25e52817ee39a49c7d57f52789c88a",
+      "heading": "記載してはいけない内容",
+      "position": 5,
+      "section_id": "dl-7ecq8a"
+    },
+    {
+      "content_hash": "a70fd9a4d837f339eecfcd83febd7799969ebc9881f28cca4a1a7cf0353c5452",
+      "heading": "設計書の階層構造 [MANDATORY]",
+      "position": 7,
+      "section_id": "dl-b8mmtz"
+    },
+    {
+      "content_hash": "a83b9f2e81abdd930904e009e93c903cfe0607ded36b50dbbb515251829253b3",
+      "heading": "関連要件の記載",
+      "position": 26,
+      "section_id": "dl-hbtmgd"
+    },
+    {
+      "content_hash": "ae00094c2090dc2dfef6e2f3da0b3228aaa5285c5b54788c400468cdc3fa007d",
+      "heading": "子設計書の役割",
+      "position": 10,
+      "section_id": "dl-97sjfb"
+    },
+    {
+      "content_hash": "afb33af181e97939a2f4c3c48b9c8d7e4a51d4c081dc5e16e715d9bf9f8d5124",
+      "heading": "階層構造",
+      "position": 8,
+      "section_id": "dl-sf29qm"
+    },
+    {
+      "content_hash": "d1f3e7290e0542f63df9ca30bccf4a908618c331a737ad993b3bf241dbf66fde",
+      "heading": "メタデータ記載のガイドライン",
+      "position": 22,
+      "section_id": "dl-9fr3yk"
+    },
+    {
+      "content_hash": "daf943c0b14a06ddd16caa540d78c70678a94f0ac2f62df87ef6fafbfff290ef",
+      "heading": "目的",
+      "position": 1,
+      "section_id": "dl-76ft0f"
+    },
+    {
+      "content_hash": "e13eebf5c348b53aac5554ef05bfa202c5570e2d3c3b035c79a2e9eda0600665",
+      "heading": "追加可能なセクション（必要に応じて）",
+      "position": 21,
+      "section_id": "dl-aghw0f"
+    },
+    {
+      "content_hash": "e2c7fadbbc253f87a0ae2b832e840e83573ba59ccc9461c2cb798a320cec3180",
+      "heading": "トップレベル設計書での子設計書参照",
+      "position": 13,
+      "section_id": "dl-ptvsty"
+    },
+    {
+      "content_hash": "ea0150e0a24a0b7914a1e1de3f0206a6d76f308283fd1a4e6c7a8e346e7eb9bc",
+      "heading": "トップレベル設計書の役割",
+      "position": 9,
+      "section_id": "dl-946221"
+    },
+    {
+      "content_hash": "f2d2ae3829b5f647060bb7289f29b7bff7ded225168a5c875ccc2f3688c6789f",
+      "heading": "相互参照",
+      "position": 30,
+      "section_id": "dl-mbk1z4"
+    },
+    {
+      "content_hash": "f73cacc88eae523f6bc67a12627181382e31e45e0c76d585c4802ba1714c5d41",
+      "heading": "主要モジュールの記載",
+      "position": 25,
+      "section_id": "dl-6eq0zf"
+    },
+    {
+      "content_hash": "fe0a0fea921f7d06db3e5f60f51a92eb89e74fe846015559ddf3fa408d12889d",
+      "heading": "基本テンプレート",
+      "position": 20,
+      "section_id": "dl-cqkzp9"
+    }
+  ],
+  "summary": [],
+  "tasks": [],
+  "title": "設計書フォーマットルール"
+}

@@ -1,0 +1,605 @@
+{
+  "applied_hash": "4db48aebffa540346c72a07c275a5de30b723be038c2833ef101c087f95c313f",
+  "content_hash": "",
+  "doc_link_id": "dl-ryf8mk",
+  "keywords": [],
+  "last_check": {
+    "result": "success"
+  },
+  "path": "specs/log-reader/design/DES-107_log_reader_detail_design.md",
+  "purpose": "",
+  "references": [
+    {
+      "check": {
+        "found_path": "specs/log-reader/design/DES-106_log_reader_basic_design.md",
+        "result": "match",
+        "scope": "specs/log-reader/design"
+      },
+      "kind": "document",
+      "position": 1,
+      "recorded_path": "DES-106_log_reader_basic_design.md",
+      "source_section_id": null,
+      "target_doc_id": "dl-xxp8f0",
+      "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "specs/log-reader/design/DES-106_log_reader_basic_design.md",
+        "result": "match",
+        "scope": "specs/log-reader/design"
+      },
+      "kind": "section",
+      "position": 10,
+      "recorded_path": "DES-106_log_reader_basic_design.md#56-ツール呼び出し却下記録とツール呼び出し実行エラー記録を抽出する",
+      "source_section_id": null,
+      "target_doc_id": "dl-xxp8f0",
+      "target_section_id": "dl-fbxn24"
+    },
+    {
+      "check": {
+        "found_path": "specs/log-reader/design/DES-106_log_reader_basic_design.md",
+        "result": "match",
+        "scope": "specs/log-reader/design"
+      },
+      "kind": "section",
+      "position": 11,
+      "recorded_path": "DES-106_log_reader_basic_design.md#57-ファイルから逆引きする",
+      "source_section_id": null,
+      "target_doc_id": "dl-xxp8f0",
+      "target_section_id": "dl-bww261"
+    },
+    {
+      "check": {
+        "found_path": "specs/log-reader/design/DES-106_log_reader_basic_design.md",
+        "result": "match",
+        "scope": "specs/log-reader/design"
+      },
+      "kind": "section",
+      "position": 12,
+      "recorded_path": "DES-106_log_reader_basic_design.md#58-量を先に得る続きを得る",
+      "source_section_id": null,
+      "target_doc_id": "dl-xxp8f0",
+      "target_section_id": "dl-y3yzak"
+    },
+    {
+      "check": {
+        "found_path": "specs/log-reader/design/DES-106_log_reader_basic_design.md",
+        "result": "match",
+        "scope": "specs/log-reader/design"
+      },
+      "kind": "section",
+      "position": 3,
+      "recorded_path": "DES-106_log_reader_basic_design.md#2-シナリオ表",
+      "source_section_id": null,
+      "target_doc_id": "dl-xxp8f0",
+      "target_section_id": "dl-8gmed2"
+    },
+    {
+      "check": {
+        "found_path": "specs/log-reader/design/DES-106_log_reader_basic_design.md",
+        "result": "match",
+        "scope": "specs/log-reader/design"
+      },
+      "kind": "section",
+      "position": 4,
+      "recorded_path": "DES-106_log_reader_basic_design.md#7-モジュール表",
+      "source_section_id": null,
+      "target_doc_id": "dl-xxp8f0",
+      "target_section_id": "dl-nttdhc"
+    },
+    {
+      "check": {
+        "found_path": "specs/log-reader/design/DES-106_log_reader_basic_design.md",
+        "result": "match",
+        "scope": "specs/log-reader/design"
+      },
+      "kind": "section",
+      "position": 5,
+      "recorded_path": "DES-106_log_reader_basic_design.md#6-共有データ定義",
+      "source_section_id": null,
+      "target_doc_id": "dl-xxp8f0",
+      "target_section_id": "dl-t53ney"
+    },
+    {
+      "check": {
+        "found_path": "specs/log-reader/design/DES-106_log_reader_basic_design.md",
+        "result": "match",
+        "scope": "specs/log-reader/design"
+      },
+      "kind": "section",
+      "position": 6,
+      "recorded_path": "DES-106_log_reader_basic_design.md#53-セッションを探す",
+      "source_section_id": null,
+      "target_doc_id": "dl-xxp8f0",
+      "target_section_id": "dl-1sjahr"
+    },
+    {
+      "check": {
+        "found_path": "specs/log-reader/design/DES-106_log_reader_basic_design.md",
+        "result": "match",
+        "scope": "specs/log-reader/design"
+      },
+      "kind": "section",
+      "position": 7,
+      "recorded_path": "DES-106_log_reader_basic_design.md#54-セッションの全体を見る",
+      "source_section_id": null,
+      "target_doc_id": "dl-xxp8f0",
+      "target_section_id": "dl-x8e7rj"
+    },
+    {
+      "check": {
+        "found_path": "specs/log-reader/design/DES-106_log_reader_basic_design.md",
+        "result": "match",
+        "scope": "specs/log-reader/design"
+      },
+      "kind": "section",
+      "position": 8,
+      "recorded_path": "DES-106_log_reader_basic_design.md#51-読む対象を決める共通",
+      "source_section_id": null,
+      "target_doc_id": "dl-xxp8f0",
+      "target_section_id": "dl-1hxvfj"
+    },
+    {
+      "check": {
+        "found_path": "specs/log-reader/design/DES-106_log_reader_basic_design.md",
+        "result": "match",
+        "scope": "specs/log-reader/design"
+      },
+      "kind": "section",
+      "position": 9,
+      "recorded_path": "DES-106_log_reader_basic_design.md#55-起点区切りの作業区間を詳しく見る",
+      "source_section_id": null,
+      "target_doc_id": "dl-xxp8f0",
+      "target_section_id": "dl-h08pqy"
+    },
+    {
+      "check": {
+        "found_path": "specs/log-reader/glossary/GLS-001_log_reader_glossary.md",
+        "result": "match",
+        "scope": "specs/log-reader/glossary"
+      },
+      "kind": "document",
+      "position": 0,
+      "recorded_path": "../glossary/GLS-001_log_reader_glossary.md",
+      "source_section_id": null,
+      "target_doc_id": "dl-1bvvqh",
+      "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "specs/log-reader/requirements/functions/FNC-107_scene_detail_spec.md",
+        "result": "match",
+        "scope": "specs/log-reader/requirements/functions"
+      },
+      "kind": "document",
+      "position": 2,
+      "recorded_path": "../requirements/functions/FNC-107_scene_detail_spec.md",
+      "source_section_id": null,
+      "target_doc_id": "dl-mjgkd5",
+      "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "specs/shared/CLAUDE_CODE_LOG_SPEC.md",
+        "result": "match",
+        "scope": "specs/shared"
+      },
+      "kind": "section",
+      "position": 13,
+      "recorded_path": "../../shared/CLAUDE_CODE_LOG_SPEC.md#11-この文書の位置づけ-mandatory",
+      "source_section_id": null,
+      "target_doc_id": "dl-q6myca",
+      "target_section_id": "dl-89f9hj"
+    },
+    {
+      "check": {
+        "found_path": "specs/shared/CLAUDE_CODE_LOG_SPEC.md",
+        "result": "match",
+        "scope": "specs/shared"
+      },
+      "kind": "section",
+      "position": 14,
+      "recorded_path": "../../shared/CLAUDE_CODE_LOG_SPEC.md#13-プロジェクトディレクトリ名",
+      "source_section_id": null,
+      "target_doc_id": "dl-q6myca",
+      "target_section_id": "dl-6vb4vk"
+    },
+    {
+      "check": {
+        "found_path": "specs/shared/CLAUDE_CODE_LOG_SPEC.md",
+        "result": "match",
+        "scope": "specs/shared"
+      },
+      "kind": "section",
+      "position": 15,
+      "recorded_path": "../../shared/CLAUDE_CODE_LOG_SPEC.md#14-ファイルとセッションの対応",
+      "source_section_id": null,
+      "target_doc_id": "dl-q6myca",
+      "target_section_id": "dl-n1mgr6"
+    },
+    {
+      "check": {
+        "found_path": "specs/shared/CLAUDE_CODE_LOG_SPEC.md",
+        "result": "match",
+        "scope": "specs/shared"
+      },
+      "kind": "section",
+      "position": 16,
+      "recorded_path": "../../shared/CLAUDE_CODE_LOG_SPEC.md#2-ファイル形式",
+      "source_section_id": null,
+      "target_doc_id": "dl-q6myca",
+      "target_section_id": "dl-ymkbaj"
+    },
+    {
+      "check": {
+        "found_path": "specs/shared/CLAUDE_CODE_LOG_SPEC.md",
+        "result": "match",
+        "scope": "specs/shared"
+      },
+      "kind": "section",
+      "position": 17,
+      "recorded_path": "../../shared/CLAUDE_CODE_LOG_SPEC.md#4-会話系の共通フィールド",
+      "source_section_id": null,
+      "target_doc_id": "dl-q6myca",
+      "target_section_id": "dl-p2v9em"
+    },
+    {
+      "check": {
+        "found_path": "specs/shared/CLAUDE_CODE_LOG_SPEC.md",
+        "result": "match",
+        "scope": "specs/shared"
+      },
+      "kind": "section",
+      "position": 18,
+      "recorded_path": "../../shared/CLAUDE_CODE_LOG_SPEC.md#512-人間の入力の見分け方",
+      "source_section_id": null,
+      "target_doc_id": "dl-q6myca",
+      "target_section_id": "dl-f2xn12"
+    },
+    {
+      "check": {
+        "found_path": "specs/shared/CLAUDE_CODE_LOG_SPEC.md",
+        "result": "match",
+        "scope": "specs/shared"
+      },
+      "kind": "section",
+      "position": 19,
+      "recorded_path": "../../shared/CLAUDE_CODE_LOG_SPEC.md#61-対応づけ",
+      "source_section_id": null,
+      "target_doc_id": "dl-q6myca",
+      "target_section_id": "dl-41fjj2"
+    },
+    {
+      "check": {
+        "found_path": "specs/shared/CLAUDE_CODE_LOG_SPEC.md",
+        "result": "match",
+        "scope": "specs/shared"
+      },
+      "kind": "section",
+      "position": 20,
+      "recorded_path": "../../shared/CLAUDE_CODE_LOG_SPEC.md#64-structuredpatch",
+      "source_section_id": null,
+      "target_doc_id": "dl-q6myca",
+      "target_section_id": "dl-t17b43"
+    },
+    {
+      "check": {
+        "found_path": "specs/shared/CLAUDE_CODE_LOG_SPEC.md",
+        "result": "match",
+        "scope": "specs/shared"
+      },
+      "kind": "section",
+      "position": 21,
+      "recorded_path": "../../shared/CLAUDE_CODE_LOG_SPEC.md#9-秘密情報個人情報-mandatory",
+      "source_section_id": null,
+      "target_doc_id": "dl-q6myca",
+      "target_section_id": "dl-vy77mk"
+    },
+    {
+      "check": {
+        "found_path": "specs/shared/CLAUDE_CODE_LOG_SPEC.md",
+        "result": "match",
+        "scope": "specs/shared"
+      },
+      "kind": "section",
+      "position": 22,
+      "recorded_path": "../../shared/CLAUDE_CODE_LOG_SPEC.md#101-返却範囲の実測python-021902026-12-10important",
+      "source_section_id": null,
+      "target_doc_id": "dl-q6myca",
+      "target_section_id": "dl-wt40em"
+    }
+  ],
+  "sections": [
+    {
+      "content_hash": "03c3a7a627eda87a967273f2a70c042f2835643e90b6c0aec9bcffed0f40cb48",
+      "heading": "2. plugin の構成",
+      "position": 2,
+      "section_id": "dl-231aq4"
+    },
+    {
+      "content_hash": "04529093d2f37264dc132a7dc22049f071e4bbf1b9f434306a40b971cf91ed31",
+      "heading": "10.1 定義",
+      "position": 45,
+      "section_id": "dl-k3j4x1"
+    },
+    {
+      "content_hash": "0c2b79c6b7d81949fccfdf6d7ef730c8ae88270410fe74d622567afc4164af63",
+      "heading": "7.3 詳細の並べ方",
+      "position": 34,
+      "section_id": "dl-bs341n"
+    },
+    {
+      "content_hash": "11e52a64089d352b0128f4eb24b79c612aff8ff692cf54957d947345ff4c73ab",
+      "heading": "3.5 ツール呼び出し却下記録とツール呼び出し実行エラー記録を抽出する",
+      "position": 10,
+      "section_id": "dl-90860d"
+    },
+    {
+      "content_hash": "12141ca30509f012336fdc55eb09b66091bd522044dddbd91ae5a8bf322410ae",
+      "heading": "7. 機能ごとの処理",
+      "position": 31,
+      "section_id": "dl-etza1t"
+    },
+    {
+      "content_hash": "18398838bd4b64c102092300431ca32235e387244e43dcc9784a2801c17f3336",
+      "heading": "4.6 逆引きの結果",
+      "position": 19,
+      "section_id": "dl-w9cf33"
+    },
+    {
+      "content_hash": "19d32c5ac9f9d1c147481c0e7573032006508f0f1a436ff6283dc14a28fc32ff",
+      "heading": "3.3 全体を見る",
+      "position": 8,
+      "section_id": "dl-8h7fy5"
+    },
+    {
+      "content_hash": "204bf147cf660ffc2f9813e87695556c5fcbe83b740942e927cb08397722cbdd",
+      "heading": "3.4 詳しく見る",
+      "position": 9,
+      "section_id": "dl-y3tkrg"
+    },
+    {
+      "content_hash": "2951a72842482a02967446f5a1617baaaa4f8c14d157a8d986bf5702f78d2d9a",
+      "heading": "3.6 逆引きする",
+      "position": 11,
+      "section_id": "dl-tyxee3"
+    },
+    {
+      "content_hash": "2adf41ec7eeb7405819266861155d278343b0322b9f5bc5cdd8ea5b528a099b3",
+      "heading": "4.2 探すの結果",
+      "position": 15,
+      "section_id": "dl-6jfhy5"
+    },
+    {
+      "content_hash": "2e8effc973dc700e9f52079e76c29f495f77ffd703d2ba89cb6ba1773260e1e8",
+      "heading": "5.1 置き場とリポジトリ別ログの束ね方",
+      "position": 21,
+      "section_id": "dl-vvgpnt"
+    },
+    {
+      "content_hash": "36b68e5948251593a28089c5b994ac39d4829e370569a2fa251f4874cdfce07d",
+      "heading": "6.1 作業区間の起点の判定",
+      "position": 26,
+      "section_id": "dl-fjpbck"
+    },
+    {
+      "content_hash": "37ec05505c9f418fe70b267ecdf9b04fdfd5a501d25d6d0f697c18002d057e99",
+      "heading": "5.2 セッションのファイルの列挙",
+      "position": 22,
+      "section_id": "dl-z9b4tw"
+    },
+    {
+      "content_hash": "39dd351c181535c2370c927048b794a70178d8057ab28d421077bfb0e5412aee",
+      "heading": "7.2 概観のまとめ方",
+      "position": 33,
+      "section_id": "dl-24b17r"
+    },
+    {
+      "content_hash": "3e7cadbc23782c6662dc5aafabdff7e8b60433c8a8dfe54eca6fc5ccdf803fbd",
+      "heading": "4.5 抽出の結果",
+      "position": 18,
+      "section_id": "dl-s72cn2"
+    },
+    {
+      "content_hash": "3fd897cf799e0abbf0dc3420cc6a79255d768c309caeec09d981d5b502d19aec",
+      "heading": "6. セッションの組み立て",
+      "position": 25,
+      "section_id": "dl-wgnmdx"
+    },
+    {
+      "content_hash": "4c0530881b72da627a87f691e7921718a733c34b4e684ef797fa84abced57b37",
+      "heading": "5.4 計画ファイル",
+      "position": 24,
+      "section_id": "dl-xxdm55"
+    },
+    {
+      "content_hash": "55d5224750320076311ba6bb37f24fe3ecb4e6533fe9b528a766d15eab41bdb1",
+      "heading": "9.1 本文の構成",
+      "position": 42,
+      "section_id": "dl-4kyjf4"
+    },
+    {
+      "content_hash": "566c0ed200384d534dfec5d4e1fc7dd132416316c1de7cd5d67b7c54d39576e5",
+      "heading": "4.4 詳しく見るの結果",
+      "position": 17,
+      "section_id": "dl-1ayk1s"
+    },
+    {
+      "content_hash": "5ebb0d35e2235b25269f07a5601d94f17c60b62c693f7e1c0353718750b9e858",
+      "heading": "11. 動作の原理",
+      "position": 47,
+      "section_id": "dl-49x4rr"
+    },
+    {
+      "content_hash": "648105cd169267e1de5b46261988b55c86085dbe558af08fd4fe3c3a42ab117d",
+      "heading": "3.1 共通の指定",
+      "position": 6,
+      "section_id": "dl-ercxrs"
+    },
+    {
+      "content_hash": "65efaa30b85b18906aad39abb0c4932446a37eb38fd7726e92fc83dd49254cba",
+      "heading": "5.3 記録の読み取りと使う種類・項目",
+      "position": 23,
+      "section_id": "dl-9pk3ez"
+    },
+    {
+      "content_hash": "6a96a67a3c37f106e7f45c5f78b1d6fc5fe272347fd222ea89c38eb7f0ea3ee3",
+      "heading": "4.3 全体を見るの結果",
+      "position": 16,
+      "section_id": "dl-pk8wvs"
+    },
+    {
+      "content_hash": "79727ea79115d5f539740c10bd0ffd3c7911b4d4f2c1ba20931cd6f404bf24ea",
+      "heading": "4.1 共通の外枠",
+      "position": 14,
+      "section_id": "dl-y8bmeq"
+    },
+    {
+      "content_hash": "7e5ff15a7ccdf43f8b7aacdef1f824e1808e59387dd5e23a887cdf2542c135ba",
+      "heading": "9. 読み方案内（Skill）",
+      "position": 41,
+      "section_id": "dl-qbrweb"
+    },
+    {
+      "content_hash": "886ed63391875ac3f9a146807658fc4ffa79dbc1167fa53f5f850160cdf22252",
+      "heading": "2.2 利用ライブラリ",
+      "position": 4,
+      "section_id": "dl-d34bd0"
+    },
+    {
+      "content_hash": "89873b4dd358621a862b2a70077e039adc4c028b7670f2dd48011082714a4086",
+      "heading": "2.1 ファイルの配置",
+      "position": 3,
+      "section_id": "dl-tf1w4w"
+    },
+    {
+      "content_hash": "8b143e802132f2268ec54453db304d4437eed3c03cfff9edf7bdb51a0ab4f3c6",
+      "heading": "7.1 キーワードの照合",
+      "position": 32,
+      "section_id": "dl-a7vvnw"
+    },
+    {
+      "content_hash": "93ce4ccc66a50a326a86d38c62d6ad777790372882e73e0bdda688bb02a2d12e",
+      "heading": "10.2 出力スキーマと検証",
+      "position": 46,
+      "section_id": "dl-cx36cj"
+    },
+    {
+      "content_hash": "9591339c8cfa400989bfe129051c7e9acb2a1bc417d123dedb7c562b4e749c99",
+      "heading": "3.7 終了コードと失敗の返し方",
+      "position": 12,
+      "section_id": "dl-jae3ma"
+    },
+    {
+      "content_hash": "986b0b4a590b72d7b38094495cec23183ba3d4b19e7a915f3c21e18e0630c778",
+      "heading": "3. 窓口係（Script）の呼び出し",
+      "position": 5,
+      "section_id": "dl-e4vj8y"
+    },
+    {
+      "content_hash": "9ab07588ca3455d1630654468a6a21f5a9bedc7e2d5d732e9a327e27658b8405",
+      "heading": "3.2 探す",
+      "position": 7,
+      "section_id": "dl-fpn87s"
+    },
+    {
+      "content_hash": "a0da3c59db825d2d3a5c06d7515fd51dc1813e3ee9cc15fb474c757c38449eb9",
+      "heading": "8.2 量の見積り",
+      "position": 39,
+      "section_id": "dl-a3v687"
+    },
+    {
+      "content_hash": "a6a2469e9b5d99a060b2226295284a1a4ec584e210d5631697d3881257fa0cdd",
+      "heading": "4. 結果の構造",
+      "position": 13,
+      "section_id": "dl-czwz78"
+    },
+    {
+      "content_hash": "ac00534287f158705ca3ad153f9c67b6f0d27e9d26ca4c7ecc629fa41ec36655",
+      "heading": "6.4 Subagent ログの帰属",
+      "position": 29,
+      "section_id": "dl-6dryxy"
+    },
+    {
+      "content_hash": "b2a11f811211ef762777967a5840cd5ecbe28510f5442ff0d2e40dd8a422d8d7",
+      "heading": "6.3 ツール呼び出し記録の対応づけと、ツール呼び出し却下記録・ツール呼び出し実行エラー記録の見分け",
+      "position": 28,
+      "section_id": "dl-6kv835"
+    },
+    {
+      "content_hash": "b398e21382f6c5ac8228fd9b53daf0abc64627df2db8fadca6ab6c939332d200",
+      "heading": "8.3 続きの指定",
+      "position": 40,
+      "section_id": "dl-8hc5bm"
+    },
+    {
+      "content_hash": "b730051b0bb41a13c15262a392eab6edb037c9b7ffe02911f60e3670df7d5da5",
+      "heading": "9.2 直接読むか任せるかの基準",
+      "position": 43,
+      "section_id": "dl-9tph6z"
+    },
+    {
+      "content_hash": "c42329d7de34a165b30a113a634694f24f912c8280071fe3135117e3a6e10703",
+      "heading": "7.4 直後の対処",
+      "position": 35,
+      "section_id": "dl-jnfnc5"
+    },
+    {
+      "content_hash": "ca28bcd249b3970fa913e0599d72f04694f3b2d341d456a9d741ad4c8ff02294",
+      "heading": "DES-107 log-reader 詳細設計",
+      "position": 0,
+      "section_id": "dl-0cspkd"
+    },
+    {
+      "content_hash": "cbd7a95410e65c76c266f71407f8cc375e47a48b5e8e2404889f7243325e23d5",
+      "heading": "5. 読み取り",
+      "position": 20,
+      "section_id": "dl-xfr8tp"
+    },
+    {
+      "content_hash": "d31a92f5dc35ddd5418dae61ce19a6f9b21d839d7935ba7af81b8aee9b101b7b",
+      "heading": "1. この文書の範囲",
+      "position": 1,
+      "section_id": "dl-9qbw7g"
+    },
+    {
+      "content_hash": "d6ff4c147889a12a272bfecbd70c762e2faa873c53ba24a93d2d84197d0d6ed5",
+      "heading": "8.1 1 回に返す量",
+      "position": 38,
+      "section_id": "dl-c42g1a"
+    },
+    {
+      "content_hash": "daea3c6d7e10f60c3c8d36eae797c38c36ca43a7bee15141aea6e5c35c334a96",
+      "heading": "6.5 セッションのメタデータ",
+      "position": 30,
+      "section_id": "dl-t9m936"
+    },
+    {
+      "content_hash": "eb64b0da229588d96f2de78e5f3df325caeada41f7a5599b46833af162e6f815",
+      "heading": "6.2 起点区切りの作業区間と識別子",
+      "position": 27,
+      "section_id": "dl-e97mrs"
+    },
+    {
+      "content_hash": "efbb82274b345c864e47353086aedfd24b6a80309af4a9f41787c89af7782234",
+      "heading": "10. 調査係（Subagent）",
+      "position": 44,
+      "section_id": "dl-9agejm"
+    },
+    {
+      "content_hash": "f21016066798e3906e0e02f3fc68cfdca298ecf0bea85b494e14cafc506beb5c",
+      "heading": "8. 量と続き",
+      "position": 37,
+      "section_id": "dl-ptwqd0"
+    },
+    {
+      "content_hash": "f2bbe5a768e687eda825177cbe171861892437ca8ff6158c9928d0eaecaf9c40",
+      "heading": "7.5 同じファイルの判定",
+      "position": 36,
+      "section_id": "dl-q48gkf"
+    }
+  ],
+  "summary": [],
+  "tasks": [],
+  "title": "DES-107 log-reader 詳細設計"
+}

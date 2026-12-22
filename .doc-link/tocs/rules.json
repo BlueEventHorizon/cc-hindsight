@@ -1,0 +1,17 @@
+{
+  "documents": [
+    "dl-es8jpg"
+  ],
+  "reverse_references": [],
+  "target_spec": {
+    "dirs": [
+      "rules"
+    ],
+    "exclude": [],
+    "key": "rules",
+    "mode": "targets",
+    "paths": []
+  },
+  "toc_key": "rules",
+  "version": 4
+}
