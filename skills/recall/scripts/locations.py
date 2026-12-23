@@ -81,6 +81,7 @@ class GitResolver:
     def __init__(self):
         self._cache = {}
         self.git_missing = False
+        self._claims = None
 
     def _run(self, directory):
         if directory in self._cache:
@@ -152,8 +153,85 @@ def repo_identity(cwd, git):
     return os.path.normpath(cwd), False
 
 
+# Claude Code がディレクトリ名を切り詰める長さ（それを超える名前には末尾にハッシュが付く）
+_MAX_DIR_NAME = 200
+
+
+def encode_dir_name(path):
+    """作業ディレクトリのパスを、Claude Code が会話ログのディレクトリに付ける名前へ変換する。
+
+    英数字以外の文字を `-` に置き換える（ログ仕様 §1.3）。
+    """
+    return "".join(c if c.isascii() and c.isalnum() else "-" for c in path)
+
+
+def _name_matches(dir_name, encoded):
+    if dir_name == encoded:
+        return True
+    # 長いパスは切り詰められ、末尾にハッシュが付く
+    return len(encoded) > _MAX_DIR_NAME and dir_name.startswith(encoded[:_MAX_DIR_NAME] + "-")
+
+
+def _current_worktrees(directory):
+    """今のリポジトリの作業ツリー（本体と worktree）のパス。git が使えなければ空。"""
+    try:
+        proc = subprocess.run(["git", "-C", directory, "worktree", "list", "--porcelain"],
+                              stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                              universal_newlines=True, timeout=30)
+    except (OSError, subprocess.SubprocessError):
+        return []
+    if proc.returncode != 0:
+        return []
+    return [os.path.normpath(line[len("worktree "):]) for line in proc.stdout.splitlines()
+            if line.startswith("worktree ")]
+
+
+def current_claims(git):
+    """今の作業ディレクトリのリポジトリに属するパスを返す。[(パス, 識別, git か)]。
+
+    今の作業ディレクトリ・作業ツリーの最上位・本体のルート・worktree を含む。
+    これらのパスに対応する名前の会話ログのディレクトリは、記録の作業ディレクトリに関係なく
+    今のリポジトリ別ログに入れる（リポジトリと会話ログのディレクトリを改名した場合に、
+    記録に残る古い作業ディレクトリで束ねてしまわないため）。
+    1 回の呼び出しの中で結果を覚える。
+    """
+    cached = getattr(git, "_claims", None)
+    if cached is not None:
+        return cached
+    cwd = os.path.normpath(os.getcwd())
+    key, is_git = repo_identity(cwd, git)
+    paths = [cwd]
+    resolved = git.resolve(cwd)
+    if resolved:
+        paths.extend([resolved[1], resolved[0]])
+        paths.extend(_current_worktrees(cwd))
+    claims, seen = [], set()
+    for path in paths:
+        if path not in seen:
+            seen.add(path)
+            claims.append((path, key, is_git))
+    git._claims = claims
+    return claims
+
+
+def claimed_by_name(project_dir, git):
+    """ディレクトリ名が今のリポジトリのパスに対応すれば (識別, git か, パス)、でなければ None。"""
+    name = os.path.basename(os.path.normpath(project_dir))
+    for path, key, is_git in current_claims(git):
+        if _name_matches(name, encode_dir_name(path)):
+            return key, is_git, path
+    return None
+
+
 def repo_of_dir(project_dir, skipped, git):
-    """1 つのディレクトリのリポジトリ別ログの識別を求める。(識別, git か, 代表の作業ディレクトリ)。"""
+    """1 つのディレクトリのリポジトリ別ログの識別を求める。(識別, git か, 代表の作業ディレクトリ)。
+
+    ディレクトリ名が今のリポジトリのパスに対応するときは、それを優先する。
+    それ以外は、記録の作業ディレクトリ（代表）から求める。
+    """
+    claimed = claimed_by_name(project_dir, git)
+    if claimed:
+        return claimed
     cwd = representative_cwd(project_dir, skipped)
     if cwd:
         key, is_git = repo_identity(cwd, git)

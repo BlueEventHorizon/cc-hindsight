@@ -1,5 +1,5 @@
 {
-  "applied_hash": "4db48aebffa540346c72a07c275a5de30b723be038c2833ef101c087f95c313f",
+  "applied_hash": "82e32a7c218396186f4b38751a7eb31dba0b98baaffedd1cfea90d1786132e06",
   "content_hash": "",
   "doc_link_id": "dl-ryf8mk",
   "keywords": [],
@@ -341,6 +341,12 @@
       "section_id": "dl-etza1t"
     },
     {
+      "content_hash": "1312f750c701e3fe6ac1f9ea3dfe4fb1f9fb3bd7e902dea6c5ecffd876435257",
+      "heading": "DES-107 log-reader 詳細設計",
+      "position": 0,
+      "section_id": "dl-0cspkd"
+    },
+    {
       "content_hash": "18398838bd4b64c102092300431ca32235e387244e43dcc9784a2801c17f3336",
       "heading": "4.6 逆引きの結果",
       "position": 19,
@@ -369,12 +375,6 @@
       "heading": "4.2 探すの結果",
       "position": 15,
       "section_id": "dl-6jfhy5"
-    },
-    {
-      "content_hash": "2e8effc973dc700e9f52079e76c29f495f77ffd703d2ba89cb6ba1773260e1e8",
-      "heading": "5.1 置き場とリポジトリ別ログの束ね方",
-      "position": 21,
-      "section_id": "dl-vvgpnt"
     },
     {
       "content_hash": "36b68e5948251593a28089c5b994ac39d4829e370569a2fa251f4874cdfce07d",
@@ -411,6 +411,12 @@
       "heading": "5.4 計画ファイル",
       "position": 24,
       "section_id": "dl-xxdm55"
+    },
+    {
+      "content_hash": "51f4afdaab3267ac47aa163b4eaaccdb4be01f7c6ee42c52f4a51ba0629c80b5",
+      "heading": "5. 読み取り",
+      "position": 20,
+      "section_id": "dl-xfr8tp"
     },
     {
       "content_hash": "55d5224750320076311ba6bb37f24fe3ecb4e6533fe9b528a766d15eab41bdb1",
@@ -545,18 +551,6 @@
       "section_id": "dl-jnfnc5"
     },
     {
-      "content_hash": "ca28bcd249b3970fa913e0599d72f04694f3b2d341d456a9d741ad4c8ff02294",
-      "heading": "DES-107 log-reader 詳細設計",
-      "position": 0,
-      "section_id": "dl-0cspkd"
-    },
-    {
-      "content_hash": "cbd7a95410e65c76c266f71407f8cc375e47a48b5e8e2404889f7243325e23d5",
-      "heading": "5. 読み取り",
-      "position": 20,
-      "section_id": "dl-xfr8tp"
-    },
-    {
       "content_hash": "d31a92f5dc35ddd5418dae61ce19a6f9b21d839d7935ba7af81b8aee9b101b7b",
       "heading": "1. この文書の範囲",
       "position": 1,
@@ -597,6 +591,12 @@
       "heading": "7.5 同じファイルの判定",
       "position": 36,
       "section_id": "dl-q48gkf"
+    },
+    {
+      "content_hash": "feb91550b36e98d73744cc048b013ea2f16ff98a5cd2e0261e008b3eee171f51",
+      "heading": "5.1 置き場とリポジトリ別ログの束ね方",
+      "position": 21,
+      "section_id": "dl-vvgpnt"
     }
   ],
   "summary": [],

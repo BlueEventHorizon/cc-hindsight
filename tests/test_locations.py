@@ -80,6 +80,47 @@ class TestBundling(unittest.TestCase):
             self.assertEqual(list(logs), [os.path.join(cfg.projects, "nocwd")])
 
 
+class TestRenamedRepo(unittest.TestCase):
+    """リポジトリと会話ログのディレクトリを改名した場合（記録の cwd は古い名前のまま）。"""
+
+    def test_encode_dir_name(self):
+        self.assertEqual(locations.encode_dir_name("/Users/a/ai_tools/cc-hindsight"),
+                         "-Users-a-ai-tools-cc-hindsight")
+        self.assertEqual(locations.encode_dir_name("/x/日本.y"), "-x----y")
+
+    def test_long_name_is_matched_by_prefix(self):
+        encoded = "-" + "a" * 250
+        self.assertTrue(locations._name_matches(encoded[:200] + "-abc123", encoded))
+        self.assertFalse(locations._name_matches(encoded[:200] + "-abc123", "-" + "b" * 250))
+
+    def test_directory_named_after_current_repo_is_current_log(self):
+        with TempDir() as d:
+            d = os.path.realpath(d)
+            repo = make_repo(os.path.join(d, "new_name"))
+            old_cwd = os.path.join(d, "OldName")   # 改名前のパス（今は無い）
+            saved = os.getcwd()
+            os.chdir(repo)
+            try:
+                with ConfigDir(os.path.join(d, "cfg")) as cfg:
+                    cfg.add_session(locations.encode_dir_name(repo), session_in(old_cwd))
+                    cfg.add_session("other", session_in(old_cwd))  # 名前が対応しない
+                    git_resolver = locations.GitResolver()
+                    logs = locations.build_repo_logs(records.SkipReport(), git_resolver)
+                    found, label = locations.sessions_in_scope(False, records.SkipReport(),
+                                                               locations.GitResolver())
+                    key, is_git, _ = locations.repo_of_dir(
+                        os.path.join(cfg.projects, locations.encode_dir_name(repo)),
+                        records.SkipReport(), locations.GitResolver())
+            finally:
+                os.chdir(saved)
+            by_dir = {os.path.basename(p): k for k, log in logs.items() for p in log.dirs}
+            self.assertEqual(by_dir[locations.encode_dir_name(repo)], repo)
+            self.assertEqual(by_dir["other"], old_cwd)
+            self.assertEqual(label, repo)
+            self.assertEqual(len(found), 1)
+            self.assertEqual((key, is_git), (repo, True))
+
+
 class TestConfigDir(unittest.TestCase):
     def test_env_and_default(self):
         saved = os.environ.pop("CLAUDE_CONFIG_DIR", None)
