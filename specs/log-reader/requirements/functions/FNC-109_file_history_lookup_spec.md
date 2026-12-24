@@ -37,6 +37,7 @@ doc_link_id: dl-71xdnp
 | 操作 | 変更だけ、または読み取りも含める。既定は変更だけ |
 | 期間 | 記録の日時の範囲 |
 | [リポジトリ別ログ] | 既定は今の[リポジトリ別ログ]。すべての[リポジトリ別ログ]も指定できる |
+| 今のセッションを除く | 今 Claude が会話しているセッションを結果から除く。既定では除かない。今の作業の会話が一致して、過去の記録が埋もれるのを防ぐため |
 
 Subagent ログの[ツール呼び出し記録]も対象に含める。compact より前の記録も対象に含める。
 
@@ -70,5 +71,5 @@ Subagent ログの[ツール呼び出し記録]も対象に含める。compact �
 
 [gls-001]: ../../glossary/GLS-001_log_reader_glossary.md "8a69b5692434 dl-1bvvqh"
 [fnc-107]: FNC-107_scene_detail_spec.md "345fa0ef86bd dl-mjgkd5"
-[dl-wny0bb]: ../APP-002_log_reader_overview_spec.md#2-前提条件 "9ffaafa81fe7 dl-wny0bb"
-[dl-4bpaqz]: ../APP-002_log_reader_overview_spec.md#6-守ること "9cb0585b420e dl-4bpaqz"
+[dl-wny0bb]: ../APP-002_log_reader_overview_spec.md#2-前提条件- "9ffaafa81fe7 dl-wny0bb"
+[dl-4bpaqz]: ../APP-002_log_reader_overview_spec.md#6-守ること- "9cb0585b420e dl-4bpaqz"

@@ -1,13 +1,10 @@
 {
-  "applied_hash": "9f38f6c5eae62b09aa3ac9590c525958d728380008a6a2489c1f92245728565e",
-  "content_hash": "",
   "doc_link_id": "dl-xxp8f0",
-  "keywords": [],
+  "indexed_hash": "10d2198f5a99f1c0fbfedeb9284f37f4d6f3fc3c7eb09d9fb1241d0004a625e6",
   "last_check": {
     "result": "success"
   },
   "path": "specs/log-reader/design/DES-106_log_reader_basic_design.md",
-  "purpose": "",
   "references": [
     {
       "check": {
@@ -43,7 +40,7 @@
       },
       "kind": "section",
       "position": 4,
-      "recorded_path": "../requirements/APP-002_log_reader_overview_spec.md#6-守ること",
+      "recorded_path": "../requirements/APP-002_log_reader_overview_spec.md#6-守ること-",
       "source_section_id": null,
       "target_doc_id": "dl-8n9m57",
       "target_section_id": "dl-4bpaqz"
@@ -56,7 +53,7 @@
       },
       "kind": "section",
       "position": 5,
-      "recorded_path": "../requirements/APP-002_log_reader_overview_spec.md#7-非機能要件",
+      "recorded_path": "../requirements/APP-002_log_reader_overview_spec.md#7-非機能要件-",
       "source_section_id": null,
       "target_doc_id": "dl-8n9m57",
       "target_section_id": "dl-51f5dj"
@@ -95,7 +92,7 @@
       },
       "kind": "section",
       "position": 6,
-      "recorded_path": "../../shared/CLAUDE_CODE_LOG_SPEC.md#9-秘密情報個人情報-mandatory",
+      "recorded_path": "../../shared/CLAUDE_CODE_LOG_SPEC.md#9-秘密情報個人情報-mandatory-",
       "source_section_id": null,
       "target_doc_id": "dl-q6myca",
       "target_section_id": "dl-vy77mk"
@@ -108,7 +105,7 @@
       },
       "kind": "section",
       "position": 7,
-      "recorded_path": "../../shared/CLAUDE_CODE_LOG_SPEC.md#512-人間の入力の見分け方",
+      "recorded_path": "../../shared/CLAUDE_CODE_LOG_SPEC.md#512-人間の入力の見分け方-",
       "source_section_id": null,
       "target_doc_id": "dl-q6myca",
       "target_section_id": "dl-f2xn12"
@@ -120,6 +117,12 @@
       "heading": "5.3 セッションを探す",
       "position": 8,
       "section_id": "dl-1sjahr"
+    },
+    {
+      "content_hash": "21621db153e65520284eb89c00b869282299167f1ad6fd6f80a5451b8f57de7f",
+      "heading": "DES-106 log-reader 基本設計",
+      "position": 0,
+      "section_id": "dl-qb395d"
     },
     {
       "content_hash": "27f4aaaa58ebab62080d36b02cbd4abf4eb2b04f96078ba9b0892b0f70e982dd",
@@ -150,12 +153,6 @@
       "heading": "5.1 読む対象を決める（共通）",
       "position": 6,
       "section_id": "dl-1hxvfj"
-    },
-    {
-      "content_hash": "52a481ae9d0fb0aab7657b90bf381288abbe2fac4463830359625ec6b6a0e528",
-      "heading": "7. モジュール表",
-      "position": 16,
-      "section_id": "dl-nttdhc"
     },
     {
       "content_hash": "56278e1d63d81e4570e158597f61a5b1f2943d8d22eec5b3435e24aa6c1995d5",
@@ -194,16 +191,16 @@
       "section_id": "dl-51j7zh"
     },
     {
-      "content_hash": "cb122258d263b051efb68b0941e975c83ce29dbc51f5fb4dda2aaf8fee4fe439",
-      "heading": "DES-106 log-reader 基本設計",
-      "position": 0,
-      "section_id": "dl-qb395d"
-    },
-    {
       "content_hash": "da7a1e7018e24bd457c18d95f832b9531e304a1584afe998eaeb3458b70472d2",
       "heading": "5.9 Subagent に調査を任せる",
       "position": 14,
       "section_id": "dl-q81s0t"
+    },
+    {
+      "content_hash": "e7e201acd87c8ffec755fda4a0a6c0e528431a23987ebf0a9c66a848c8ee1dba",
+      "heading": "7. モジュール表",
+      "position": 16,
+      "section_id": "dl-nttdhc"
     },
     {
       "content_hash": "f326f0be8f59f0adb97c7884de243241c486b4890ee42c021738108c23bf5041",
@@ -223,8 +220,5 @@
       "position": 13,
       "section_id": "dl-y3yzak"
     }
-  ],
-  "summary": [],
-  "tasks": [],
-  "title": "DES-106 log-reader 基本設計"
+  ]
 }

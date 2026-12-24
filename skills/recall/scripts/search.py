@@ -10,6 +10,7 @@ import datetime
 import json
 
 import locations
+import records
 import starts
 from session import Session, blocks, local_iso, parse_ts
 
@@ -65,13 +66,20 @@ def excerpt(text, word):
     return text[start:end].replace("\r", " ").replace("\n", " ")
 
 
-def match_section(sess, section, words, include_tools):
+def has_words(text, words, any_word):
+    """小文字にした text が語を含むか。any_word なら 1 つでよく、そうでなければすべて要る（§7.1）。"""
+    return any(w in text for w in words) if any_word else all(w in text for w in words)
+
+
+def match_section(sess, section, words, include_tools, any_word=False):
     parts = section_parts(sess, section, include_tools)
     whole = "\n".join(text for _, text in parts).lower()
-    if not all(word in whole for word in words):
+    if not has_words(whole, words, any_word):
         return None
+    # 抜粋の語: すべての語を求めるときは最初の語、どれかでよいときは含まれる語のうち最初のもの
+    word = words[0] if not any_word else next(w for w in words if w in whole)
     for source, text in parts:
-        found = excerpt(text, words[0])
+        found = excerpt(text, word)
         if found is not None:
             return {"section": section.number, "timestamp": local_iso(section.timestamp),
                     "source": source, "excerpt": found}
@@ -95,25 +103,44 @@ def run(args, ctx):
     t = cursor.get("t") if cursor and cursor.get("t") else ctx.now.isoformat(timespec="microseconds")
     cutoff = parse_ts(t)
     words = split_keywords(args.keyword)
+    any_word = bool(getattr(args, "any_keyword", False))
     found, label = locations.sessions_in_scope(args.all_repos, ctx.skipped, ctx.git,
                                                since.timestamp() if since else None)
-    conditions = {"repo_log": label, "since": local_iso(since), "until": local_iso(until),
-                  "keywords": words, "include_tools": bool(args.include_tools)}
+    excluded = log_reader.excluded_session(args, ctx)
+    found = log_reader.without_session(found, excluded)
+    conditions = {"repo_log": label, "excluded_session": excluded,
+                  "since": local_iso(since), "until": local_iso(until),
+                  "keywords": words, "keyword_mode": "any" if any_word else "all", "include_tools": bool(args.include_tools)}
     results = []
     total_sections = 0
+    if any_word:
+        # どれかの語でよいときは、すべての語の形を 1 つの集合にする。照らせない語があれば絞らない
+        narrowing = words if all(records.keyword_prefilterable(w) for w in words) else []
+        lower = records.needs_lowering(narrowing)
+        needles = [set().union(*(records.needle_forms(w, lower=lower) for w in narrowing))] if narrowing else []
+    else:
+        narrowing = [w for w in words if records.keyword_prefilterable(w)]
+        lower = records.needs_lowering(narrowing)
+        needles = [records.needle_forms(w, lower=lower) for w in narrowing]
     for files, key in found:
+        # 結果に入りえないセッションは、記録として読まずに除く（§5.5）
+        if needles and not records.files_may_contain(files.content_paths(), needles, lower=lower):
+            continue
         sess = Session(files, ctx.skipped, key, cutoff)
         if not _overlaps(sess, since, until):
             continue
         item = {"session_id": sess.session_id, "repo_log": key, "period": sess.period(),
                 "title": sess.title, "title_source": sess.title_source}
         if words:
-            title_matched = bool(sess.title) and all(w in sess.title.lower() for w in words)
-            matched = [m for m in (match_section(sess, s, words, args.include_tools) for s in sess.sections) if m]
+            title_matched = bool(sess.title) and has_words(sess.title.lower(), words, any_word)
+            matched = [m for m in (match_section(sess, s, words, args.include_tools, any_word)
+                                   for s in sess.sections) if m]
             if not title_matched and not matched:
                 continue
+            # 抜粋は量を絞るが、一致した番号はすべて返す（§4.2）
             item.update({"title_matched": title_matched, "matched_sections": matched[:MATCHED_SECTIONS],
-                         "matched_section_count": len(matched)})
+                         "matched_section_count": len(matched),
+                         "matched_section_numbers": [m["section"] for m in matched]})
             total_sections += len(matched)
         else:
             total_sections += len(sess.sections)

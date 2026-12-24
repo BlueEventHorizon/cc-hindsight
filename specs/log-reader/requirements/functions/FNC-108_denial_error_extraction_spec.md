@@ -35,6 +35,7 @@ doc_link_id: dl-a4b2yn
 | ---- | ---- |
 | 期間 | 記録の日時の範囲 |
 | [リポジトリ別ログ] | 既定は今の[リポジトリ別ログ]。すべての[リポジトリ別ログ]も指定できる |
+| 今のセッションを除く | 今 Claude が会話しているセッションを結果から除く。既定では除かない。今の作業の会話が一致して、過去の記録が埋もれるのを防ぐため |
 | セッション | 特定のセッションに限る |
 | 種類 | [ツール呼び出し却下記録]だけ、[ツール呼び出し実行エラー記録]だけ、または両方。既定は両方 |
 | ツール | 特定のツールに限る |
@@ -69,5 +70,5 @@ Subagent ログの[ツール呼び出し却下記録]と[ツール呼び出し�
 
 [gls-001]: ../../glossary/GLS-001_log_reader_glossary.md "8a69b5692434 dl-1bvvqh"
 [fnc-107]: FNC-107_scene_detail_spec.md "345fa0ef86bd dl-mjgkd5"
-[dl-wny0bb]: ../APP-002_log_reader_overview_spec.md#2-前提条件 "9ffaafa81fe7 dl-wny0bb"
-[dl-4bpaqz]: ../APP-002_log_reader_overview_spec.md#6-守ること "9cb0585b420e dl-4bpaqz"
+[dl-wny0bb]: ../APP-002_log_reader_overview_spec.md#2-前提条件- "9ffaafa81fe7 dl-wny0bb"
+[dl-4bpaqz]: ../APP-002_log_reader_overview_spec.md#6-守ること- "9cb0585b420e dl-4bpaqz"

@@ -1,13 +1,10 @@
 {
-  "applied_hash": "be161fc229df8545b24685eb1568a1dcd0a269d93caa977c51840fe1ea8ff826",
-  "content_hash": "",
   "doc_link_id": "dl-8n9m57",
-  "keywords": [],
+  "indexed_hash": "be161fc229df8545b24685eb1568a1dcd0a269d93caa977c51840fe1ea8ff826",
   "last_check": {
     "result": "success"
   },
   "path": "specs/log-reader/requirements/APP-002_log_reader_overview_spec.md",
-  "purpose": "",
   "references": [
     {
       "check": {
@@ -108,7 +105,7 @@
       },
       "kind": "section",
       "position": 7,
-      "recorded_path": "../../shared/CLAUDE_CODE_LOG_SPEC.md#9-秘密情報個人情報-mandatory",
+      "recorded_path": "../../shared/CLAUDE_CODE_LOG_SPEC.md#9-秘密情報個人情報-mandatory-",
       "source_section_id": null,
       "target_doc_id": "dl-q6myca",
       "target_section_id": "dl-vy77mk"
@@ -217,8 +214,5 @@
       "position": 14,
       "section_id": "dl-51f5dj"
     }
-  ],
-  "summary": [],
-  "tasks": [],
-  "title": "APP-002 log-reader 全体概要 要件定義書"
+  ]
 }

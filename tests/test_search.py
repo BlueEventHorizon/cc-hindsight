@@ -90,6 +90,77 @@ class TestSearch(unittest.TestCase):
         self.assertEqual(without["items"], [])
         self.assertEqual(with_tools["items"][0]["matched_sections"][0]["source"], "tool")
 
+    def test_exclude_current(self):
+        for sid, day in (("aaaaaaaa-1", "01"), ("bbbbbbbb-2", "02")):
+            log = session(self.repo, sid, "2026-12-%sT10:00:00.000Z" % day, "needle-word の依頼")
+            tid = log.tool_use("Edit", {"file_path": self.repo + "/a.py", "old_string": "a", "new_string": "b"})
+            log.tool_result(tid, "ok", tool_use_result={"filePath": self.repo + "/a.py", "structuredPatch": []})
+            tid = log.tool_use("Bash", {"command": "false"})
+            log.tool_result(tid, "Exit code 1", is_error=True)
+            self.cfg.add_session("p", log)
+        saved = os.environ.get("CLAUDE_CODE_SESSION_ID")
+        try:
+            os.environ["CLAUDE_CODE_SESSION_ID"] = "bbbbbbbb-2"
+            for argv in (("search", "--keyword", "needle-word"), ("failures",), ("file-history", "a.py")):
+                with InRepo(self.repo):
+                    _, _, every = run_cli(*argv)
+                    _, _, data = run_cli(*argv, "--exclude-current")
+                self.assertEqual({i["session_id"] for i in every["items"]}, {"aaaaaaaa-1", "bbbbbbbb-2"}, argv)
+                self.assertEqual({i["session_id"] for i in data["items"]}, {"aaaaaaaa-1"}, argv)
+                self.assertEqual(data["conditions"]["excluded_session"], "bbbbbbbb-2")
+            del os.environ["CLAUDE_CODE_SESSION_ID"]
+            _, _, data = self.search("--keyword", "needle-word", "--exclude-current")
+            self.assertEqual(len(data["items"]), 2)
+            self.assertIsNone(data["conditions"]["excluded_session"])
+            self.assertTrue(any("CLAUDE_CODE_SESSION_ID" in n for n in data["notes"]))
+        finally:
+            if saved is None:
+                os.environ.pop("CLAUDE_CODE_SESSION_ID", None)
+            else:
+                os.environ["CLAUDE_CODE_SESSION_ID"] = saved
+
+    def test_any_keyword(self):
+        a = session(self.repo, "aaaaaaaa-1", "2026-12-01T10:00:00.000Z", "ファイルを改名した")
+        b = session(self.repo, "bbbbbbbb-2", "2026-12-02T10:00:00.000Z", "Rename the module")
+        c = session(self.repo, "cccccccc-3", "2026-12-03T10:00:00.000Z", "関係のない話")
+        d = session(self.repo, "dddddddd-4", "2026-12-04T10:00:00.000Z", "依頼")
+        d.raw({"type": "custom-title", "customTitle": "リネームの整理", "sessionId": "dddddddd-4"})
+        for log in (a, b, c, d):
+            self.cfg.add_session("p", log)
+        _, _, both = self.search("--keyword", "改名 rename リネーム")
+        self.assertEqual(both["items"], [])
+        _, _, data = self.search("--keyword", "改名 rename リネーム", "--any-keyword")
+        found = {i["session_id"]: i for i in data["items"]}
+        self.assertEqual(set(found), {"aaaaaaaa-1", "bbbbbbbb-2", "dddddddd-4"})
+        self.assertEqual(data["conditions"]["keyword_mode"], "any")
+        self.assertIn("改名", found["aaaaaaaa-1"]["matched_sections"][0]["excerpt"])
+        self.assertIn("Rename", found["bbbbbbbb-2"]["matched_sections"][0]["excerpt"])
+        self.assertTrue(found["dddddddd-4"]["title_matched"])
+        # 照らせない語（[画像] の一部）を含んでも、事前の絞り込みで一致を落とさない
+        _, _, img = self.search("--keyword", "画像 改名", "--any-keyword")
+        self.assertIn("aaaaaaaa-1", {i["session_id"] for i in img["items"]})
+
+    def test_all_matched_section_numbers(self):
+        log = session(self.repo, "aaaaaaaa-1", "2026-12-01T10:00:00.000Z", "依頼 0")
+        for n in range(1, 9):
+            log.user("依頼 %d" % n, promptSource="typed")
+            log.assistant_text("needle-word を見た" if n % 2 == 0 else "別の話")
+        self.cfg.add_session("p", log)
+        _, _, data = self.search("--keyword", "needle-word")
+        item = data["items"][0]
+        # 作業区間 1 は「依頼 0」、以降 n+1 が「依頼 n」。偶数の n（2,4,6,8）が一致する
+        self.assertEqual(item["matched_section_numbers"], [3, 5, 7, 9])
+        self.assertEqual(item["matched_section_count"], 4)
+        self.assertEqual([m["section"] for m in item["matched_sections"]], [3, 5, 7, 9])
+        many = session(self.repo, "bbbbbbbb-2", "2026-12-02T10:00:00.000Z", "依頼")
+        for n in range(7):
+            many.user("needle-word %d" % n, promptSource="typed")
+        self.cfg.add_session("p", many)
+        _, _, data = self.search("--keyword", "needle-word")
+        item = {i["session_id"]: i for i in data["items"]}["bbbbbbbb-2"]
+        self.assertEqual(item["matched_section_numbers"], [2, 3, 4, 5, 6, 7, 8])
+        self.assertEqual(len(item["matched_sections"]), 5)
+
     def test_no_keyword_and_period_and_repo_scope(self):
         self.cfg.add_session("p", session(self.repo, "aaaaaaaa-1", "2026-11-01T10:00:00.000Z", "古い"))
         self.cfg.add_session("p", session(self.repo, "bbbbbbbb-2", "2026-12-10T10:00:00.000Z", "新しい"))

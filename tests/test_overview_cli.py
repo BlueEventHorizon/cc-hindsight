@@ -35,6 +35,47 @@ def sample_session(cwd="/work/repo", session_id="0f6c2d1e-aaaa-bbbb-cccc-0000000
 
 
 class TestOverview(unittest.TestCase):
+    def test_sections_range(self):
+        with TempDir() as d, ConfigDir(d) as cfg:
+            log = SyntheticLog(session_id="0f6c2d1e-aaaa-bbbb-cccc-000000000009", cwd="/work/repo")
+            for n in range(1, 7):
+                log.user("依頼 %d" % n, promptSource="typed")
+            cfg.add_session("p", log)
+            code, _, data = run_cli("overview", "0f6c2d1e", "--sections", "2-4")
+            self.assertEqual(code, 0)
+            self.assertEqual([i["section"] for i in data["items"]], [2, 3, 4])
+            self.assertEqual(data["session"]["section_count"], 6)
+            self.assertEqual(data["conditions"]["sections"], {"first": 2, "last": 4})
+            self.assertEqual(data["quantity"]["sections"], 3)
+            _, _, one = run_cli("overview", "0f6c2d1e", "--sections", "5")
+            self.assertEqual([i["section"] for i in one["items"]], [5])
+            _, _, none = run_cli("overview", "0f6c2d1e", "--sections", "10-12")
+            self.assertEqual(none["items"], [])
+            self.assertTrue(any("範囲に作業区間がありません" in n for n in none["notes"]))
+            for bad in ("4-2", "0", "a-b", "1-"):
+                code, _, err = run_cli("overview", "0f6c2d1e", "--sections", bad)
+                self.assertEqual(code, 2, bad)
+                self.assertEqual(err["error"]["kind"], "bad_arguments")
+
+    def test_slash_command_start(self):
+        with TempDir() as d, ConfigDir(d) as cfg:
+            log = SyntheticLog(session_id="0f6c2d1e-aaaa-bbbb-cccc-000000000008", cwd="/work/repo")
+            log.user("<command-name>/recall</command-name>\n<command-message>recall</command-message>\n"
+                     "<command-args>前回の作業</command-args>", promptSource="typed")
+            log.user("<command-message>commit</command-message>\n<command-name>/commit</command-name>",
+                     promptSource="typed")
+            cfg.add_session("p", log)
+            _, _, data = run_cli("overview", "0f6c2d1e")
+            self.assertEqual(data["items"][0]["start"]["command"], "/recall")
+            self.assertEqual(data["items"][0]["start"]["head"], "/recall 前回の作業")
+            self.assertEqual(data["items"][1]["start"], {"kind": "人手入力プロンプト", "command": "/commit",
+                                                        "head": "/commit"})
+            self.assertEqual(data["session"]["title"], "/recall 前回の作業")
+            _, _, detail = run_cli("detail", "0f6c2d1e", "1")
+            start = detail["items"][0]
+            self.assertEqual(start["command"], "/recall")
+            self.assertTrue(start["text"].startswith("<command-name>/recall</command-name>"))
+
     def test_structure(self):
         with TempDir() as d, ConfigDir(d) as cfg:
             log, t3 = sample_session()
@@ -61,7 +102,7 @@ class TestOverview(unittest.TestCase):
         self.assertEqual(session["ending"], "最後の応答")
         self.assertEqual(session["title"], "最初の依頼")
         first, second = data["items"]
-        self.assertEqual(first["start"], {"kind": "人手入力プロンプト", "head": "最初の依頼"})
+        self.assertEqual(first["start"], {"kind": "人手入力プロンプト", "command": None, "head": "最初の依頼"})
         self.assertEqual(first["tools"], {"Edit": 1, "Bash": 1, "Agent": 1, "Write": 1})
         # 変更したファイルは、リポジトリ別ログのルート（git でないので作業ディレクトリ）からの相対パス。Subagent の分も含む
         self.assertEqual(first["changed_files"], ["src/a.py", "docs/x.md"])

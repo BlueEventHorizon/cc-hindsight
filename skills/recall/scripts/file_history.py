@@ -9,6 +9,7 @@ import datetime
 import os
 
 import locations
+import records
 from detail import make_diff
 from overview import start_info
 from session import CHANGE_TOOLS, READ_TOOLS, Session, local_iso, parse_ts, tool_path
@@ -79,13 +80,19 @@ def run(args, ctx):
     target = Target(args.file, ctx.git)
     targets, label = locations.sessions_in_scope(args.all_repos, ctx.skipped, ctx.git,
                                                  since.timestamp() if since else None)
-    conditions = {"repo_log": label, "file": target.path, "include_reads": bool(args.include_reads),
+    excluded = log_reader.excluded_session(args, ctx)
+    targets = log_reader.without_session(targets, excluded)
+    conditions = {"repo_log": label, "excluded_session": excluded, "file": target.path, "include_reads": bool(args.include_reads),
                   "since": local_iso(since), "until": local_iso(until)}
     tools = dict(CHANGE_TOOLS)
     if args.include_reads:
         tools.update(READ_TOOLS)
     found = []
+    # ツールの入力のパスは、絶対でも相対でもファイル名を含むので、ファイル名を含まないセッションは読まずに除く（§5.5）
+    needles = [records.needle_forms(os.path.basename(target.path))]
     for files, key in targets:
+        if not records.files_may_contain(files.content_paths(), needles):
+            continue
         sess = Session(files, ctx.skipped, key)
         ctx.notes.extend("%s: %s" % (sess.session_id, n) for n in sess.notes)
         for call in sess.all_tool_calls():

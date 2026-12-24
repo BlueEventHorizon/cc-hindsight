@@ -125,7 +125,8 @@ class _Builder:
             if kind == "user":
                 text = starts.body_text((rec.get("message") or {}).get("content"))
                 if agent is None and uuid and uuid == section.start_uuid:
-                    self.add(section, {"kind": "start", "start_kind": section.start_kind, "text": text},
+                    self.add(section, {"kind": "start", "start_kind": section.start_kind,
+                                       "command": section.start_command, "text": text},
                              "%s:%s:0" % (prefix, uuid))
                 elif agent is not None and index == agent.prompt_index:
                     self.add(section, {"kind": "subagent_prompt", "text": agent.prompt_text},

@@ -78,6 +78,7 @@ python3 "${CLAUDE_SKILL_DIR}/scripts/log_reader.py" <機能> [機能の指定] [
 | 指定 | 内容 | 使える機能 |
 | ---- | ---- | ---------- |
 | `--all-repos` | すべての[リポジトリ別ログ]を対象にする。指定しなければ、今の作業ディレクトリの[リポジトリ別ログ]だけを対象にする（dl-4bpaqz） | search、failures、file-history |
+| `--exclude-current` | 今のセッションを対象から除く。今のセッションは、Claude Code が窓口係（Script）の環境に渡す環境変数 `CLAUDE_CODE_SESSION_ID` で知る。無いときは除かず、`notes` に知らせる。除いたセッションの識別子を `conditions.excluded_session` に出す（除かないときは `null`） | search、failures、file-history |
 | `--since <時点>`、`--until <時点>` | 期間。`YYYY-MM-DD`（その日の始まり・終わり、手元の時刻）、ISO 8601 の日時、`<N>d`（今から N 日前）のいずれか。両端を含む | search、failures、file-history |
 | `--count-only` | 量の見積りだけを返し、内容は返さない（[§8.2][dl-a3v687]、dl-4bpaqz） | すべて |
 | `--cursor <続きの指定>` | 前の結果の続きを返す（[§8.3][dl-8hc5bm]、dl-4bpaqz） | すべて |
@@ -89,20 +90,22 @@ python3 "${CLAUDE_SKILL_DIR}/scripts/log_reader.py" <機能> [機能の指定] [
 ### 3.2 探す <!-- dl-fpn87s -->
 
 ```text
-log_reader.py search [--keyword <語>]... [--include-tools] [共通の指定]
+log_reader.py search [--keyword <語>]... [--any-keyword] [--include-tools] [共通の指定]
 ```
 
 - `--keyword` の値は、空白（半角・全角）で語に分ける。繰り返して指定した語も合わせる。すべての語を含むものだけを一致とする（[§7.1][dl-a7vvnw]、dl-am5t6w）
+- `--any-keyword` は、どれか 1 つの語を含むものを一致とする。`conditions.keyword_mode` は、指定したとき `any`、しないとき `all` である（[§7.1][dl-a7vvnw]、dl-am5t6w）
 - `--include-tools` は、キーワードの検索対象に[ツール呼び出し記録]の入力と結果を加える（dl-am5t6w）
 - キーワードを省略したときは、期間と[リポジトリ別ログ]だけで探す（dl-am5t6w）
 
 ### 3.3 全体を見る <!-- dl-8h7fy5 -->
 
 ```text
-log_reader.py overview <セッションの識別子> [--count-only] [--cursor <続きの指定>]
+log_reader.py overview <セッションの識別子> [--sections <N>|<A>-<B>] [--count-only] [--cursor <続きの指定>]
 ```
 
-- 入力はセッションの識別子だけである（dl-t0fcws）
+- 入力はセッションの識別子と、[起点区切りの作業区間]の範囲である（dl-t0fcws）
+- `--sections` は、返す[起点区切りの作業区間]を、[§6.2][dl-e97mrs] の番号の範囲で絞る。`N` は 1 つ、`A-B` は A から B まで（両端を含む）である。1 以上で A ≦ B でなければ、指定の誤り（`bad_arguments`）にする。範囲に[起点区切りの作業区間]が無いときは、0 件と、そのことの知らせ（`notes`）を返す。省略したときは、すべてを返す
 
 ### 3.4 詳しく見る <!-- dl-y3tkrg -->
 
@@ -195,13 +198,15 @@ log_reader.py file-history <ファイル> [--include-reads] [共通の指定]
   "matched_sections": [
     {"section": 12, "timestamp": "…", "source": "response", "excerpt": "…"}
   ],
-  "matched_section_count": 7
+  "matched_section_count": 7,
+  "matched_section_numbers": [12, 15, 31, 40, 41, 77, 80]
 }
 ```
 
 - `title_source` は `custom`（利用者が付けた）、`ai`（自動生成）、`first_prompt`（最初の[人手入力プロンプト]の冒頭 80 字）のいずれか（dl-fa3kgw）
-- キーワードを指定したときだけ、`title_matched`・`matched_sections`・`matched_section_count` を付ける。セッションのタイトルに一致したときは `title_matched` を `true` にする（dl-fa3kgw）
+- キーワードを指定したときだけ、`title_matched`・`matched_sections`・`matched_section_count`・`matched_section_numbers` を付ける。セッションのタイトルに一致したときは `title_matched` を `true` にする（dl-fa3kgw）
 - `matched_sections` は、一致した[起点区切りの作業区間]を、番号の小さい順に 5 件まで出す。件数の全体は `matched_section_count` に出す。`source` は一致した箇所の種類（`prompt`（[人手入力プロンプト]）、`response`、`compact_summary`、`subagent`、`tool`）、`excerpt` は一致した箇所の前後 60 字ずつ（改行は空白にする）である（dl-fa3kgw）
+- `matched_section_numbers` は、一致した[起点区切りの作業区間]の番号のすべてを、小さい順に出す。抜粋の無い 6 件目以降も、番号から[詳しく見る][dl-y3tkrg]へ進めるようにするため（dl-fa3kgw）
 
 ### 4.3 全体を見るの結果 <!-- dl-pk8wvs -->
 
@@ -215,12 +220,13 @@ log_reader.py file-history <ファイル> [--include-reads] [共通の指定]
     "prs": [{"number": 12, "url": "…", "repository": "…"}],
     "continued_in": null,
     "plan": {"status": "present", "path": "…/plans/xxx.md", "content": "…"},
-    "ending": "…"
+    "ending": "…",
+    "section_count": 157
   },
   "items": [
     {
       "section": 1, "timestamp": "…",
-      "start": {"kind": "人手入力プロンプト", "head": "…"},
+      "start": {"kind": "人手入力プロンプト", "command": null, "head": "…"},
       "tools": {"Bash": 5, "Edit": 2},
       "changed_files": ["specs/log-reader/design/DES-106_log_reader_basic_design.md"],
       "denied": 0, "errors": 1,
@@ -230,6 +236,8 @@ log_reader.py file-history <ファイル> [--include-reads] [共通の指定]
 }
 ```
 
+- `section_count` は、そのセッションの[起点区切りの作業区間]の数のすべてである。`--sections` で絞っても変わらない。`items` と `quantity` は、絞った範囲の分である（dl-t0fcws）
+- `start.command` は、スラッシュコマンドの実行（[§6.1][dl-fjpbck] の 3）のときのコマンドの名前（`/recall` 等）、それ以外は `null` である。そのときの `head` は、タグを除いて「名前 引数」の形にした文の冒頭である（dl-et400r）
 - `start.kind` は[作業区間の起点]の種類（[§6.1][dl-fjpbck]）、`head` は[作業区間の起点]の本文の冒頭 200 字である。[人手入力プロンプト]でない[作業区間の起点]にも `head` を付ける。種類だけでは、どのエージェントからのメッセージか分からないためである（dl-et400r）
 - `tools` は、その[起点区切りの作業区間]の[ツール呼び出し記録]のツールごとの件数である。[§6.4][dl-6dryxy] で属させた Subagent ログの分も含める（dl-et400r）
 - `changed_files` は、実行された（[ツール呼び出し却下記録]でも[ツール呼び出し実行エラー記録]でもない）変更のツール（[§7.5][dl-q48gkf] の表）のファイルである。[リポジトリ別ログ]のルートの下ならルートからの相対パス、それ以外は絶対パスで出す。Subagent ログの分も含める（dl-et400r）
@@ -246,7 +254,7 @@ log_reader.py file-history <ファイル> [--include-reads] [共通の指定]
 `items` の 1 件は、記録の 1 つの項目である。記録の順に並べる（dl-sby9mb）。
 
 ```json
-{"section": 12, "seq": 0, "kind": "start", "start_kind": "人手入力プロンプト", "text": "…"}
+{"section": 12, "seq": 0, "kind": "start", "start_kind": "人手入力プロンプト", "command": null, "text": "…"}
 {"section": 12, "seq": 1, "kind": "response", "text": "…"}
 {"section": 12, "seq": 2, "kind": "tool", "tool_use_id": "toolu_…", "name": "Edit",
  "input": {"file_path": "…", "replace_all": false}, "diff": "@@ -10,3 +10,4 @@\n …",
@@ -259,7 +267,7 @@ log_reader.py file-history <ファイル> [--include-reads] [共通の指定]
 
 | `kind` | 内容 |
 | ------ | ---- |
-| `start` | [作業区間の起点]。`start_kind`（[§6.1][dl-fjpbck] の判定の結果）と本文 `text`（省略しない）（dl-sby9mb） |
+| `start` | [作業区間の起点]。`start_kind`（[§6.1][dl-fjpbck] の判定の結果）、スラッシュコマンドの名前 `command`（[§6.1][dl-fjpbck]。スラッシュコマンドの実行でなければ `null`）と本文 `text`（記録のとおり。省略しない）（dl-sby9mb） |
 | `subagent_prompt` | Subagent への指示。Subagent ログの最初の、ツールの結果でない `user` の記録の本文 `text`（省略しない）。[作業区間の起点]ではなく、新しい[起点区切りの作業区間]を始めない（dl-sby9mb、dl-keqn20） |
 | `response` | Claude の応答の本文（省略しない）。同じ応答の text ブロックを 1 つにまとめる（dl-sby9mb） |
 | `tool` | [ツール呼び出し記録]。`name`、`input`、`diff`、`status`（`ok`・`denied`・`error`・`no_result`）、`denial_reason`（[ツール呼び出し却下記録]のとき）、`result`（結果の本文。[ツール呼び出し実行エラー記録]のときはその文面）（dl-sby9mb） |
@@ -299,13 +307,13 @@ log_reader.py file-history <ファイル> [--include-reads] [共通の指定]
   "agent": null,
   "operation": "edit", "path": "/path/to/repo/specs/…/DES-106_log_reader_basic_design.md",
   "added": 4, "removed": 1,
-  "start": {"kind": "人手入力プロンプト", "head": "…"}
+  "start": {"kind": "人手入力プロンプト", "command": null, "head": "…"}
 }
 ```
 
 - `operation` は `create`（作成）、`edit`（編集）、`read`（読み取り）のいずれか（dl-g855yb）
 - `added`・`removed` は変更のときだけ付ける（[§7.5][dl-q48gkf]、dl-g855yb）
-- `start` は、その[起点区切りの作業区間]の[作業区間の起点]の種類と冒頭 200 字である（dl-g855yb）
+- `start` は、その[起点区切りの作業区間]の[作業区間の起点]の種類、スラッシュコマンドの名前、冒頭 200 字である。形は [§4.3][dl-pk8wvs] の `start` と同じ（dl-g855yb）
 - 差分そのものは出さない。[詳しく見る][fnc-107]で得る（dl-6wnk0v）
 
 ## 5. 読み取り <!-- dl-xfr8tp -->
@@ -345,9 +353,10 @@ log_reader.py file-history <ファイル> [--include-reads] [共通の指定]
 記録読取係の M-07・M-08・M-09（[DES-106 §7][dl-nttdhc]）を、次のように実現する。
 
 1. ファイルを読み取り専用で開く（`encoding="utf-8"`、`errors="replace"`）。開けない・読めない（`OSError`）ときは、空の並びを返し、`skipped.unreadable_files` に加える（dl-sk2mvj）
-2. 1 行ずつ `json.loads` で読む。空の行は無視する。読めない行、JSON のオブジェクトでない行は捨てて、`skipped.bad_lines` に数える。実行中のセッションの末尾の書きかけの行も、ここで捨てられる（dl-sk2mvj、[DES-106 §6][dl-t53ney] の会話ログ）
-3. 記録の `type` が下の表に無ければ、捨てる。表にある種類は、表の項目だけを新しい辞書に写して返す。写さない項目は、後ろの係に渡らない（dl-4bpaqz）
-4. 写すかどうかは、記録の種類と項目の名前だけで決める。値の内容は見ない。会話の本文は、写すときに変えない（dl-4bpaqz）
+2. 1 行ずつ、下の表の種類の印（`"type":"<種類>"`。コロンの後の空白の有無を問わない）を含むかを見る。含まない行は、表の種類の記録ではありえないので、JSON として読まずに捨てる。空でなければ捨てた記録に数え、`skipped.bad_lines` には数えない。会話ログの約 6 割（バイト数）は、表に無い種類（`attachment`・`api-request-blob` 等）の記録であり、それを JSON として読まずに済ませるためである（[§5.5][dl-9avg39]）
+3. 印を含む行を `json.loads` で読む（UTF-8 として読めないバイトは置き換える）。読めない行、JSON のオブジェクトでない行は捨てて、`skipped.bad_lines` に数える。実行中のセッションの末尾の書きかけの行も、ここで捨てられる（dl-sk2mvj、[DES-106 §6][dl-t53ney] の会話ログ）
+4. 記録の `type` が下の表に無ければ、捨てる。表にある種類は、表の項目だけを新しい辞書に写して返す。写さない項目は、後ろの係に渡らない（dl-4bpaqz）
+5. 写すかどうかは、記録の種類と項目の名前だけで決める。値の内容は見ない。会話の本文は、写すときに変えない（dl-4bpaqz）
 
 **使う種類と項目**
 
@@ -387,6 +396,22 @@ Subagent のメタデータ（`.meta.json`）は `agentType`・`description`・`
 - `slug` が無ければ `none`、ファイルが無ければ `absent`、あるのに開けない・UTF-8 として読めないときは `unreadable` を返す。`unreadable` のときは、`skipped.unreadable_plan` にパスと理由を入れる（dl-sk2mvj、dl-et400r）
 - 内容は、伏せ字にせず、そのまま返す（dl-4bpaqz）
 
+### 5.5 事前の絞り込み<!-- dl-9avg39 -->
+
+探す・抽出・逆引き（[§3.2][dl-fpn87s]・[§3.5][dl-90860d]・[§3.6][dl-tyxee3]）は、セッションを組み立てる前に、そのセッションのファイル（会話ログ・Subagent ログ・`custom-title.json`）をバイト列のまま読み、結果に入りえないセッションを除く。記録読取係が行い、ファイルの中身を後ろの係に渡さない。
+
+| 機能 | 除くセッション |
+| ---- | -------------- |
+| 探す | `--keyword` のどれかの語を、どのファイルも含まない。`--any-keyword` のときは、どの語も、どのファイルも含まない（照らせない語が 1 つでもあれば除かない） |
+| 抽出 | どのファイルも、`"is_error":true`（コロンの後に空白がある形を含む）と `"toolDenialKind"` のどちらも含まない |
+| 逆引き | どのファイルも、指定したファイルの名前（パスの最後の要素）を含まない。ツールの入力のパスは、絶対パスでも相対パスでもファイルの名前を含むためである |
+
+- 語とファイルの名前は、そのままの形と、JSON の文字列としてエスケープした形（`"`・`\` のエスケープ、非 ASCII を `\uXXXX` にした形。16 進は大文字と小文字の両方）のどれかがあれば、含むとする。書き手によって、非 ASCII をそのまま書くこともエスケープすることもあるためである
+- 探すの照合は英字の大文字と小文字を区別しないので（[§7.1][dl-a7vvnw]）、語に ASCII の英字があるときは、ファイルの中身の ASCII の英字を小文字にしてから照らす。次の語では除かない（照らさずに組み立てる）: 大文字と小文字のある非 ASCII の文字を含む語（中身の小文字化が ASCII に限られるため）、画像の置き換えの文字列 `[画像]` の一部になる語（ファイルに書かれていないため）
+- 読めないファイルがあるときは除かず、組み立てて、読み取りの係が `skipped` に報告する
+- 除くのは結果に入りえないセッションだけなので、結果は除かない場合と同じである。除いたセッションの読めない行は `skipped.bad_lines` に数えない
+- 照らすのは生のバイト列であり、索引もキャッシュも作らない（[§11][dl-49x4rr]）
+
 ## 6. セッションの組み立て <!-- dl-wgnmdx -->
 
 セッション構築係の M-11・M-12（[DES-106 §7][dl-nttdhc]）を、[§6.1][dl-fjpbck]〜[§6.5][dl-t9m936] で実現する。1 回の呼び出しで、セッションを 1 つずつ組み立て、機能の結果に要る分だけを残して捨てる。最も大きいセッションも、メモリに全体を抱えずに済ませるためである。
@@ -416,6 +441,7 @@ Subagent のメタデータ（`.meta.json`）は `agentType`・`description`・`
 - 5・6 は、そのセッションが始めた処理（バックグラウンドの処理、Subagent）の結果であり、新しい作業を始めない（[用語集][gls-001]）。6 を 8 より先に判定する。Subagent の報告は `origin.kind: peer` を持つためである（観測では `origin.kind: peer` の 2,685 件すべてが `origin.handback` を持つ）
 - 7・8 を 9 より先に判定する。他のエージェントからのメッセージと自動継続には `isMeta: true` が付くためである（[ログ仕様 §5.1.2][dl-f2xn12]）。9 を先にすると、これらが起点にならない
 - 13 は、`promptSource` と `origin` が付かない版の記録のためである。観測では、これらの項目が無く `isMeta` でもない入力は、Subagent への指示・スラッシュコマンド・その出力・`/compact` の入力だけだった。Subagent への指示は Subagent ログにしか無く、メインセッションでは判定しない。スラッシュコマンドとその出力は 2・3 で、中断の通知は 4 で分けている
+- 3 の本文は、`<command-name>`（`/` で始まる名前）・`<command-message>`・`<command-args>` のタグだけでできている（観測 639 件すべて。タグの順は版によって異なる）。結果では、コマンドの名前を `command` に出し、`head` と検索の照合には「名前 引数」（引数が無ければ名前だけ）の形にした文を使う。タグのままでは冒頭が `<command-name>` で埋まり、何をしたかが読めないためである。タグの外に文がある・名前が無い本文は、形を変えない。詳しく見るの `text` は、記録のとおりに出す
 - `coordinator` は 12 に当たり、記録された値のまま種類にする。[用語集][gls-001]の種類のどれに当たるかを、記録から確かめられないためである
 
 ### 6.2 起点区切りの作業区間と識別子 <!-- dl-e97mrs -->
@@ -475,17 +501,17 @@ M-12（[DES-106 §7][dl-nttdhc]）の「Subagent ログを起動した[起点区
 
 セッション検索係の M-14（[DES-106 §7][dl-nttdhc]）を、次のように実現する。
 
-- 照合の単位は、[起点区切りの作業区間]とセッションのタイトルである。1 つの単位がすべての語を含むときに一致とする。セッションは、タイトルか、どれかの[起点区切りの作業区間]が一致すれば一致とする（dl-am5t6w）
+- 照合の単位は、[起点区切りの作業区間]とセッションのタイトルである。1 つの単位がすべての語を含むときに一致とする。`--any-keyword` のときは、1 つの単位がどれか 1 つの語を含めば一致とする。セッションは、タイトルか、どれかの[起点区切りの作業区間]が一致すれば一致とする（dl-am5t6w）
 - 単位をセッション全体にしないのは、語がばらばらの[起点区切りの作業区間]にあるだけで一致になると、関係の薄いセッションが多く混ざり、一致した[起点区切りの作業区間]も示せないためである。1 つの[起点区切りの作業区間]に複数の語がそろっていることを、関係の強さの印にする
 - 英字の大文字と小文字は、照合する文字列と語の両方を `str.lower()` にして区別しない（dl-am5t6w）
 - [起点区切りの作業区間]の既定の検索対象（dl-sx49w4）
-  - [人手入力プロンプト]の本文（[§6.1][dl-fjpbck] で[人手入力プロンプト]と判定した[作業区間の起点]）。ほかの種類の[作業区間の起点]（他のエージェントからのメッセージなど）の本文は、要件の既定の検索対象に無いので照合しない
+  - [人手入力プロンプト]の本文（[§6.1][dl-fjpbck] で[人手入力プロンプト]と判定した[作業区間の起点]）。スラッシュコマンドの実行は、「名前 引数」の形にした文を照合する。ほかの種類の[作業区間の起点]（他のエージェントからのメッセージなど）の本文は、要件の既定の検索対象に無いので照合しない
   - Claude の応答の本文（`text` ブロック）
   - compact で作られた要約（`isCompactSummary` の記録の本文）
   - その[起点区切りの作業区間]に属する Subagent ログの、Subagent への指示と応答の本文
 - `--include-tools` のときは、さらに、[ツール呼び出し記録]の入力（`input` の値を JSON 文字列にしたもの）と結果の本文を加える（メインセッションと Subagent ログの両方）（dl-am5t6w）
 - compact より前の記録も、ファイルにあるので、そのまま照合する（dl-sx49w4）
-- 抜粋は、一致した単位の中で、最初の語が最初に現れた箇所の前後 60 字ずつとする。`source` には、その箇所の種類を入れる（[§4.2][dl-6jfhy5]）
+- 抜粋は、一致した単位の中で、最初の語（`--any-keyword` のときは、その単位が含む語のうち最初の語）が最初に現れた箇所の前後 60 字ずつとする。`source` には、その箇所の種類を入れる（[§4.2][dl-6jfhy5]）
 - 期間は、セッションの記録がある期間と、指定した期間が重なれば一致とする（dl-am5t6w）
 
 ### 7.2 概観のまとめ方 <!-- dl-24b17r -->
@@ -730,7 +756,7 @@ model: inherit
 ## 11. 動作の原理 <!-- dl-49x4rr -->
 
 - **会話ログを変えない**: 窓口係（Script）は、ファイルを読み取り専用でだけ開き、書き込むファイルを持たない。呼び出す外部のコマンドは `git rev-parse` だけで、リポジトリを変えない（dl-4bpaqz、[DES-106 §2][dl-8gmed2] の S-19）
-- **保存するデータを持たない**: 索引もキャッシュも持たず、呼び出しごとに会話ログを読み直す。結果は標準出力にだけ書く。保存するデータを持たないので、監視もバックアップも要らない（dl-51f5dj）。会話ログの保存・延命と意味検索の索引は、範囲に含めない（dl-4kx8qx）。読み直す時間は測っていない。[§1][dl-9qbw7g]の実測では、JSON として読むだけで、すべての[リポジトリ別ログ]に 17.5 秒かかった。性能の目標は定めていないので、実際に使って判断する（dl-51f5dj）
+- **保存するデータを持たない**: 索引もキャッシュも持たず、呼び出しごとに会話ログを読み直す。結果は標準出力にだけ書く。保存するデータを持たないので、監視もバックアップも要らない（dl-51f5dj）。会話ログの保存・延命と意味検索の索引は、範囲に含めない（dl-4kx8qx）。[§1][dl-9qbw7g]の実測では、JSON として読むだけで、すべての[リポジトリ別ログ]に 17.5 秒かかった。表に無い種類の行を読まないこと（[§5.3][dl-9pk3ez]）と事前の絞り込み（[§5.5][dl-9avg39]）により、すべての[リポジトリ別ログ]（3.4GB）を対象にした探す・抽出・逆引きは、16〜20 秒から 8〜10 秒になった（2026-12 の実測）。性能の目標は定めていないので、実際に使って判断する（dl-51f5dj）
 - **外部へ送らない**: 標準ライブラリだけを使い、ネットワークを使わない（[§2.2][dl-d34bd0]、dl-51f5dj、dl-yfwr4m）。調査係（Subagent）に渡る内容は、Claude が直接読むのと同じ経路でモデルに渡るもので、外部のサービスへ送るものではない
 - **[ログ仕様 §9][dl-vy77mk] の項目を出さない**: 記録読取係が、使う種類と項目だけを写すので、表に無い項目は後ろの係に渡らない（[§5.3][dl-9pk3ez]、dl-4bpaqz）
 - **形式が変わっても止まらない**: 知らない種類の記録・項目は写らないだけで、読み取りは続く。「常時」とされる項目が無くても止まらない。項目が無い記録は、その項目を使う判定に当てはまらないものとして扱う（dl-4bpaqz、[ログ仕様 §1.1][dl-89f9hj]）
@@ -738,54 +764,60 @@ model: inherit
 - **期間で開かずに除いても取りこぼさない**: ファイルの中の記録の日時は、ファイルの更新日時を超えない（[§5.2][dl-z9b4tw]）
 
 [gls-001]: ../glossary/GLS-001_log_reader_glossary.md "8a69b5692434 dl-1bvvqh"
-[des-106]: DES-106_log_reader_basic_design.md "c9e193444838 dl-xxp8f0"
+[des-106]: DES-106_log_reader_basic_design.md "10d2198f5a99 dl-xxp8f0"
 [fnc-107]: ../requirements/functions/FNC-107_scene_detail_spec.md "345fa0ef86bd dl-mjgkd5"
-[dl-8gmed2]: DES-106_log_reader_basic_design.md#2-シナリオ表 "adbb0dedd542 dl-8gmed2"
-[dl-nttdhc]: DES-106_log_reader_basic_design.md#7-モジュール表 "43b65f6ee368 dl-nttdhc"
-[dl-t53ney]: DES-106_log_reader_basic_design.md#6-共有データ定義 "d1f29ef64202 dl-t53ney"
-[dl-1sjahr]: DES-106_log_reader_basic_design.md#53-セッションを探す "0ad78dc6511a dl-1sjahr"
-[dl-x8e7rj]: DES-106_log_reader_basic_design.md#54-セッションの全体を見る "7d74334875da dl-x8e7rj"
-[dl-1hxvfj]: DES-106_log_reader_basic_design.md#51-読む対象を決める共通 "4ffa80e2e849 dl-1hxvfj"
-[dl-h08pqy]: DES-106_log_reader_basic_design.md#55-起点区切りの作業区間を詳しく見る "f326f0be8f59 dl-h08pqy"
-[dl-fbxn24]: DES-106_log_reader_basic_design.md#56-ツール呼び出し却下記録とツール呼び出し実行エラー記録を抽出する "4927f19c9c5d dl-fbxn24"
-[dl-bww261]: DES-106_log_reader_basic_design.md#57-ファイルから逆引きする "4d9c7b339cf8 dl-bww261"
-[dl-y3yzak]: DES-106_log_reader_basic_design.md#58-量を先に得る続きを得る "fa18e09aa9bb dl-y3yzak"
-[dl-89f9hj]: ../../shared/CLAUDE_CODE_LOG_SPEC.md#11-この文書の位置づけ-mandatory "3f537b35ad1f dl-89f9hj"
-[dl-6vb4vk]: ../../shared/CLAUDE_CODE_LOG_SPEC.md#13-プロジェクトディレクトリ名 "4e7903219013 dl-6vb4vk"
-[dl-n1mgr6]: ../../shared/CLAUDE_CODE_LOG_SPEC.md#14-ファイルとセッションの対応 "bb662ed8ca51 dl-n1mgr6"
-[dl-ymkbaj]: ../../shared/CLAUDE_CODE_LOG_SPEC.md#2-ファイル形式 "ae17e92f4416 dl-ymkbaj"
-[dl-p2v9em]: ../../shared/CLAUDE_CODE_LOG_SPEC.md#4-会話系の共通フィールド "f5cb0f7fe9cc dl-p2v9em"
-[dl-f2xn12]: ../../shared/CLAUDE_CODE_LOG_SPEC.md#512-人間の入力の見分け方 "5c20d22eaf9b dl-f2xn12"
-[dl-41fjj2]: ../../shared/CLAUDE_CODE_LOG_SPEC.md#61-対応づけ "241f4f67e755 dl-41fjj2"
-[dl-t17b43]: ../../shared/CLAUDE_CODE_LOG_SPEC.md#64-structuredpatch "faa2d6b91aec dl-t17b43"
-[dl-vy77mk]: ../../shared/CLAUDE_CODE_LOG_SPEC.md#9-秘密情報個人情報-mandatory "977d36101f97 dl-vy77mk"
-[dl-wt40em]: ../../shared/CLAUDE_CODE_LOG_SPEC.md#101-返却範囲の実測python-021902026-12-10important "cbfc284b9464 dl-wt40em"
-[dl-4kyjf4]: #91-本文の構成
-[dl-vvgpnt]: #51-置き場とリポジトリ別ログの束ね方
-[dl-a3v687]: #82-量の見積り
-[dl-8hc5bm]: #83-続きの指定
-[dl-c42g1a]: #81-1-回に返す量
-[dl-jae3ma]: #37-終了コードと失敗の返し方
-[dl-a7vvnw]: #71-キーワードの照合
-[dl-e97mrs]: #62-起点区切りの作業区間と識別子
-[dl-czwz78]: #4-結果の構造
-[dl-9qbw7g]: #1-この文書の範囲
-[dl-6jfhy5]: #42-探すの結果
-[dl-w9cf33]: #46-逆引きの結果
-[dl-fjpbck]: #61-作業区間の起点の判定
-[dl-6dryxy]: #64-subagent-ログの帰属
-[dl-q48gkf]: #75-同じファイルの判定
-[dl-bs341n]: #73-詳細の並べ方
-[dl-6kv835]: #63-ツール呼び出し記録の対応づけとツール呼び出し却下記録ツール呼び出し実行エラー記録の見分け
-[dl-jnfnc5]: #74-直後の対処
-[dl-z9b4tw]: #52-セッションのファイルの列挙
-[dl-t9m936]: #65-セッションのメタデータ
-[dl-xxdm55]: #54-計画ファイル
-[dl-pk8wvs]: #43-全体を見るの結果
-[dl-wgnmdx]: #6-セッションの組み立て
-[dl-e4vj8y]: #3-窓口係scriptの呼び出し
-[dl-9tph6z]: #92-直接読むか任せるかの基準
-[dl-9agejm]: #10-調査係subagent
-[dl-cx36cj]: #102-出力スキーマと検証
-[dl-d34bd0]: #22-利用ライブラリ
-[dl-9pk3ez]: #53-記録の読み取りと使う種類項目
+[dl-8gmed2]: DES-106_log_reader_basic_design.md#2-シナリオ表- "adbb0dedd542 dl-8gmed2"
+[dl-nttdhc]: DES-106_log_reader_basic_design.md#7-モジュール表- "e7e201acd87c dl-nttdhc"
+[dl-t53ney]: DES-106_log_reader_basic_design.md#6-共有データ定義- "f7a0118efaa9 dl-t53ney"
+[dl-1sjahr]: DES-106_log_reader_basic_design.md#53-セッションを探す- "0ad78dc6511a dl-1sjahr"
+[dl-x8e7rj]: DES-106_log_reader_basic_design.md#54-セッションの全体を見る- "7d74334875da dl-x8e7rj"
+[dl-1hxvfj]: DES-106_log_reader_basic_design.md#51-読む対象を決める共通- "4ffa80e2e849 dl-1hxvfj"
+[dl-h08pqy]: DES-106_log_reader_basic_design.md#55-起点区切りの作業区間を詳しく見る- "f326f0be8f59 dl-h08pqy"
+[dl-fbxn24]: DES-106_log_reader_basic_design.md#56-ツール呼び出し却下記録とツール呼び出し実行エラー記録を抽出する- "4927f19c9c5d dl-fbxn24"
+[dl-bww261]: DES-106_log_reader_basic_design.md#57-ファイルから逆引きする- "4d9c7b339cf8 dl-bww261"
+[dl-y3yzak]: DES-106_log_reader_basic_design.md#58-量を先に得る続きを得る- "fa18e09aa9bb dl-y3yzak"
+[dl-89f9hj]: ../../shared/CLAUDE_CODE_LOG_SPEC.md#11-この文書の位置づけ-mandatory- "3f537b35ad1f dl-89f9hj"
+[dl-6vb4vk]: ../../shared/CLAUDE_CODE_LOG_SPEC.md#13-プロジェクトディレクトリ名- "5d52da9c0c52 dl-6vb4vk"
+[dl-n1mgr6]: ../../shared/CLAUDE_CODE_LOG_SPEC.md#14-ファイルとセッションの対応- "bb662ed8ca51 dl-n1mgr6"
+[dl-ymkbaj]: ../../shared/CLAUDE_CODE_LOG_SPEC.md#2-ファイル形式- "ae17e92f4416 dl-ymkbaj"
+[dl-p2v9em]: ../../shared/CLAUDE_CODE_LOG_SPEC.md#4-会話系の共通フィールド- "f5cb0f7fe9cc dl-p2v9em"
+[dl-f2xn12]: ../../shared/CLAUDE_CODE_LOG_SPEC.md#512-人間の入力の見分け方- "5c20d22eaf9b dl-f2xn12"
+[dl-41fjj2]: ../../shared/CLAUDE_CODE_LOG_SPEC.md#61-対応づけ- "241f4f67e755 dl-41fjj2"
+[dl-t17b43]: ../../shared/CLAUDE_CODE_LOG_SPEC.md#64-structuredpatch- "faa2d6b91aec dl-t17b43"
+[dl-vy77mk]: ../../shared/CLAUDE_CODE_LOG_SPEC.md#9-秘密情報個人情報-mandatory- "977d36101f97 dl-vy77mk"
+[dl-wt40em]: ../../shared/CLAUDE_CODE_LOG_SPEC.md#101-返却範囲の実測python-021902026-12-10important- "cbfc284b9464 dl-wt40em"
+[dl-4kyjf4]: #91-本文の構成-
+[dl-vvgpnt]: #51-置き場とリポジトリ別ログの束ね方-
+[dl-a3v687]: #82-量の見積り-
+[dl-8hc5bm]: #83-続きの指定-
+[dl-c42g1a]: #81-1-回に返す量-
+[dl-jae3ma]: #37-終了コードと失敗の返し方-
+[dl-a7vvnw]: #71-キーワードの照合-
+[dl-e97mrs]: #62-起点区切りの作業区間と識別子-
+[dl-czwz78]: #4-結果の構造-
+[dl-9qbw7g]: #1-この文書の範囲-
+[dl-6jfhy5]: #42-探すの結果-
+[dl-w9cf33]: #46-逆引きの結果-
+[dl-fjpbck]: #61-作業区間の起点の判定-
+[dl-6dryxy]: #64-subagent-ログの帰属-
+[dl-q48gkf]: #75-同じファイルの判定-
+[dl-bs341n]: #73-詳細の並べ方-
+[dl-6kv835]: #63-ツール呼び出し記録の対応づけとツール呼び出し却下記録ツール呼び出し実行エラー記録の見分け-
+[dl-jnfnc5]: #74-直後の対処-
+[dl-z9b4tw]: #52-セッションのファイルの列挙-
+[dl-t9m936]: #65-セッションのメタデータ-
+[dl-xxdm55]: #54-計画ファイル-
+[dl-pk8wvs]: #43-全体を見るの結果-
+[dl-wgnmdx]: #6-セッションの組み立て-
+[dl-e4vj8y]: #3-窓口係scriptの呼び出し-
+[dl-9tph6z]: #92-直接読むか任せるかの基準-
+[dl-9agejm]: #10-調査係subagent-
+[dl-cx36cj]: #102-出力スキーマと検証-
+[dl-d34bd0]: #22-利用ライブラリ-
+[dl-9pk3ez]: #53-記録の読み取りと使う種類項目-
+[dl-9avg39]: #55-事前の絞り込み
+[dl-fpn87s]: #32-探す-
+[dl-90860d]: #35-ツール呼び出し却下記録とツール呼び出し実行エラー記録を抽出する-
+[dl-tyxee3]: #36-逆引きする-
+[dl-49x4rr]: #11-動作の原理-
+[dl-y3tkrg]: #34-詳しく見る-

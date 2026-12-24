@@ -139,10 +139,10 @@ Claude は、セッションをまたぐと、以前のセッションで何を�
 なし
 
 [gls-001]: ../glossary/GLS-001_log_reader_glossary.md "8a69b5692434 dl-1bvvqh"
-[log-spec]: ../../shared/CLAUDE_CODE_LOG_SPEC.md "84924e5cf3a9 dl-q6myca"
-[fnc-105]: functions/FNC-105_session_search_spec.md "a67824969391 dl-vj0fv7"
-[fnc-106]: functions/FNC-106_session_overview_spec.md "482e687b2fc2 dl-3s1f03"
+[log-spec]: ../../shared/CLAUDE_CODE_LOG_SPEC.md "680a2b311d3d dl-q6myca"
+[fnc-105]: functions/FNC-105_session_search_spec.md "ec093923424d dl-vj0fv7"
+[fnc-106]: functions/FNC-106_session_overview_spec.md "872811f73158 dl-3s1f03"
 [fnc-107]: functions/FNC-107_scene_detail_spec.md "345fa0ef86bd dl-mjgkd5"
-[fnc-108]: functions/FNC-108_denial_error_extraction_spec.md "f1811a631805 dl-a4b2yn"
-[fnc-109]: functions/FNC-109_file_history_lookup_spec.md "55fb7c7d55cd dl-71xdnp"
-[dl-vy77mk]: ../../shared/CLAUDE_CODE_LOG_SPEC.md#9-秘密情報個人情報-mandatory "977d36101f97 dl-vy77mk"
+[fnc-108]: functions/FNC-108_denial_error_extraction_spec.md "87968aa761d4 dl-a4b2yn"
+[fnc-109]: functions/FNC-109_file_history_lookup_spec.md "872295b38dda dl-71xdnp"
+[dl-vy77mk]: ../../shared/CLAUDE_CODE_LOG_SPEC.md#9-秘密情報個人情報-mandatory- "977d36101f97 dl-vy77mk"

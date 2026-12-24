@@ -18,13 +18,14 @@ model: inherit
 ## 窓口係の使い方
 
 ```text
-LR search [--keyword <語>]... [--include-tools] [--all-repos] [--since <時点>] [--until <時点>]
-LR overview <セッションの識別子>
+LR search [--keyword <語>]... [--any-keyword] [--include-tools] [--all-repos] [--exclude-current] [--since <時点>] [--until <時点>]
+LR overview <セッションの識別子> [--sections <N>|<A>-<B>]
 LR detail <セッションの識別子> <作業区間の番号> [--neighbors] [--subagents] [--full]
-LR failures [--session <セッションの識別子>] [--kind denied|error|both] [--tool <ツール名>] [--all-repos] [--since <時点>] [--until <時点>]
-LR file-history <ファイル> [--include-reads] [--all-repos] [--since <時点>] [--until <時点>]
+LR failures [--session <セッションの識別子>] [--kind denied|error|both] [--tool <ツール名>] [--all-repos] [--exclude-current] [--since <時点>] [--until <時点>]
+LR file-history <ファイル> [--include-reads] [--all-repos] [--exclude-current] [--since <時点>] [--until <時点>]
 ```
 
+- `search` は部分文字列の一致。見つからないときは、日本語・英語・言い換えを並べて `--any-keyword` で探す
 - すべての機能に `--count-only`（量だけ）と `--cursor <続きの指定>` を付けられる
 - 結果は 1 つの JSON。`next_cursor` が `null` でなければ、同じ条件に `--cursor` を付けて続きを得る。`status` が `cursor_stale` なら最初から求め直す
 - 作業区間は、セッションの中で 1 から番号が付いたまとまり。セッションの識別子と作業区間の番号の組が根拠の識別子になる

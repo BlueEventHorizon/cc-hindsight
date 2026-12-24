@@ -25,8 +25,8 @@ python3 "${CLAUDE_SKILL_DIR}/scripts/log_reader.py"
 | 失敗を繰り返さない（作業の前に過去の却下・エラーを確かめる） | `failures`（必要なら `detail`） |
 | ファイルの経緯を知る | `file-history` → `detail` |
 
-- `search`: キーワード・期間でセッションを探す。どのセッションのどの作業区間に一致したかと抜粋が返る
-- `overview`: 1 つのセッションの全体を見る。作業区間ごとの起点・ツールの件数・変更したファイル・却下とエラーの件数・Subagent、計画ファイル、終わり方が返る
+- `search`: キーワード・期間でセッションを探す。どのセッションのどの作業区間に一致したかと抜粋が返る。抜粋は 5 件までだが、一致した作業区間の番号は `matched_section_numbers` にすべて入る
+- `overview`: 1 つのセッションの全体を見る。作業区間ごとの起点・ツールの件数・変更したファイル・却下とエラーの件数・Subagent、計画ファイル、終わり方が返る。スラッシュコマンドで始まる作業区間は、`start.command` にコマンドの名前が入り、`start.head` が「/名前 引数」の形になる
 - `detail`: 1 つの作業区間の中身を読む。依頼・応答・ツールの入力と結果・差分が記録の順に返る
 - `failures`: ツール呼び出しの却下（理由つき）と実行エラー（文面つき）を新しい順に、直後の対処と合わせて返す
 - `file-history`: ファイルを作成・編集（`--include-reads` で読み取りも）した記録を新しい順に返す
@@ -36,21 +36,24 @@ python3 "${CLAUDE_SKILL_DIR}/scripts/log_reader.py"
 ## 呼び出し方
 
 ```text
-LR search [--keyword <語>]... [--include-tools] [--all-repos] [--since <時点>] [--until <時点>]
-LR overview <セッションの識別子>
+LR search [--keyword <語>]... [--any-keyword] [--include-tools] [--all-repos] [--exclude-current] [--since <時点>] [--until <時点>]
+LR overview <セッションの識別子> [--sections <N>|<A>-<B>]
 LR detail <セッションの識別子> <作業区間の番号> [--neighbors] [--subagents] [--full]
-LR failures [--session <セッションの識別子>] [--kind denied|error|both] [--tool <ツール名>] [--all-repos] [--since <時点>] [--until <時点>]
-LR file-history <ファイル> [--include-reads] [--all-repos] [--since <時点>] [--until <時点>]
+LR failures [--session <セッションの識別子>] [--kind denied|error|both] [--tool <ツール名>] [--all-repos] [--exclude-current] [--since <時点>] [--until <時点>]
+LR file-history <ファイル> [--include-reads] [--all-repos] [--exclude-current] [--since <時点>] [--until <時点>]
 ```
 
 すべての機能に `--count-only`（量だけを返す）と `--cursor <続きの指定>` を付けられる。
 
 - 対象は、既定では今の作業ディレクトリのリポジトリの会話ログだけである（worktree の会話ログも同じリポジトリに束ねる）。見つからなければ `--all-repos` に広げる
 - `--keyword` は空白で語に分け、すべての語を同じ作業区間（またはタイトル）に含むものだけを一致とする。英字の大文字と小文字は区別しない。ツールの入力と結果も探すときは `--include-tools`
+- 部分文字列の一致なので、同じことを別の言い方で書いた記録は見つからない。日本語・英語・言い換えを並べ、`--any-keyword` でどれか 1 つを含むものを探す（例: `--keyword "改名 rename リネーム" --any-keyword`）。絞り込みたいときは、`--any-keyword` を付けずに語を足す
 - 時点は `YYYY-MM-DD`・ISO 8601 の日時・`<N>d`（N 日前）のいずれか。両端を含む
 - セッションの識別子は、先頭 8 文字以上でよい
+- `overview --sections 140-157` は、その番号の作業区間だけを返す（`session.section_count` は全体の数）。`search` の `matched_section_numbers` の周りだけを見るときに使う
 - `detail --neighbors` は前後の作業区間も、`--subagents` はその作業区間で起動した Subagent の記録も加える
 - `failures --session` は `--all-repos` と併用できない
+- `--exclude-current` は、今のセッションを除く。今の作業の会話が一致して、過去の記録が埋もれるときに付ける
 
 ## 量を先に得る
 
@@ -61,7 +64,7 @@ LR file-history <ファイル> [--include-reads] [--all-repos] [--since <時点>
 | 機能 | 直接読む | 調査係（Subagent）に任せる |
 | ---- | -------- | -------------------------- |
 | search、failures、file-history | `items` が 30 以下 | 30 を超え、条件（期間・キーワード・種類・ツール）で絞っても 30 を超え、全件を見る必要があるとき |
-| overview | `sections` が 60 以下 | 60 を超え、目的が特定の作業区間を見つけることのとき |
+| overview | `sections` が 60 以下（`--sections` で範囲を絞った後の数でよい） | 範囲を絞っても 60 を超え、目的が特定の作業区間を見つけることのとき |
 | detail | 読む作業区間が 3 つ以下 | 4 つ以上の作業区間の中身を読む必要があるとき |
 
 - 超えるときは、まず条件を絞る。絞れば直接読めるなら任せない

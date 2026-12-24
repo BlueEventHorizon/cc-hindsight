@@ -88,6 +88,16 @@ class TestStartTable(unittest.TestCase):
         self.assertIsNone(start_kind({"type": "assistant", "message": {"content": []}}))
         self.assertEqual(start_kind({"type": "user"}), HUMAN_PROMPT)
 
+    def test_command_of(self):
+        from starts import command_of, command_line
+        self.assertEqual(command_of("<command-name>/a</command-name><command-message>a</command-message>"
+                                    "<command-args>x y</command-args>"), ("/a", "x y"))
+        self.assertEqual(command_line("<command-message>a</command-message>\n<command-name>/a</command-name>"), "/a")
+        # タグの外に文があるとき・名前が無いとき・コマンドでないときは、形を変えない
+        self.assertIsNone(command_of("<command-name>/a</command-name> 続きの文"))
+        self.assertIsNone(command_of("<command-message>a</command-message>"))
+        self.assertEqual(command_line("ふつうの依頼"), "ふつうの依頼")
+
     def test_body_text(self):
         self.assertEqual(body_text("abc"), "abc")
         self.assertEqual(body_text([{"type": "text", "text": "a"}, {"type": "image", "text": "[画像]"},
