@@ -225,7 +225,7 @@ log_reader.py file-history <ファイル> [--include-reads] [共通の指定]
   "items": [
     {
       "section": 1, "timestamp": "…",
-      "start": {"kind": "人手入力プロンプト", "head": "…"},
+      "start": {"kind": "人手入力プロンプト", "command": null, "head": "…"},
       "tools": {"Bash": 5, "Edit": 2},
       "changed_files": ["specs/log-reader/design/DES-106_log_reader_basic_design.md"],
       "denied": 0, "errors": 1,
@@ -236,6 +236,7 @@ log_reader.py file-history <ファイル> [--include-reads] [共通の指定]
 ```
 
 - `section_count` は、そのセッションの[起点区切りの作業区間]の数のすべてである。`--sections` で絞っても変わらない。`items` と `quantity` は、絞った範囲の分である（dl-t0fcws）
+- `start.command` は、スラッシュコマンドの実行（[§6.1][dl-fjpbck] の 3）のときのコマンドの名前（`/recall` 等）、それ以外は `null` である。そのときの `head` は、タグを除いて「名前 引数」の形にした文の冒頭である（dl-et400r）
 - `start.kind` は[作業区間の起点]の種類（[§6.1][dl-fjpbck]）、`head` は[作業区間の起点]の本文の冒頭 200 字である。[人手入力プロンプト]でない[作業区間の起点]にも `head` を付ける。種類だけでは、どのエージェントからのメッセージか分からないためである（dl-et400r）
 - `tools` は、その[起点区切りの作業区間]の[ツール呼び出し記録]のツールごとの件数である。[§6.4][dl-6dryxy] で属させた Subagent ログの分も含める（dl-et400r）
 - `changed_files` は、実行された（[ツール呼び出し却下記録]でも[ツール呼び出し実行エラー記録]でもない）変更のツール（[§7.5][dl-q48gkf] の表）のファイルである。[リポジトリ別ログ]のルートの下ならルートからの相対パス、それ以外は絶対パスで出す。Subagent ログの分も含める（dl-et400r）
@@ -252,7 +253,7 @@ log_reader.py file-history <ファイル> [--include-reads] [共通の指定]
 `items` の 1 件は、記録の 1 つの項目である。記録の順に並べる（dl-sby9mb）。
 
 ```json
-{"section": 12, "seq": 0, "kind": "start", "start_kind": "人手入力プロンプト", "text": "…"}
+{"section": 12, "seq": 0, "kind": "start", "start_kind": "人手入力プロンプト", "command": null, "text": "…"}
 {"section": 12, "seq": 1, "kind": "response", "text": "…"}
 {"section": 12, "seq": 2, "kind": "tool", "tool_use_id": "toolu_…", "name": "Edit",
  "input": {"file_path": "…", "replace_all": false}, "diff": "@@ -10,3 +10,4 @@\n …",
@@ -265,7 +266,7 @@ log_reader.py file-history <ファイル> [--include-reads] [共通の指定]
 
 | `kind` | 内容 |
 | ------ | ---- |
-| `start` | [作業区間の起点]。`start_kind`（[§6.1][dl-fjpbck] の判定の結果）と本文 `text`（省略しない）（dl-sby9mb） |
+| `start` | [作業区間の起点]。`start_kind`（[§6.1][dl-fjpbck] の判定の結果）、スラッシュコマンドの名前 `command`（[§6.1][dl-fjpbck]。スラッシュコマンドの実行でなければ `null`）と本文 `text`（記録のとおり。省略しない）（dl-sby9mb） |
 | `subagent_prompt` | Subagent への指示。Subagent ログの最初の、ツールの結果でない `user` の記録の本文 `text`（省略しない）。[作業区間の起点]ではなく、新しい[起点区切りの作業区間]を始めない（dl-sby9mb、dl-keqn20） |
 | `response` | Claude の応答の本文（省略しない）。同じ応答の text ブロックを 1 つにまとめる（dl-sby9mb） |
 | `tool` | [ツール呼び出し記録]。`name`、`input`、`diff`、`status`（`ok`・`denied`・`error`・`no_result`）、`denial_reason`（[ツール呼び出し却下記録]のとき）、`result`（結果の本文。[ツール呼び出し実行エラー記録]のときはその文面）（dl-sby9mb） |
@@ -305,13 +306,13 @@ log_reader.py file-history <ファイル> [--include-reads] [共通の指定]
   "agent": null,
   "operation": "edit", "path": "/path/to/repo/specs/…/DES-106_log_reader_basic_design.md",
   "added": 4, "removed": 1,
-  "start": {"kind": "人手入力プロンプト", "head": "…"}
+  "start": {"kind": "人手入力プロンプト", "command": null, "head": "…"}
 }
 ```
 
 - `operation` は `create`（作成）、`edit`（編集）、`read`（読み取り）のいずれか（dl-g855yb）
 - `added`・`removed` は変更のときだけ付ける（[§7.5][dl-q48gkf]、dl-g855yb）
-- `start` は、その[起点区切りの作業区間]の[作業区間の起点]の種類と冒頭 200 字である（dl-g855yb）
+- `start` は、その[起点区切りの作業区間]の[作業区間の起点]の種類、スラッシュコマンドの名前、冒頭 200 字である。形は [§4.3][dl-pk8wvs] の `start` と同じ（dl-g855yb）
 - 差分そのものは出さない。[詳しく見る][fnc-107]で得る（dl-6wnk0v）
 
 ## 5. 読み取り <!-- dl-xfr8tp -->
@@ -439,6 +440,7 @@ Subagent のメタデータ（`.meta.json`）は `agentType`・`description`・`
 - 5・6 は、そのセッションが始めた処理（バックグラウンドの処理、Subagent）の結果であり、新しい作業を始めない（[用語集][gls-001]）。6 を 8 より先に判定する。Subagent の報告は `origin.kind: peer` を持つためである（観測では `origin.kind: peer` の 2,685 件すべてが `origin.handback` を持つ）
 - 7・8 を 9 より先に判定する。他のエージェントからのメッセージと自動継続には `isMeta: true` が付くためである（[ログ仕様 §5.1.2][dl-f2xn12]）。9 を先にすると、これらが起点にならない
 - 13 は、`promptSource` と `origin` が付かない版の記録のためである。観測では、これらの項目が無く `isMeta` でもない入力は、Subagent への指示・スラッシュコマンド・その出力・`/compact` の入力だけだった。Subagent への指示は Subagent ログにしか無く、メインセッションでは判定しない。スラッシュコマンドとその出力は 2・3 で、中断の通知は 4 で分けている
+- 3 の本文は、`<command-name>`（`/` で始まる名前）・`<command-message>`・`<command-args>` のタグだけでできている（観測 639 件すべて。タグの順は版によって異なる）。結果では、コマンドの名前を `command` に出し、`head` と検索の照合には「名前 引数」（引数が無ければ名前だけ）の形にした文を使う。タグのままでは冒頭が `<command-name>` で埋まり、何をしたかが読めないためである。タグの外に文がある・名前が無い本文は、形を変えない。詳しく見るの `text` は、記録のとおりに出す
 - `coordinator` は 12 に当たり、記録された値のまま種類にする。[用語集][gls-001]の種類のどれに当たるかを、記録から確かめられないためである
 
 ### 6.2 起点区切りの作業区間と識別子 <!-- dl-e97mrs -->
@@ -502,7 +504,7 @@ M-12（[DES-106 §7][dl-nttdhc]）の「Subagent ログを起動した[起点区
 - 単位をセッション全体にしないのは、語がばらばらの[起点区切りの作業区間]にあるだけで一致になると、関係の薄いセッションが多く混ざり、一致した[起点区切りの作業区間]も示せないためである。1 つの[起点区切りの作業区間]に複数の語がそろっていることを、関係の強さの印にする
 - 英字の大文字と小文字は、照合する文字列と語の両方を `str.lower()` にして区別しない（dl-am5t6w）
 - [起点区切りの作業区間]の既定の検索対象（dl-sx49w4）
-  - [人手入力プロンプト]の本文（[§6.1][dl-fjpbck] で[人手入力プロンプト]と判定した[作業区間の起点]）。ほかの種類の[作業区間の起点]（他のエージェントからのメッセージなど）の本文は、要件の既定の検索対象に無いので照合しない
+  - [人手入力プロンプト]の本文（[§6.1][dl-fjpbck] で[人手入力プロンプト]と判定した[作業区間の起点]）。スラッシュコマンドの実行は、「名前 引数」の形にした文を照合する。ほかの種類の[作業区間の起点]（他のエージェントからのメッセージなど）の本文は、要件の既定の検索対象に無いので照合しない
   - Claude の応答の本文（`text` ブロック）
   - compact で作られた要約（`isCompactSummary` の記録の本文）
   - その[起点区切りの作業区間]に属する Subagent ログの、Subagent への指示と応答の本文

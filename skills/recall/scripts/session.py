@@ -120,7 +120,11 @@ class Section:
         self.number = number
         self.start_kind = start_kind
         self.start_uuid = start_rec.get("uuid") if start_rec else None
-        self.start_text = starts.body_text((start_rec.get("message") or {}).get("content")) if start_rec else None
+        raw = starts.body_text((start_rec.get("message") or {}).get("content")) if start_rec else None
+        # スラッシュコマンドの実行は、タグのままでは読みにくいので「/名前 引数」の形にする（§6.1）
+        found = starts.command_of(raw) if raw else None
+        self.start_command = found[0] if found else None
+        self.start_text = starts.command_line(raw) if raw else raw
         self.timestamp = start_rec.get("timestamp") if start_rec else None
         self.record_indexes = []   # メインセッションの記録の位置
         self.tool_calls = []       # メインセッションと、属させた Subagent ログのツール呼び出し記録

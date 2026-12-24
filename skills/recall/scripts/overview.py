@@ -31,8 +31,9 @@ def parse_sections(text):
 
 
 def start_info(section):
-    """作業区間の起点の種類と冒頭 200 字（§4.3・§4.6）。"""
-    return {"kind": section.start_kind, "head": head(section.start_text, START_HEAD)}
+    """作業区間の起点の種類、スラッシュコマンドの名前、冒頭 200 字（§4.3・§4.6）。"""
+    return {"kind": section.start_kind, "command": section.start_command,
+            "head": head(section.start_text, START_HEAD)}
 
 
 def find_and_build(identifier, ctx, cutoff=None):

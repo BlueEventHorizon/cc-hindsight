@@ -6,6 +6,8 @@
 Created by k2moons
 """
 
+import re
+
 # 作業区間の起点の種類の名前（用語集 GLS-001）
 HUMAN_PROMPT = "人手入力プロンプト"
 AUTO_CONTINUATION = "自動継続"
@@ -13,6 +15,7 @@ PEER_MESSAGE = "他のエージェントからのメッセージ"
 SDK_INPUT = "SDK からの入力"
 
 _HUMAN_PROMPT_SOURCES = ("typed", "queued", "suggestion_accepted")
+_COMMAND_TAG = re.compile(r"<(command-name|command-message|command-args)>(.*?)</\1>", re.S)
 
 
 def body_text(content):
@@ -23,6 +26,32 @@ def body_text(content):
         return "".join(b.get("text", "") for b in content
                        if isinstance(b, dict) and b.get("type") == "text" and isinstance(b.get("text"), str))
     return ""
+
+
+def command_of(text):
+    """スラッシュコマンドの実行の本文なら (コマンド名, 引数) を、そうでなければ None を返す（§6.1）。
+
+    本文は command-name・command-message・command-args のタグだけでできている。
+    タグの外に文があるとき・コマンド名が無いときは、形を変えずに扱うため None を返す。
+    """
+    stripped = (text or "").strip()
+    if not (stripped.startswith("<command-name>") or stripped.startswith("<command-message>")):
+        return None
+    tags = {}
+    for match in _COMMAND_TAG.finditer(stripped):
+        tags.setdefault(match.group(1), match.group(2).strip())
+    if _COMMAND_TAG.sub("", stripped).strip() or not tags.get("command-name"):
+        return None
+    return tags["command-name"], tags.get("command-args", "")
+
+
+def command_line(text):
+    """スラッシュコマンドの実行の本文を「/名前 引数」の形にする。そうでなければ本文のまま返す。"""
+    found = command_of(text)
+    if found is None:
+        return text
+    name, args = found
+    return "%s %s" % (name, args) if args else name
 
 
 def _has_tool_result(content):

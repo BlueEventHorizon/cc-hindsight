@@ -53,7 +53,7 @@ class TestDetail(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertEqual((data["session_id"], data["section"], data["section_count"]), (SID, 2, 3))
         items = data["items"]
-        self.assertEqual(items[0], {"section": 2, "seq": 0, "kind": "start", "start_kind": "人手入力プロンプト",
+        self.assertEqual(items[0], {"section": 2, "seq": 0, "kind": "start", "start_kind": "人手入力プロンプト", "command": None,
                                     "text": "二つ目"})
         self.assertEqual(items[1]["text"], "前半後半")
         tools = {i["tool_use_id"]: i for i in items if i["kind"] == "tool"}
