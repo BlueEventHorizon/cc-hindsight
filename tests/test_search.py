@@ -90,6 +90,27 @@ class TestSearch(unittest.TestCase):
         self.assertEqual(without["items"], [])
         self.assertEqual(with_tools["items"][0]["matched_sections"][0]["source"], "tool")
 
+    def test_any_keyword(self):
+        a = session(self.repo, "aaaaaaaa-1", "2026-12-01T10:00:00.000Z", "ファイルを改名した")
+        b = session(self.repo, "bbbbbbbb-2", "2026-12-02T10:00:00.000Z", "Rename the module")
+        c = session(self.repo, "cccccccc-3", "2026-12-03T10:00:00.000Z", "関係のない話")
+        d = session(self.repo, "dddddddd-4", "2026-12-04T10:00:00.000Z", "依頼")
+        d.raw({"type": "custom-title", "customTitle": "リネームの整理", "sessionId": "dddddddd-4"})
+        for log in (a, b, c, d):
+            self.cfg.add_session("p", log)
+        _, _, both = self.search("--keyword", "改名 rename リネーム")
+        self.assertEqual(both["items"], [])
+        _, _, data = self.search("--keyword", "改名 rename リネーム", "--any-keyword")
+        found = {i["session_id"]: i for i in data["items"]}
+        self.assertEqual(set(found), {"aaaaaaaa-1", "bbbbbbbb-2", "dddddddd-4"})
+        self.assertEqual(data["conditions"]["keyword_mode"], "any")
+        self.assertIn("改名", found["aaaaaaaa-1"]["matched_sections"][0]["excerpt"])
+        self.assertIn("Rename", found["bbbbbbbb-2"]["matched_sections"][0]["excerpt"])
+        self.assertTrue(found["dddddddd-4"]["title_matched"])
+        # 照らせない語（[画像] の一部）を含んでも、事前の絞り込みで一致を落とさない
+        _, _, img = self.search("--keyword", "画像 改名", "--any-keyword")
+        self.assertIn("aaaaaaaa-1", {i["session_id"] for i in img["items"]})
+
     def test_all_matched_section_numbers(self):
         log = session(self.repo, "aaaaaaaa-1", "2026-12-01T10:00:00.000Z", "依頼 0")
         for n in range(1, 9):

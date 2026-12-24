@@ -64,7 +64,7 @@ compact より前の[起点区切りの作業区間]も含める。
 - 自動で削除されたセッション・計画ファイルは読めない（[APP-002 §2][dl-wny0bb]）
 
 [gls-001]: ../../glossary/GLS-001_log_reader_glossary.md "8a69b5692434 dl-1bvvqh"
-[fnc-105]: FNC-105_session_search_spec.md "41a2a994f598 dl-vj0fv7"
+[fnc-105]: FNC-105_session_search_spec.md "5c96d27a3e6a dl-vj0fv7"
 [fnc-107]: FNC-107_scene_detail_spec.md "345fa0ef86bd dl-mjgkd5"
 [dl-wny0bb]: ../APP-002_log_reader_overview_spec.md#2-前提条件- "9ffaafa81fe7 dl-wny0bb"
 [dl-4bpaqz]: ../APP-002_log_reader_overview_spec.md#6-守ること- "9cb0585b420e dl-4bpaqz"

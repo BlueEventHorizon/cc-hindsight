@@ -72,6 +72,7 @@ def build_parser():
     p = sub.add_parser("search")
     p.add_argument("--keyword", action="append", default=[])
     p.add_argument("--include-tools", action="store_true")
+    p.add_argument("--any-keyword", action="store_true")
     _add_common(p, period=True, repos=True)
     p = sub.add_parser("overview")
     p.add_argument("session_id")
