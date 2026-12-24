@@ -1,6 +1,13 @@
 # version_config_version: 1.0
 
 targets:
+  # marketplace 全体の版（metadata.version）。plugin の版とは別に上げる
+  - name: marketplace
+    version_file: .claude-plugin/marketplace.json
+    version_path: metadata.version
+    scope:
+      - .claude-plugin/marketplace.json
+
   - name: cc-hindsight
     version_file: .claude-plugin/plugin.json
     version_path: version
@@ -8,9 +15,12 @@ targets:
     scope:
       - skills/**
       - agents/**
-      - .claude-plugin/**
-    # marketplace.json と README は version を持たないので、同期するファイルは無い
-    sync_files: []
+      - .claude-plugin/plugin.json
+    # marketplace.json の plugin 項目の version を、plugin.json と同じ値にそろえる
+    sync_files:
+      - path: .claude-plugin/marketplace.json
+        pattern: '"version": "{version}"'
+        filter: '"source": "./"'
 
 git:
   tag_format: "v{version}"
