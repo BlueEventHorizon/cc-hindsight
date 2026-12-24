@@ -90,6 +90,27 @@ class TestSearch(unittest.TestCase):
         self.assertEqual(without["items"], [])
         self.assertEqual(with_tools["items"][0]["matched_sections"][0]["source"], "tool")
 
+    def test_all_matched_section_numbers(self):
+        log = session(self.repo, "aaaaaaaa-1", "2026-12-01T10:00:00.000Z", "依頼 0")
+        for n in range(1, 9):
+            log.user("依頼 %d" % n, promptSource="typed")
+            log.assistant_text("needle-word を見た" if n % 2 == 0 else "別の話")
+        self.cfg.add_session("p", log)
+        _, _, data = self.search("--keyword", "needle-word")
+        item = data["items"][0]
+        # 作業区間 1 は「依頼 0」、以降 n+1 が「依頼 n」。偶数の n（2,4,6,8）が一致する
+        self.assertEqual(item["matched_section_numbers"], [3, 5, 7, 9])
+        self.assertEqual(item["matched_section_count"], 4)
+        self.assertEqual([m["section"] for m in item["matched_sections"]], [3, 5, 7, 9])
+        many = session(self.repo, "bbbbbbbb-2", "2026-12-02T10:00:00.000Z", "依頼")
+        for n in range(7):
+            many.user("needle-word %d" % n, promptSource="typed")
+        self.cfg.add_session("p", many)
+        _, _, data = self.search("--keyword", "needle-word")
+        item = {i["session_id"]: i for i in data["items"]}["bbbbbbbb-2"]
+        self.assertEqual(item["matched_section_numbers"], [2, 3, 4, 5, 6, 7, 8])
+        self.assertEqual(len(item["matched_sections"]), 5)
+
     def test_no_keyword_and_period_and_repo_scope(self):
         self.cfg.add_session("p", session(self.repo, "aaaaaaaa-1", "2026-11-01T10:00:00.000Z", "古い"))
         self.cfg.add_session("p", session(self.repo, "bbbbbbbb-2", "2026-12-10T10:00:00.000Z", "新しい"))

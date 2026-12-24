@@ -195,13 +195,15 @@ log_reader.py file-history <ファイル> [--include-reads] [共通の指定]
   "matched_sections": [
     {"section": 12, "timestamp": "…", "source": "response", "excerpt": "…"}
   ],
-  "matched_section_count": 7
+  "matched_section_count": 7,
+  "matched_section_numbers": [12, 15, 31, 40, 41, 77, 80]
 }
 ```
 
 - `title_source` は `custom`（利用者が付けた）、`ai`（自動生成）、`first_prompt`（最初の[人手入力プロンプト]の冒頭 80 字）のいずれか（dl-fa3kgw）
-- キーワードを指定したときだけ、`title_matched`・`matched_sections`・`matched_section_count` を付ける。セッションのタイトルに一致したときは `title_matched` を `true` にする（dl-fa3kgw）
+- キーワードを指定したときだけ、`title_matched`・`matched_sections`・`matched_section_count`・`matched_section_numbers` を付ける。セッションのタイトルに一致したときは `title_matched` を `true` にする（dl-fa3kgw）
 - `matched_sections` は、一致した[起点区切りの作業区間]を、番号の小さい順に 5 件まで出す。件数の全体は `matched_section_count` に出す。`source` は一致した箇所の種類（`prompt`（[人手入力プロンプト]）、`response`、`compact_summary`、`subagent`、`tool`）、`excerpt` は一致した箇所の前後 60 字ずつ（改行は空白にする）である（dl-fa3kgw）
+- `matched_section_numbers` は、一致した[起点区切りの作業区間]の番号のすべてを、小さい順に出す。抜粋の無い 6 件目以降も、番号から[詳しく見る][dl-y3tkrg]へ進めるようにするため（dl-fa3kgw）
 
 ### 4.3 全体を見るの結果 <!-- dl-pk8wvs -->
 
@@ -811,3 +813,4 @@ model: inherit
 [dl-90860d]: #35-ツール呼び出し却下記録とツール呼び出し実行エラー記録を抽出する-
 [dl-tyxee3]: #36-逆引きする-
 [dl-49x4rr]: #11-動作の原理-
+[dl-y3tkrg]: #34-詳しく見る-

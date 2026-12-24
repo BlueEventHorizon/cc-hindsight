@@ -1,6 +1,6 @@
 {
   "doc_link_id": "dl-ryf8mk",
-  "indexed_hash": "f19ed0b78d3f7ce453ef79d965525d5686b931ab8235c01b0d6ae1a31a5e5446",
+  "indexed_hash": "9ee7859997ccabb73f660668ca253f3473f9ed92ac4c7317f6b2a2f354694385",
   "last_check": {
     "result": "success"
   },
@@ -374,12 +374,6 @@
       "section_id": "dl-tyxee3"
     },
     {
-      "content_hash": "2adf41ec7eeb7405819266861155d278343b0322b9f5bc5cdd8ea5b528a099b3",
-      "heading": "4.2 探すの結果",
-      "position": 15,
-      "section_id": "dl-6jfhy5"
-    },
-    {
       "content_hash": "36b68e5948251593a28089c5b994ac39d4829e370569a2fa251f4874cdfce07d",
       "heading": "6.1 作業区間の起点の判定",
       "position": 27,
@@ -512,10 +506,10 @@
       "section_id": "dl-a3v687"
     },
     {
-      "content_hash": "a6a2469e9b5d99a060b2226295284a1a4ec584e210d5631697d3881257fa0cdd",
-      "heading": "4. 結果の構造",
-      "position": 13,
-      "section_id": "dl-czwz78"
+      "content_hash": "a0e69eb3f3e203da5c915bbbc522c94097e8997f1fbf7adcab4a15e50b954585",
+      "heading": "DES-107 log-reader 詳細設計",
+      "position": 0,
+      "section_id": "dl-0cspkd"
     },
     {
       "content_hash": "ac00534287f158705ca3ad153f9c67b6f0d27e9d26ca4c7ecc629fa41ec36655",
@@ -536,16 +530,16 @@
       "section_id": "dl-8hc5bm"
     },
     {
+      "content_hash": "b4f49c221b2b17a637455f1513e194aa2f2ec83158cfd726aebc7d51d9c59817",
+      "heading": "4.2 探すの結果",
+      "position": 15,
+      "section_id": "dl-6jfhy5"
+    },
+    {
       "content_hash": "b730051b0bb41a13c15262a392eab6edb037c9b7ffe02911f60e3670df7d5da5",
       "heading": "9.2 直接読むか任せるかの基準",
       "position": 44,
       "section_id": "dl-9tph6z"
-    },
-    {
-      "content_hash": "badba2a99eb2aa436c1ccd45227543c80d436f11396aabf9aa18a0df845f30d1",
-      "heading": "DES-107 log-reader 詳細設計",
-      "position": 0,
-      "section_id": "dl-0cspkd"
     },
     {
       "content_hash": "c42329d7de34a165b30a113a634694f24f912c8280071fe3135117e3a6e10703",
@@ -570,6 +564,12 @@
       "heading": "6.5 セッションのメタデータ",
       "position": 31,
       "section_id": "dl-t9m936"
+    },
+    {
+      "content_hash": "e1656a31126ef4084d0017153f4be5a77bc4e03712ee5807fbcc8cbed175b4ae",
+      "heading": "4. 結果の構造",
+      "position": 13,
+      "section_id": "dl-czwz78"
     },
     {
       "content_hash": "eb64b0da229588d96f2de78e5f3df325caeada41f7a5599b46833af162e6f815",

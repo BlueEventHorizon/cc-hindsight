@@ -119,8 +119,10 @@ def run(args, ctx):
             matched = [m for m in (match_section(sess, s, words, args.include_tools) for s in sess.sections) if m]
             if not title_matched and not matched:
                 continue
+            # 抜粋は量を絞るが、一致した番号はすべて返す（§4.2）
             item.update({"title_matched": title_matched, "matched_sections": matched[:MATCHED_SECTIONS],
-                         "matched_section_count": len(matched)})
+                         "matched_section_count": len(matched),
+                         "matched_section_numbers": [m["section"] for m in matched]})
             total_sections += len(matched)
         else:
             total_sections += len(sess.sections)
