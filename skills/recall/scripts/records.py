@@ -8,6 +8,7 @@ Created by k2moons
 """
 
 import json
+import re
 
 # すべての種類に共通して写す項目
 _COMMON_FIELDS = ("type", "uuid", "parentUuid", "timestamp", "sessionId",
@@ -24,6 +25,15 @@ _METADATA_FIELDS = {
     "pr-link": ("prNumber", "prUrl", "prRepository"),
     "continued-in": ("continuedInSessionId",),
 }
+
+# 使う種類の記録の行に必ず含まれる形（"type":"<種類>"。コロンの後の空白の有無を問わない）
+_KEPT_TYPES = ("user", "assistant", "system") + tuple(_METADATA_FIELDS)
+_KEPT_TYPE_MARK = re.compile(rb'"type":\s*"(?:' + b"|".join(re.escape(t.encode("ascii")) for t in _KEPT_TYPES)
+                             + rb')"')
+
+# JSON の \uXXXX の 16 進部分（書き手によって大文字のことも小文字のこともある）
+_UNICODE_ESCAPE = re.compile(r"\\u([0-9a-f]{4})")
+
 _META_JSON_FIELDS = ("agentType", "description", "toolUseId", "parentAgentId")
 
 # 画像を置き換える文字列
@@ -153,18 +163,77 @@ def extract(raw):
     return rec
 
 
+def needle_forms(text, lower=False):
+    """文字列が会話ログの行に書かれるときの形（bytes の集合）。
+
+    そのままの形と、JSON の文字列としてエスケープした形（非 ASCII を \\uXXXX にした形を含む）を返す。
+    lower が真なら、ASCII の英字を小文字にした行と照らす前提で、形も小文字にする。
+    """
+    escaped = json.dumps(text)[1:-1]
+    forms = {text, json.dumps(text, ensure_ascii=False)[1:-1], escaped,
+             _UNICODE_ESCAPE.sub(lambda m: m.group(0)[:2] + m.group(1).upper(), escaped)}
+    if lower:
+        forms = {f.lower() for f in forms}
+    return {f.encode("utf-8") for f in forms}
+
+
+def needs_lowering(words):
+    """語に ASCII の英字があれば、ファイルの中身を小文字にして照らす必要がある。"""
+    return any(c.isascii() and c.isalpha() for w in words for c in w)
+
+
+def keyword_prefilterable(word):
+    """キーワード（小文字にした語）で、事前の絞り込みをしてよいか（DES-107 §5.5）。
+
+    ファイルの中身は ASCII の英字だけを小文字にして照らすので、大文字と小文字のある非 ASCII の文字を
+    含む語では絞り込まない。画像の置き換えの文字列の一部になる語も、ファイルに書かれていないので絞り込まない。
+    """
+    if word and word in IMAGE_PLACEHOLDER.lower():
+        return False
+    return all(c.isascii() or c.lower() == c.upper() for c in word)
+
+
+def files_may_contain(paths, needle_sets, lower=False):
+    """ファイル群が、needle_sets の各集合のどれかの形を含みうるかを返す（DES-107 §5.5）。
+
+    各集合について、いずれかのファイルにいずれかの形があれば満たす。すべての集合を満たせば真。
+    1 つでも満たさない集合があれば偽で、そのファイル群は記録として読まなくてよい。
+    無いファイルは飛ばす。読めないファイルがあれば真を返し、読み取りの係に報告を任せる。
+    """
+    pending = [set(s) for s in needle_sets if s]
+    if not pending:
+        return True
+    for path in paths:
+        try:
+            with open(path, "rb") as fh:
+                data = fh.read()
+        except FileNotFoundError:
+            continue
+        except OSError:
+            return True
+        if lower:
+            data = data.lower()
+        pending = [s for s in pending if not any(f in data for f in s)]
+        if not pending:
+            return True
+    return False
+
+
 def read_records(path, skipped):
     """会話ログを 1 行ずつ読み、写した記録を順に返す（ジェネレーター）。
 
     開けない・読めないファイルは、空の並びとして扱い skipped に加える。
     """
     try:
-        with open(path, "r", encoding="utf-8", errors="replace") as fh:
+        with open(path, "rb") as fh:
             for line in fh:
-                if not line.strip():
+                # 使う種類の印を 1 つも含まない行は、使う種類の記録ではないので JSON として読まない（§5.3）
+                if not _KEPT_TYPE_MARK.search(line):
+                    if line.strip():
+                        skipped.discarded_records += 1
                     continue
                 try:
-                    raw = json.loads(line)
+                    raw = json.loads(line.decode("utf-8", errors="replace"))
                 except ValueError:
                     skipped.bad_lines += 1
                     continue

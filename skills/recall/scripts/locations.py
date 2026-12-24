@@ -279,6 +279,10 @@ class SessionFiles:
             self.subagents[agent_id] = {"path": path,
                                         "meta": os.path.join(sub_dir, "agent-%s.meta.json" % agent_id)}
 
+    def content_paths(self):
+        """記録が書かれたファイル（会話ログ・Subagent ログ・セッションのタイトル）。事前の絞り込みに使う。"""
+        return [self.path] + [s["path"] for s in self.subagents.values()] + [self.custom_title_path]
+
     def latest_mtime(self):
         """会話ログと Subagent ログの更新日時の最大（読めないファイルは除く）。"""
         times = []

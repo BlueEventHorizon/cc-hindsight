@@ -345,9 +345,10 @@ log_reader.py file-history <ファイル> [--include-reads] [共通の指定]
 記録読取係の M-07・M-08・M-09（[DES-106 §7][dl-nttdhc]）を、次のように実現する。
 
 1. ファイルを読み取り専用で開く（`encoding="utf-8"`、`errors="replace"`）。開けない・読めない（`OSError`）ときは、空の並びを返し、`skipped.unreadable_files` に加える（dl-sk2mvj）
-2. 1 行ずつ `json.loads` で読む。空の行は無視する。読めない行、JSON のオブジェクトでない行は捨てて、`skipped.bad_lines` に数える。実行中のセッションの末尾の書きかけの行も、ここで捨てられる（dl-sk2mvj、[DES-106 §6][dl-t53ney] の会話ログ）
-3. 記録の `type` が下の表に無ければ、捨てる。表にある種類は、表の項目だけを新しい辞書に写して返す。写さない項目は、後ろの係に渡らない（dl-4bpaqz）
-4. 写すかどうかは、記録の種類と項目の名前だけで決める。値の内容は見ない。会話の本文は、写すときに変えない（dl-4bpaqz）
+2. 1 行ずつ、下の表の種類の印（`"type":"<種類>"`。コロンの後の空白の有無を問わない）を含むかを見る。含まない行は、表の種類の記録ではありえないので、JSON として読まずに捨てる。空でなければ捨てた記録に数え、`skipped.bad_lines` には数えない。会話ログの約 6 割（バイト数）は、表に無い種類（`attachment`・`api-request-blob` 等）の記録であり、それを JSON として読まずに済ませるためである（[§5.5][dl-9avg39]）
+3. 印を含む行を `json.loads` で読む（UTF-8 として読めないバイトは置き換える）。読めない行、JSON のオブジェクトでない行は捨てて、`skipped.bad_lines` に数える。実行中のセッションの末尾の書きかけの行も、ここで捨てられる（dl-sk2mvj、[DES-106 §6][dl-t53ney] の会話ログ）
+4. 記録の `type` が下の表に無ければ、捨てる。表にある種類は、表の項目だけを新しい辞書に写して返す。写さない項目は、後ろの係に渡らない（dl-4bpaqz）
+5. 写すかどうかは、記録の種類と項目の名前だけで決める。値の内容は見ない。会話の本文は、写すときに変えない（dl-4bpaqz）
 
 **使う種類と項目**
 
@@ -386,6 +387,22 @@ Subagent のメタデータ（`.meta.json`）は `agentType`・`description`・`
 - セッションの会話系の記録の `slug` の最初の値を計画ファイル名にし、`plans/<slug>.md` を読む（[ログ仕様 §4][dl-p2v9em]）
 - `slug` が無ければ `none`、ファイルが無ければ `absent`、あるのに開けない・UTF-8 として読めないときは `unreadable` を返す。`unreadable` のときは、`skipped.unreadable_plan` にパスと理由を入れる（dl-sk2mvj、dl-et400r）
 - 内容は、伏せ字にせず、そのまま返す（dl-4bpaqz）
+
+### 5.5 事前の絞り込み<!-- dl-9avg39 -->
+
+探す・抽出・逆引き（[§3.2][dl-fpn87s]・[§3.5][dl-90860d]・[§3.6][dl-tyxee3]）は、セッションを組み立てる前に、そのセッションのファイル（会話ログ・Subagent ログ・`custom-title.json`）をバイト列のまま読み、結果に入りえないセッションを除く。記録読取係が行い、ファイルの中身を後ろの係に渡さない。
+
+| 機能 | 除くセッション |
+| ---- | -------------- |
+| 探す | `--keyword` のどれかの語を、どのファイルも含まない |
+| 抽出 | どのファイルも、`"is_error":true`（コロンの後に空白がある形を含む）と `"toolDenialKind"` のどちらも含まない |
+| 逆引き | どのファイルも、指定したファイルの名前（パスの最後の要素）を含まない。ツールの入力のパスは、絶対パスでも相対パスでもファイルの名前を含むためである |
+
+- 語とファイルの名前は、そのままの形と、JSON の文字列としてエスケープした形（`"`・`\` のエスケープ、非 ASCII を `\uXXXX` にした形。16 進は大文字と小文字の両方）のどれかがあれば、含むとする。書き手によって、非 ASCII をそのまま書くこともエスケープすることもあるためである
+- 探すの照合は英字の大文字と小文字を区別しないので（[§7.1][dl-a7vvnw]）、語に ASCII の英字があるときは、ファイルの中身の ASCII の英字を小文字にしてから照らす。次の語では除かない（照らさずに組み立てる）: 大文字と小文字のある非 ASCII の文字を含む語（中身の小文字化が ASCII に限られるため）、画像の置き換えの文字列 `[画像]` の一部になる語（ファイルに書かれていないため）
+- 読めないファイルがあるときは除かず、組み立てて、読み取りの係が `skipped` に報告する
+- 除くのは結果に入りえないセッションだけなので、結果は除かない場合と同じである。除いたセッションの読めない行は `skipped.bad_lines` に数えない
+- 照らすのは生のバイト列であり、索引もキャッシュも作らない（[§11][dl-49x4rr]）
 
 ## 6. セッションの組み立て <!-- dl-wgnmdx -->
 
@@ -730,7 +747,7 @@ model: inherit
 ## 11. 動作の原理 <!-- dl-49x4rr -->
 
 - **会話ログを変えない**: 窓口係（Script）は、ファイルを読み取り専用でだけ開き、書き込むファイルを持たない。呼び出す外部のコマンドは `git rev-parse` だけで、リポジトリを変えない（dl-4bpaqz、[DES-106 §2][dl-8gmed2] の S-19）
-- **保存するデータを持たない**: 索引もキャッシュも持たず、呼び出しごとに会話ログを読み直す。結果は標準出力にだけ書く。保存するデータを持たないので、監視もバックアップも要らない（dl-51f5dj）。会話ログの保存・延命と意味検索の索引は、範囲に含めない（dl-4kx8qx）。読み直す時間は測っていない。[§1][dl-9qbw7g]の実測では、JSON として読むだけで、すべての[リポジトリ別ログ]に 17.5 秒かかった。性能の目標は定めていないので、実際に使って判断する（dl-51f5dj）
+- **保存するデータを持たない**: 索引もキャッシュも持たず、呼び出しごとに会話ログを読み直す。結果は標準出力にだけ書く。保存するデータを持たないので、監視もバックアップも要らない（dl-51f5dj）。会話ログの保存・延命と意味検索の索引は、範囲に含めない（dl-4kx8qx）。[§1][dl-9qbw7g]の実測では、JSON として読むだけで、すべての[リポジトリ別ログ]に 17.5 秒かかった。表に無い種類の行を読まないこと（[§5.3][dl-9pk3ez]）と事前の絞り込み（[§5.5][dl-9avg39]）により、すべての[リポジトリ別ログ]（3.4GB）を対象にした探す・抽出・逆引きは、16〜20 秒から 8〜10 秒になった（2026-12 の実測）。性能の目標は定めていないので、実際に使って判断する（dl-51f5dj）
 - **外部へ送らない**: 標準ライブラリだけを使い、ネットワークを使わない（[§2.2][dl-d34bd0]、dl-51f5dj、dl-yfwr4m）。調査係（Subagent）に渡る内容は、Claude が直接読むのと同じ経路でモデルに渡るもので、外部のサービスへ送るものではない
 - **[ログ仕様 §9][dl-vy77mk] の項目を出さない**: 記録読取係が、使う種類と項目だけを写すので、表に無い項目は後ろの係に渡らない（[§5.3][dl-9pk3ez]、dl-4bpaqz）
 - **形式が変わっても止まらない**: 知らない種類の記録・項目は写らないだけで、読み取りは続く。「常時」とされる項目が無くても止まらない。項目が無い記録は、その項目を使う判定に当てはまらないものとして扱う（dl-4bpaqz、[ログ仕様 §1.1][dl-89f9hj]）
@@ -738,11 +755,11 @@ model: inherit
 - **期間で開かずに除いても取りこぼさない**: ファイルの中の記録の日時は、ファイルの更新日時を超えない（[§5.2][dl-z9b4tw]）
 
 [gls-001]: ../glossary/GLS-001_log_reader_glossary.md "8a69b5692434 dl-1bvvqh"
-[des-106]: DES-106_log_reader_basic_design.md "c9e193444838 dl-xxp8f0"
+[des-106]: DES-106_log_reader_basic_design.md "10d2198f5a99 dl-xxp8f0"
 [fnc-107]: ../requirements/functions/FNC-107_scene_detail_spec.md "345fa0ef86bd dl-mjgkd5"
 [dl-8gmed2]: DES-106_log_reader_basic_design.md#2-シナリオ表- "adbb0dedd542 dl-8gmed2"
-[dl-nttdhc]: DES-106_log_reader_basic_design.md#7-モジュール表- "43b65f6ee368 dl-nttdhc"
-[dl-t53ney]: DES-106_log_reader_basic_design.md#6-共有データ定義- "d1f29ef64202 dl-t53ney"
+[dl-nttdhc]: DES-106_log_reader_basic_design.md#7-モジュール表- "e7e201acd87c dl-nttdhc"
+[dl-t53ney]: DES-106_log_reader_basic_design.md#6-共有データ定義- "f7a0118efaa9 dl-t53ney"
 [dl-1sjahr]: DES-106_log_reader_basic_design.md#53-セッションを探す- "0ad78dc6511a dl-1sjahr"
 [dl-x8e7rj]: DES-106_log_reader_basic_design.md#54-セッションの全体を見る- "7d74334875da dl-x8e7rj"
 [dl-1hxvfj]: DES-106_log_reader_basic_design.md#51-読む対象を決める共通- "4ffa80e2e849 dl-1hxvfj"
@@ -751,7 +768,7 @@ model: inherit
 [dl-bww261]: DES-106_log_reader_basic_design.md#57-ファイルから逆引きする- "4d9c7b339cf8 dl-bww261"
 [dl-y3yzak]: DES-106_log_reader_basic_design.md#58-量を先に得る続きを得る- "fa18e09aa9bb dl-y3yzak"
 [dl-89f9hj]: ../../shared/CLAUDE_CODE_LOG_SPEC.md#11-この文書の位置づけ-mandatory- "3f537b35ad1f dl-89f9hj"
-[dl-6vb4vk]: ../../shared/CLAUDE_CODE_LOG_SPEC.md#13-プロジェクトディレクトリ名- "4e7903219013 dl-6vb4vk"
+[dl-6vb4vk]: ../../shared/CLAUDE_CODE_LOG_SPEC.md#13-プロジェクトディレクトリ名- "5d52da9c0c52 dl-6vb4vk"
 [dl-n1mgr6]: ../../shared/CLAUDE_CODE_LOG_SPEC.md#14-ファイルとセッションの対応- "bb662ed8ca51 dl-n1mgr6"
 [dl-ymkbaj]: ../../shared/CLAUDE_CODE_LOG_SPEC.md#2-ファイル形式- "ae17e92f4416 dl-ymkbaj"
 [dl-p2v9em]: ../../shared/CLAUDE_CODE_LOG_SPEC.md#4-会話系の共通フィールド- "f5cb0f7fe9cc dl-p2v9em"
@@ -789,3 +806,8 @@ model: inherit
 [dl-cx36cj]: #102-出力スキーマと検証-
 [dl-d34bd0]: #22-利用ライブラリ-
 [dl-9pk3ez]: #53-記録の読み取りと使う種類項目-
+[dl-9avg39]: #55-事前の絞り込み
+[dl-fpn87s]: #32-探す-
+[dl-90860d]: #35-ツール呼び出し却下記録とツール呼び出し実行エラー記録を抽出する-
+[dl-tyxee3]: #36-逆引きする-
+[dl-49x4rr]: #11-動作の原理-

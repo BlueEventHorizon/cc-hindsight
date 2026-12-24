@@ -1,6 +1,6 @@
 {
   "doc_link_id": "dl-xxp8f0",
-  "indexed_hash": "9f38f6c5eae62b09aa3ac9590c525958d728380008a6a2489c1f92245728565e",
+  "indexed_hash": "10d2198f5a99f1c0fbfedeb9284f37f4d6f3fc3c7eb09d9fb1241d0004a625e6",
   "last_check": {
     "result": "success"
   },
@@ -119,6 +119,12 @@
       "section_id": "dl-1sjahr"
     },
     {
+      "content_hash": "21621db153e65520284eb89c00b869282299167f1ad6fd6f80a5451b8f57de7f",
+      "heading": "DES-106 log-reader 基本設計",
+      "position": 0,
+      "section_id": "dl-qb395d"
+    },
+    {
       "content_hash": "27f4aaaa58ebab62080d36b02cbd4abf4eb2b04f96078ba9b0892b0f70e982dd",
       "heading": "5.2 セッションを組み立てる（共通）",
       "position": 7,
@@ -147,12 +153,6 @@
       "heading": "5.1 読む対象を決める（共通）",
       "position": 6,
       "section_id": "dl-1hxvfj"
-    },
-    {
-      "content_hash": "52a481ae9d0fb0aab7657b90bf381288abbe2fac4463830359625ec6b6a0e528",
-      "heading": "7. モジュール表",
-      "position": 16,
-      "section_id": "dl-nttdhc"
     },
     {
       "content_hash": "56278e1d63d81e4570e158597f61a5b1f2943d8d22eec5b3435e24aa6c1995d5",
@@ -191,16 +191,16 @@
       "section_id": "dl-51j7zh"
     },
     {
-      "content_hash": "cb122258d263b051efb68b0941e975c83ce29dbc51f5fb4dda2aaf8fee4fe439",
-      "heading": "DES-106 log-reader 基本設計",
-      "position": 0,
-      "section_id": "dl-qb395d"
-    },
-    {
       "content_hash": "da7a1e7018e24bd457c18d95f832b9531e304a1584afe998eaeb3458b70472d2",
       "heading": "5.9 Subagent に調査を任せる",
       "position": 14,
       "section_id": "dl-q81s0t"
+    },
+    {
+      "content_hash": "e7e201acd87c8ffec755fda4a0a6c0e528431a23987ebf0a9c66a848c8ee1dba",
+      "heading": "7. モジュール表",
+      "position": 16,
+      "section_id": "dl-nttdhc"
     },
     {
       "content_hash": "f326f0be8f59f0adb97c7884de243241c486b4890ee42c021738108c23bf5041",

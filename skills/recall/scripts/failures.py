@@ -9,12 +9,16 @@ import datetime
 import json
 
 import locations
+import records
 from locations import UsageError
 from session import Session, blocks, local_iso, parse_ts
 
 INPUT_HEAD = 300
 ERROR_HEAD = 1000
 FOLLOWUP_HEAD = 200
+
+# 実行エラー・却下の記録に必ず書かれる形（§5.5）。どれも無いファイルには、該当する記録が無い
+FAILURE_MARKS = {b'"is_error":true', b'"is_error": true', b'"toolDenialKind"'}
 
 
 def input_head(call):
@@ -88,6 +92,9 @@ def run(args, ctx):
         targets, conditions["repo_log"] = locations.sessions_in_scope(
             args.all_repos, ctx.skipped, ctx.git, since.timestamp() if since else None)
     for files, key in targets:
+        # 実行エラーの印も却下の印も無いセッションは、読まずに除く（§5.5）
+        if not records.files_may_contain(files.content_paths(), [FAILURE_MARKS]):
+            continue
         sess = Session(files, ctx.skipped, key)
         ctx.notes.extend("%s: %s" % (sess.session_id, n) for n in sess.notes)
         found.extend(collect(sess, args, since, until))

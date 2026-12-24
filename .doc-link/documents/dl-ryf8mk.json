@@ -1,6 +1,6 @@
 {
   "doc_link_id": "dl-ryf8mk",
-  "indexed_hash": "82e32a7c218396186f4b38751a7eb31dba0b98baaffedd1cfea90d1786132e06",
+  "indexed_hash": "f19ed0b78d3f7ce453ef79d965525d5686b931ab8235c01b0d6ae1a31a5e5446",
   "last_check": {
     "result": "success"
   },
@@ -316,13 +316,19 @@
     {
       "content_hash": "04529093d2f37264dc132a7dc22049f071e4bbf1b9f434306a40b971cf91ed31",
       "heading": "10.1 定義",
-      "position": 45,
+      "position": 46,
       "section_id": "dl-k3j4x1"
+    },
+    {
+      "content_hash": "09b4953a337001981f73ac3499e0e9b00554542756934c0ecbaeb4e739a7225c",
+      "heading": "5.5 事前の絞り込み",
+      "position": 25,
+      "section_id": "dl-9avg39"
     },
     {
       "content_hash": "0c2b79c6b7d81949fccfdf6d7ef730c8ae88270410fe74d622567afc4164af63",
       "heading": "7.3 詳細の並べ方",
-      "position": 34,
+      "position": 35,
       "section_id": "dl-bs341n"
     },
     {
@@ -334,14 +340,8 @@
     {
       "content_hash": "12141ca30509f012336fdc55eb09b66091bd522044dddbd91ae5a8bf322410ae",
       "heading": "7. 機能ごとの処理",
-      "position": 31,
+      "position": 32,
       "section_id": "dl-etza1t"
-    },
-    {
-      "content_hash": "1312f750c701e3fe6ac1f9ea3dfe4fb1f9fb3bd7e902dea6c5ecffd876435257",
-      "heading": "DES-107 log-reader 詳細設計",
-      "position": 0,
-      "section_id": "dl-0cspkd"
     },
     {
       "content_hash": "18398838bd4b64c102092300431ca32235e387244e43dcc9784a2801c17f3336",
@@ -354,6 +354,12 @@
       "heading": "3.3 全体を見る",
       "position": 8,
       "section_id": "dl-8h7fy5"
+    },
+    {
+      "content_hash": "1d38bb0023c8c6a846ded09b57e09267e0834fdf62e21744fe46531b856bb176",
+      "heading": "11. 動作の原理",
+      "position": 48,
+      "section_id": "dl-49x4rr"
     },
     {
       "content_hash": "204bf147cf660ffc2f9813e87695556c5fcbe83b740942e927cb08397722cbdd",
@@ -376,7 +382,7 @@
     {
       "content_hash": "36b68e5948251593a28089c5b994ac39d4829e370569a2fa251f4874cdfce07d",
       "heading": "6.1 作業区間の起点の判定",
-      "position": 26,
+      "position": 27,
       "section_id": "dl-fjpbck"
     },
     {
@@ -388,7 +394,7 @@
     {
       "content_hash": "39dd351c181535c2370c927048b794a70178d8057ab28d421077bfb0e5412aee",
       "heading": "7.2 概観のまとめ方",
-      "position": 33,
+      "position": 34,
       "section_id": "dl-24b17r"
     },
     {
@@ -400,7 +406,7 @@
     {
       "content_hash": "3fd897cf799e0abbf0dc3420cc6a79255d768c309caeec09d981d5b502d19aec",
       "heading": "6. セッションの組み立て",
-      "position": 25,
+      "position": 26,
       "section_id": "dl-wgnmdx"
     },
     {
@@ -410,15 +416,9 @@
       "section_id": "dl-xxdm55"
     },
     {
-      "content_hash": "51f4afdaab3267ac47aa163b4eaaccdb4be01f7c6ee42c52f4a51ba0629c80b5",
-      "heading": "5. 読み取り",
-      "position": 20,
-      "section_id": "dl-xfr8tp"
-    },
-    {
       "content_hash": "55d5224750320076311ba6bb37f24fe3ecb4e6533fe9b528a766d15eab41bdb1",
       "heading": "9.1 本文の構成",
-      "position": 42,
+      "position": 43,
       "section_id": "dl-4kyjf4"
     },
     {
@@ -428,22 +428,10 @@
       "section_id": "dl-1ayk1s"
     },
     {
-      "content_hash": "5ebb0d35e2235b25269f07a5601d94f17c60b62c693f7e1c0353718750b9e858",
-      "heading": "11. 動作の原理",
-      "position": 47,
-      "section_id": "dl-49x4rr"
-    },
-    {
       "content_hash": "648105cd169267e1de5b46261988b55c86085dbe558af08fd4fe3c3a42ab117d",
       "heading": "3.1 共通の指定",
       "position": 6,
       "section_id": "dl-ercxrs"
-    },
-    {
-      "content_hash": "65efaa30b85b18906aad39abb0c4932446a37eb38fd7726e92fc83dd49254cba",
-      "heading": "5.3 記録の読み取りと使う種類・項目",
-      "position": 23,
-      "section_id": "dl-9pk3ez"
     },
     {
       "content_hash": "6a96a67a3c37f106e7f45c5f78b1d6fc5fe272347fd222ea89c38eb7f0ea3ee3",
@@ -460,8 +448,14 @@
     {
       "content_hash": "7e5ff15a7ccdf43f8b7aacdef1f824e1808e59387dd5e23a887cdf2542c135ba",
       "heading": "9. 読み方案内（Skill）",
-      "position": 41,
+      "position": 42,
       "section_id": "dl-qbrweb"
+    },
+    {
+      "content_hash": "7ec8d3ac6c3be6bafcc38c2df4ee28bd73c190bbd69766a83839fa11957c2b6d",
+      "heading": "5.3 記録の読み取りと使う種類・項目",
+      "position": 23,
+      "section_id": "dl-9pk3ez"
     },
     {
       "content_hash": "886ed63391875ac3f9a146807658fc4ffa79dbc1167fa53f5f850160cdf22252",
@@ -478,14 +472,20 @@
     {
       "content_hash": "8b143e802132f2268ec54453db304d4437eed3c03cfff9edf7bdb51a0ab4f3c6",
       "heading": "7.1 キーワードの照合",
-      "position": 32,
+      "position": 33,
       "section_id": "dl-a7vvnw"
     },
     {
       "content_hash": "93ce4ccc66a50a326a86d38c62d6ad777790372882e73e0bdda688bb02a2d12e",
       "heading": "10.2 出力スキーマと検証",
-      "position": 46,
+      "position": 47,
       "section_id": "dl-cx36cj"
+    },
+    {
+      "content_hash": "944b33f59c7965add5bad8406038ece826b7ff405ef456c39e9053c9b14bde09",
+      "heading": "5. 読み取り",
+      "position": 20,
+      "section_id": "dl-xfr8tp"
     },
     {
       "content_hash": "9591339c8cfa400989bfe129051c7e9acb2a1bc417d123dedb7c562b4e749c99",
@@ -508,7 +508,7 @@
     {
       "content_hash": "a0da3c59db825d2d3a5c06d7515fd51dc1813e3ee9cc15fb474c757c38449eb9",
       "heading": "8.2 量の見積り",
-      "position": 39,
+      "position": 40,
       "section_id": "dl-a3v687"
     },
     {
@@ -520,31 +520,37 @@
     {
       "content_hash": "ac00534287f158705ca3ad153f9c67b6f0d27e9d26ca4c7ecc629fa41ec36655",
       "heading": "6.4 Subagent ログの帰属",
-      "position": 29,
+      "position": 30,
       "section_id": "dl-6dryxy"
     },
     {
       "content_hash": "b2a11f811211ef762777967a5840cd5ecbe28510f5442ff0d2e40dd8a422d8d7",
       "heading": "6.3 ツール呼び出し記録の対応づけと、ツール呼び出し却下記録・ツール呼び出し実行エラー記録の見分け",
-      "position": 28,
+      "position": 29,
       "section_id": "dl-6kv835"
     },
     {
       "content_hash": "b398e21382f6c5ac8228fd9b53daf0abc64627df2db8fadca6ab6c939332d200",
       "heading": "8.3 続きの指定",
-      "position": 40,
+      "position": 41,
       "section_id": "dl-8hc5bm"
     },
     {
       "content_hash": "b730051b0bb41a13c15262a392eab6edb037c9b7ffe02911f60e3670df7d5da5",
       "heading": "9.2 直接読むか任せるかの基準",
-      "position": 43,
+      "position": 44,
       "section_id": "dl-9tph6z"
+    },
+    {
+      "content_hash": "badba2a99eb2aa436c1ccd45227543c80d436f11396aabf9aa18a0df845f30d1",
+      "heading": "DES-107 log-reader 詳細設計",
+      "position": 0,
+      "section_id": "dl-0cspkd"
     },
     {
       "content_hash": "c42329d7de34a165b30a113a634694f24f912c8280071fe3135117e3a6e10703",
       "heading": "7.4 直後の対処",
-      "position": 35,
+      "position": 36,
       "section_id": "dl-jnfnc5"
     },
     {
@@ -556,37 +562,37 @@
     {
       "content_hash": "d6ff4c147889a12a272bfecbd70c762e2faa873c53ba24a93d2d84197d0d6ed5",
       "heading": "8.1 1 回に返す量",
-      "position": 38,
+      "position": 39,
       "section_id": "dl-c42g1a"
     },
     {
       "content_hash": "daea3c6d7e10f60c3c8d36eae797c38c36ca43a7bee15141aea6e5c35c334a96",
       "heading": "6.5 セッションのメタデータ",
-      "position": 30,
+      "position": 31,
       "section_id": "dl-t9m936"
     },
     {
       "content_hash": "eb64b0da229588d96f2de78e5f3df325caeada41f7a5599b46833af162e6f815",
       "heading": "6.2 起点区切りの作業区間と識別子",
-      "position": 27,
+      "position": 28,
       "section_id": "dl-e97mrs"
     },
     {
       "content_hash": "efbb82274b345c864e47353086aedfd24b6a80309af4a9f41787c89af7782234",
       "heading": "10. 調査係（Subagent）",
-      "position": 44,
+      "position": 45,
       "section_id": "dl-9agejm"
     },
     {
       "content_hash": "f21016066798e3906e0e02f3fc68cfdca298ecf0bea85b494e14cafc506beb5c",
       "heading": "8. 量と続き",
-      "position": 37,
+      "position": 38,
       "section_id": "dl-ptwqd0"
     },
     {
       "content_hash": "f2bbe5a768e687eda825177cbe171861892437ca8ff6158c9928d0eaecaf9c40",
       "heading": "7.5 同じファイルの判定",
-      "position": 36,
+      "position": 37,
       "section_id": "dl-q48gkf"
     },
     {

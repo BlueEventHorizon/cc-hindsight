@@ -10,6 +10,7 @@ import datetime
 import json
 
 import locations
+import records
 import starts
 from session import Session, blocks, local_iso, parse_ts
 
@@ -101,7 +102,13 @@ def run(args, ctx):
                   "keywords": words, "include_tools": bool(args.include_tools)}
     results = []
     total_sections = 0
+    narrowing = [w for w in words if records.keyword_prefilterable(w)]
+    lower = records.needs_lowering(narrowing)
+    needles = [records.needle_forms(w, lower=lower) for w in narrowing]
     for files, key in found:
+        # どれかの語を含まないセッションは、記録として読まずに除く（§5.5）
+        if needles and not records.files_may_contain(files.content_paths(), needles, lower=lower):
+            continue
         sess = Session(files, ctx.skipped, key, cutoff)
         if not _overlaps(sess, since, until):
             continue

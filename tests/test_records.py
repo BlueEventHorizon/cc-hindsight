@@ -60,8 +60,33 @@ class TestSkipping(unittest.TestCase):
             recs, skipped = read_all(log.write(os.path.join(d, "s.jsonl")))
         self.assertEqual([r["message"]["content"] for r in recs], ["最初", "二番目"])
         self.assertNotIn("unknownField", recs[1])
-        self.assertEqual(skipped.bad_lines, 3)
-        self.assertEqual(skipped.discarded_records, 1)
+        # 使う種類の印を含む行だけを JSON として読むので、読めない行に数えるのは書きかけの行だけ（DES-107 §5.3）
+        self.assertEqual(skipped.bad_lines, 1)
+        self.assertEqual(skipped.discarded_records, 3)
+
+    def test_lines_without_kept_type_are_not_parsed(self):
+        # 使う種類の印を含まない行は、壊れていても JSON として読まず、捨てた記録に数える
+        log = SyntheticLog()
+        log.raw({"type": "attachment", "attachment": {"type": "user", "text": "入れ子"}})
+        log.raw({"type": "attachment", "x": 1})
+        log.user("本文", promptSource="typed")
+        with TempDir() as d:
+            recs, skipped = read_all(log.write(os.path.join(d, "s.jsonl")))
+        self.assertEqual([r["type"] for r in recs], ["user"])
+        self.assertEqual(skipped.bad_lines, 0)
+        self.assertEqual(skipped.discarded_records, 2)
+
+    def test_non_ascii_escaped_lines_are_read(self):
+        # 非 ASCII を \\uXXXX でエスケープした行も、そのまま読める
+        log = SyntheticLog()
+        log.text_line(json.dumps({"type": "user", "uuid": "u1", "promptSource": "typed",
+                                  "message": {"role": "user", "content": "日本語の本文"}}))
+        with TempDir() as d:
+            path = log.write(os.path.join(d, "s.jsonl"))
+            with open(path, "rb") as fh:
+                self.assertIn(b"\\u", fh.read())
+            recs, _ = read_all(path)
+        self.assertEqual(recs[0]["message"]["content"], "日本語の本文")
 
     def test_unreadable_file_returns_empty(self):
         skipped = records.SkipReport()
