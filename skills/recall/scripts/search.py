@@ -106,7 +106,10 @@ def run(args, ctx):
     any_word = bool(getattr(args, "any_keyword", False))
     found, label = locations.sessions_in_scope(args.all_repos, ctx.skipped, ctx.git,
                                                since.timestamp() if since else None)
-    conditions = {"repo_log": label, "since": local_iso(since), "until": local_iso(until),
+    excluded = log_reader.excluded_session(args, ctx)
+    found = log_reader.without_session(found, excluded)
+    conditions = {"repo_log": label, "excluded_session": excluded,
+                  "since": local_iso(since), "until": local_iso(until),
                   "keywords": words, "keyword_mode": "any" if any_word else "all", "include_tools": bool(args.include_tools)}
     results = []
     total_sections = 0

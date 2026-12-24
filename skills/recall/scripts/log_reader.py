@@ -57,6 +57,7 @@ class Context:
 def _add_common(parser, period=False, repos=False, full=False):
     if repos:
         parser.add_argument("--all-repos", action="store_true")
+        parser.add_argument("--exclude-current", action="store_true")
     if period:
         parser.add_argument("--since")
         parser.add_argument("--until")
@@ -133,6 +134,30 @@ def period_of(args, ctx):
     if since and until and since > until:
         raise UsageError("bad_period", "期間の始まりが終わりより後です")
     return since, until
+
+
+CURRENT_SESSION_ENV = "CLAUDE_CODE_SESSION_ID"
+
+
+def excluded_session(args, ctx):
+    """--exclude-current のとき、除く今のセッションの識別子を返す（§3.1）。
+
+    今のセッションは環境変数 CLAUDE_CODE_SESSION_ID で知る。無いときは除かず、そのことを知らせる。
+    """
+    if not getattr(args, "exclude_current", False):
+        return None
+    session_id = os.environ.get(CURRENT_SESSION_ENV, "").strip()
+    if not session_id:
+        ctx.notes.append("環境変数 %s が無いので、今のセッションを除いていない" % CURRENT_SESSION_ENV)
+        return None
+    return session_id
+
+
+def without_session(targets, session_id):
+    """(SessionFiles, リポジトリ別ログ) の並びから、そのセッションを除く。"""
+    if session_id is None:
+        return targets
+    return [t for t in targets if t[0].session_id != session_id]
 
 
 def raw_conditions(args):

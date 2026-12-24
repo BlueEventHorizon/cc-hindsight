@@ -91,6 +91,8 @@ def run(args, ctx):
     else:
         targets, conditions["repo_log"] = locations.sessions_in_scope(
             args.all_repos, ctx.skipped, ctx.git, since.timestamp() if since else None)
+    conditions["excluded_session"] = log_reader.excluded_session(args, ctx)
+    targets = log_reader.without_session(targets, conditions["excluded_session"])
     for files, key in targets:
         # 実行エラーの印も却下の印も無いセッションは、読まずに除く（§5.5）
         if not records.files_may_contain(files.content_paths(), [FAILURE_MARKS]):

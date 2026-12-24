@@ -80,7 +80,9 @@ def run(args, ctx):
     target = Target(args.file, ctx.git)
     targets, label = locations.sessions_in_scope(args.all_repos, ctx.skipped, ctx.git,
                                                  since.timestamp() if since else None)
-    conditions = {"repo_log": label, "file": target.path, "include_reads": bool(args.include_reads),
+    excluded = log_reader.excluded_session(args, ctx)
+    targets = log_reader.without_session(targets, excluded)
+    conditions = {"repo_log": label, "excluded_session": excluded, "file": target.path, "include_reads": bool(args.include_reads),
                   "since": local_iso(since), "until": local_iso(until)}
     tools = dict(CHANGE_TOOLS)
     if args.include_reads:

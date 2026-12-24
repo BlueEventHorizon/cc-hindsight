@@ -78,6 +78,7 @@ python3 "${CLAUDE_SKILL_DIR}/scripts/log_reader.py" <機能> [機能の指定] [
 | 指定 | 内容 | 使える機能 |
 | ---- | ---- | ---------- |
 | `--all-repos` | すべての[リポジトリ別ログ]を対象にする。指定しなければ、今の作業ディレクトリの[リポジトリ別ログ]だけを対象にする（dl-4bpaqz） | search、failures、file-history |
+| `--exclude-current` | 今のセッションを対象から除く。今のセッションは、Claude Code が窓口係（Script）の環境に渡す環境変数 `CLAUDE_CODE_SESSION_ID` で知る。無いときは除かず、`notes` に知らせる。除いたセッションの識別子を `conditions.excluded_session` に出す（除かないときは `null`） | search、failures、file-history |
 | `--since <時点>`、`--until <時点>` | 期間。`YYYY-MM-DD`（その日の始まり・終わり、手元の時刻）、ISO 8601 の日時、`<N>d`（今から N 日前）のいずれか。両端を含む | search、failures、file-history |
 | `--count-only` | 量の見積りだけを返し、内容は返さない（[§8.2][dl-a3v687]、dl-4bpaqz） | すべて |
 | `--cursor <続きの指定>` | 前の結果の続きを返す（[§8.3][dl-8hc5bm]、dl-4bpaqz） | すべて |

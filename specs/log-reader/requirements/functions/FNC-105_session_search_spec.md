@@ -38,6 +38,7 @@ doc_link_id: dl-vj0fv7
 | ---- | ---- |
 | 期間 | セッションの記録がある日時の範囲 |
 | [リポジトリ別ログ] | 探す[リポジトリ別ログ]。既定は今の[リポジトリ別ログ]。すべての[リポジトリ別ログ]も指定できる |
+| 今のセッションを除く | 今 Claude が会話しているセッションを結果から除く。既定では除かない。今の作業の会話が一致して、過去の記録が埋もれるのを防ぐため |
 | キーワード | 3.2 の検索対象に含まれる文字列。複数の語を指定したときは、すべての語を含むものだけを一致とする。どれか 1 つの語を含むものを一致とする指定もできる（言い換え・日本語と英語の両方で探すため）。英字の大文字と小文字は区別しない |
 | [ツール呼び出し記録]を含める | キーワードの検索対象に、[ツール呼び出し記録]の入力と結果を加える。既定では加えない |
 
@@ -80,6 +81,6 @@ compact より前の会話も検索対象に含める。
 [gls-001]: ../../glossary/GLS-001_log_reader_glossary.md "8a69b5692434 dl-1bvvqh"
 [fnc-106]: FNC-106_session_overview_spec.md "872811f73158 dl-3s1f03"
 [fnc-107]: FNC-107_scene_detail_spec.md "345fa0ef86bd dl-mjgkd5"
-[fnc-109]: FNC-109_file_history_lookup_spec.md "55fb7c7d55cd dl-71xdnp"
+[fnc-109]: FNC-109_file_history_lookup_spec.md "872295b38dda dl-71xdnp"
 [dl-wny0bb]: ../APP-002_log_reader_overview_spec.md#2-前提条件- "9ffaafa81fe7 dl-wny0bb"
 [dl-4bpaqz]: ../APP-002_log_reader_overview_spec.md#6-守ること- "9cb0585b420e dl-4bpaqz"

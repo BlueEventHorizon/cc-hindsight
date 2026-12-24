@@ -18,11 +18,11 @@ model: inherit
 ## 窓口係の使い方
 
 ```text
-LR search [--keyword <語>]... [--any-keyword] [--include-tools] [--all-repos] [--since <時点>] [--until <時点>]
+LR search [--keyword <語>]... [--any-keyword] [--include-tools] [--all-repos] [--exclude-current] [--since <時点>] [--until <時点>]
 LR overview <セッションの識別子> [--sections <N>|<A>-<B>]
 LR detail <セッションの識別子> <作業区間の番号> [--neighbors] [--subagents] [--full]
-LR failures [--session <セッションの識別子>] [--kind denied|error|both] [--tool <ツール名>] [--all-repos] [--since <時点>] [--until <時点>]
-LR file-history <ファイル> [--include-reads] [--all-repos] [--since <時点>] [--until <時点>]
+LR failures [--session <セッションの識別子>] [--kind denied|error|both] [--tool <ツール名>] [--all-repos] [--exclude-current] [--since <時点>] [--until <時点>]
+LR file-history <ファイル> [--include-reads] [--all-repos] [--exclude-current] [--since <時点>] [--until <時点>]
 ```
 
 - `search` は部分文字列の一致。見つからないときは、日本語・英語・言い換えを並べて `--any-keyword` で探す

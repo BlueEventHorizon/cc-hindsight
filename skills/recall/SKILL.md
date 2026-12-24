@@ -36,11 +36,11 @@ python3 "${CLAUDE_SKILL_DIR}/scripts/log_reader.py"
 ## 呼び出し方
 
 ```text
-LR search [--keyword <語>]... [--any-keyword] [--include-tools] [--all-repos] [--since <時点>] [--until <時点>]
+LR search [--keyword <語>]... [--any-keyword] [--include-tools] [--all-repos] [--exclude-current] [--since <時点>] [--until <時点>]
 LR overview <セッションの識別子> [--sections <N>|<A>-<B>]
 LR detail <セッションの識別子> <作業区間の番号> [--neighbors] [--subagents] [--full]
-LR failures [--session <セッションの識別子>] [--kind denied|error|both] [--tool <ツール名>] [--all-repos] [--since <時点>] [--until <時点>]
-LR file-history <ファイル> [--include-reads] [--all-repos] [--since <時点>] [--until <時点>]
+LR failures [--session <セッションの識別子>] [--kind denied|error|both] [--tool <ツール名>] [--all-repos] [--exclude-current] [--since <時点>] [--until <時点>]
+LR file-history <ファイル> [--include-reads] [--all-repos] [--exclude-current] [--since <時点>] [--until <時点>]
 ```
 
 すべての機能に `--count-only`（量だけを返す）と `--cursor <続きの指定>` を付けられる。
@@ -53,6 +53,7 @@ LR file-history <ファイル> [--include-reads] [--all-repos] [--since <時点>
 - `overview --sections 140-157` は、その番号の作業区間だけを返す（`session.section_count` は全体の数）。`search` の `matched_section_numbers` の周りだけを見るときに使う
 - `detail --neighbors` は前後の作業区間も、`--subagents` はその作業区間で起動した Subagent の記録も加える
 - `failures --session` は `--all-repos` と併用できない
+- `--exclude-current` は、今のセッションを除く。今の作業の会話が一致して、過去の記録が埋もれるときに付ける
 
 ## 量を先に得る
 

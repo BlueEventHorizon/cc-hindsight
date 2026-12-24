@@ -90,6 +90,35 @@ class TestSearch(unittest.TestCase):
         self.assertEqual(without["items"], [])
         self.assertEqual(with_tools["items"][0]["matched_sections"][0]["source"], "tool")
 
+    def test_exclude_current(self):
+        for sid, day in (("aaaaaaaa-1", "01"), ("bbbbbbbb-2", "02")):
+            log = session(self.repo, sid, "2026-12-%sT10:00:00.000Z" % day, "needle-word の依頼")
+            tid = log.tool_use("Edit", {"file_path": self.repo + "/a.py", "old_string": "a", "new_string": "b"})
+            log.tool_result(tid, "ok", tool_use_result={"filePath": self.repo + "/a.py", "structuredPatch": []})
+            tid = log.tool_use("Bash", {"command": "false"})
+            log.tool_result(tid, "Exit code 1", is_error=True)
+            self.cfg.add_session("p", log)
+        saved = os.environ.get("CLAUDE_CODE_SESSION_ID")
+        try:
+            os.environ["CLAUDE_CODE_SESSION_ID"] = "bbbbbbbb-2"
+            for argv in (("search", "--keyword", "needle-word"), ("failures",), ("file-history", "a.py")):
+                with InRepo(self.repo):
+                    _, _, every = run_cli(*argv)
+                    _, _, data = run_cli(*argv, "--exclude-current")
+                self.assertEqual({i["session_id"] for i in every["items"]}, {"aaaaaaaa-1", "bbbbbbbb-2"}, argv)
+                self.assertEqual({i["session_id"] for i in data["items"]}, {"aaaaaaaa-1"}, argv)
+                self.assertEqual(data["conditions"]["excluded_session"], "bbbbbbbb-2")
+            del os.environ["CLAUDE_CODE_SESSION_ID"]
+            _, _, data = self.search("--keyword", "needle-word", "--exclude-current")
+            self.assertEqual(len(data["items"]), 2)
+            self.assertIsNone(data["conditions"]["excluded_session"])
+            self.assertTrue(any("CLAUDE_CODE_SESSION_ID" in n for n in data["notes"]))
+        finally:
+            if saved is None:
+                os.environ.pop("CLAUDE_CODE_SESSION_ID", None)
+            else:
+                os.environ["CLAUDE_CODE_SESSION_ID"] = saved
+
     def test_any_keyword(self):
         a = session(self.repo, "aaaaaaaa-1", "2026-12-01T10:00:00.000Z", "ファイルを改名した")
         b = session(self.repo, "bbbbbbbb-2", "2026-12-02T10:00:00.000Z", "Rename the module")
