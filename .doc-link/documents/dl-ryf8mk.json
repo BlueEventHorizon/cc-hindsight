@@ -1,13 +1,10 @@
 {
-  "applied_hash": "82e32a7c218396186f4b38751a7eb31dba0b98baaffedd1cfea90d1786132e06",
-  "content_hash": "",
   "doc_link_id": "dl-ryf8mk",
-  "keywords": [],
+  "indexed_hash": "82e32a7c218396186f4b38751a7eb31dba0b98baaffedd1cfea90d1786132e06",
   "last_check": {
     "result": "success"
   },
   "path": "specs/log-reader/design/DES-107_log_reader_detail_design.md",
-  "purpose": "",
   "references": [
     {
       "check": {
@@ -30,7 +27,7 @@
       },
       "kind": "section",
       "position": 10,
-      "recorded_path": "DES-106_log_reader_basic_design.md#56-ツール呼び出し却下記録とツール呼び出し実行エラー記録を抽出する",
+      "recorded_path": "DES-106_log_reader_basic_design.md#56-ツール呼び出し却下記録とツール呼び出し実行エラー記録を抽出する-",
       "source_section_id": null,
       "target_doc_id": "dl-xxp8f0",
       "target_section_id": "dl-fbxn24"
@@ -43,7 +40,7 @@
       },
       "kind": "section",
       "position": 11,
-      "recorded_path": "DES-106_log_reader_basic_design.md#57-ファイルから逆引きする",
+      "recorded_path": "DES-106_log_reader_basic_design.md#57-ファイルから逆引きする-",
       "source_section_id": null,
       "target_doc_id": "dl-xxp8f0",
       "target_section_id": "dl-bww261"
@@ -56,7 +53,7 @@
       },
       "kind": "section",
       "position": 12,
-      "recorded_path": "DES-106_log_reader_basic_design.md#58-量を先に得る続きを得る",
+      "recorded_path": "DES-106_log_reader_basic_design.md#58-量を先に得る続きを得る-",
       "source_section_id": null,
       "target_doc_id": "dl-xxp8f0",
       "target_section_id": "dl-y3yzak"
@@ -69,7 +66,7 @@
       },
       "kind": "section",
       "position": 3,
-      "recorded_path": "DES-106_log_reader_basic_design.md#2-シナリオ表",
+      "recorded_path": "DES-106_log_reader_basic_design.md#2-シナリオ表-",
       "source_section_id": null,
       "target_doc_id": "dl-xxp8f0",
       "target_section_id": "dl-8gmed2"
@@ -82,7 +79,7 @@
       },
       "kind": "section",
       "position": 4,
-      "recorded_path": "DES-106_log_reader_basic_design.md#7-モジュール表",
+      "recorded_path": "DES-106_log_reader_basic_design.md#7-モジュール表-",
       "source_section_id": null,
       "target_doc_id": "dl-xxp8f0",
       "target_section_id": "dl-nttdhc"
@@ -95,7 +92,7 @@
       },
       "kind": "section",
       "position": 5,
-      "recorded_path": "DES-106_log_reader_basic_design.md#6-共有データ定義",
+      "recorded_path": "DES-106_log_reader_basic_design.md#6-共有データ定義-",
       "source_section_id": null,
       "target_doc_id": "dl-xxp8f0",
       "target_section_id": "dl-t53ney"
@@ -108,7 +105,7 @@
       },
       "kind": "section",
       "position": 6,
-      "recorded_path": "DES-106_log_reader_basic_design.md#53-セッションを探す",
+      "recorded_path": "DES-106_log_reader_basic_design.md#53-セッションを探す-",
       "source_section_id": null,
       "target_doc_id": "dl-xxp8f0",
       "target_section_id": "dl-1sjahr"
@@ -121,7 +118,7 @@
       },
       "kind": "section",
       "position": 7,
-      "recorded_path": "DES-106_log_reader_basic_design.md#54-セッションの全体を見る",
+      "recorded_path": "DES-106_log_reader_basic_design.md#54-セッションの全体を見る-",
       "source_section_id": null,
       "target_doc_id": "dl-xxp8f0",
       "target_section_id": "dl-x8e7rj"
@@ -134,7 +131,7 @@
       },
       "kind": "section",
       "position": 8,
-      "recorded_path": "DES-106_log_reader_basic_design.md#51-読む対象を決める共通",
+      "recorded_path": "DES-106_log_reader_basic_design.md#51-読む対象を決める共通-",
       "source_section_id": null,
       "target_doc_id": "dl-xxp8f0",
       "target_section_id": "dl-1hxvfj"
@@ -147,7 +144,7 @@
       },
       "kind": "section",
       "position": 9,
-      "recorded_path": "DES-106_log_reader_basic_design.md#55-起点区切りの作業区間を詳しく見る",
+      "recorded_path": "DES-106_log_reader_basic_design.md#55-起点区切りの作業区間を詳しく見る-",
       "source_section_id": null,
       "target_doc_id": "dl-xxp8f0",
       "target_section_id": "dl-h08pqy"
@@ -186,7 +183,7 @@
       },
       "kind": "section",
       "position": 13,
-      "recorded_path": "../../shared/CLAUDE_CODE_LOG_SPEC.md#11-この文書の位置づけ-mandatory",
+      "recorded_path": "../../shared/CLAUDE_CODE_LOG_SPEC.md#11-この文書の位置づけ-mandatory-",
       "source_section_id": null,
       "target_doc_id": "dl-q6myca",
       "target_section_id": "dl-89f9hj"
@@ -199,7 +196,7 @@
       },
       "kind": "section",
       "position": 14,
-      "recorded_path": "../../shared/CLAUDE_CODE_LOG_SPEC.md#13-プロジェクトディレクトリ名",
+      "recorded_path": "../../shared/CLAUDE_CODE_LOG_SPEC.md#13-プロジェクトディレクトリ名-",
       "source_section_id": null,
       "target_doc_id": "dl-q6myca",
       "target_section_id": "dl-6vb4vk"
@@ -212,7 +209,7 @@
       },
       "kind": "section",
       "position": 15,
-      "recorded_path": "../../shared/CLAUDE_CODE_LOG_SPEC.md#14-ファイルとセッションの対応",
+      "recorded_path": "../../shared/CLAUDE_CODE_LOG_SPEC.md#14-ファイルとセッションの対応-",
       "source_section_id": null,
       "target_doc_id": "dl-q6myca",
       "target_section_id": "dl-n1mgr6"
@@ -225,7 +222,7 @@
       },
       "kind": "section",
       "position": 16,
-      "recorded_path": "../../shared/CLAUDE_CODE_LOG_SPEC.md#2-ファイル形式",
+      "recorded_path": "../../shared/CLAUDE_CODE_LOG_SPEC.md#2-ファイル形式-",
       "source_section_id": null,
       "target_doc_id": "dl-q6myca",
       "target_section_id": "dl-ymkbaj"
@@ -238,7 +235,7 @@
       },
       "kind": "section",
       "position": 17,
-      "recorded_path": "../../shared/CLAUDE_CODE_LOG_SPEC.md#4-会話系の共通フィールド",
+      "recorded_path": "../../shared/CLAUDE_CODE_LOG_SPEC.md#4-会話系の共通フィールド-",
       "source_section_id": null,
       "target_doc_id": "dl-q6myca",
       "target_section_id": "dl-p2v9em"
@@ -251,7 +248,7 @@
       },
       "kind": "section",
       "position": 18,
-      "recorded_path": "../../shared/CLAUDE_CODE_LOG_SPEC.md#512-人間の入力の見分け方",
+      "recorded_path": "../../shared/CLAUDE_CODE_LOG_SPEC.md#512-人間の入力の見分け方-",
       "source_section_id": null,
       "target_doc_id": "dl-q6myca",
       "target_section_id": "dl-f2xn12"
@@ -264,7 +261,7 @@
       },
       "kind": "section",
       "position": 19,
-      "recorded_path": "../../shared/CLAUDE_CODE_LOG_SPEC.md#61-対応づけ",
+      "recorded_path": "../../shared/CLAUDE_CODE_LOG_SPEC.md#61-対応づけ-",
       "source_section_id": null,
       "target_doc_id": "dl-q6myca",
       "target_section_id": "dl-41fjj2"
@@ -277,7 +274,7 @@
       },
       "kind": "section",
       "position": 20,
-      "recorded_path": "../../shared/CLAUDE_CODE_LOG_SPEC.md#64-structuredpatch",
+      "recorded_path": "../../shared/CLAUDE_CODE_LOG_SPEC.md#64-structuredpatch-",
       "source_section_id": null,
       "target_doc_id": "dl-q6myca",
       "target_section_id": "dl-t17b43"
@@ -290,7 +287,7 @@
       },
       "kind": "section",
       "position": 21,
-      "recorded_path": "../../shared/CLAUDE_CODE_LOG_SPEC.md#9-秘密情報個人情報-mandatory",
+      "recorded_path": "../../shared/CLAUDE_CODE_LOG_SPEC.md#9-秘密情報個人情報-mandatory-",
       "source_section_id": null,
       "target_doc_id": "dl-q6myca",
       "target_section_id": "dl-vy77mk"
@@ -303,7 +300,7 @@
       },
       "kind": "section",
       "position": 22,
-      "recorded_path": "../../shared/CLAUDE_CODE_LOG_SPEC.md#101-返却範囲の実測python-021902026-12-10important",
+      "recorded_path": "../../shared/CLAUDE_CODE_LOG_SPEC.md#101-返却範囲の実測python-021902026-12-10important-",
       "source_section_id": null,
       "target_doc_id": "dl-q6myca",
       "target_section_id": "dl-wt40em"
@@ -598,8 +595,5 @@
       "position": 21,
       "section_id": "dl-vvgpnt"
     }
-  ],
-  "summary": [],
-  "tasks": [],
-  "title": "DES-107 log-reader 詳細設計"
+  ]
 }

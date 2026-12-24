@@ -1,13 +1,10 @@
 {
-  "applied_hash": "86600f8e2153637633e1599b84774d07d91cc516cc5220b907d289cb25caefcc",
-  "content_hash": "",
   "doc_link_id": "dl-es8jpg",
-  "keywords": [],
+  "indexed_hash": "86600f8e2153637633e1599b84774d07d91cc516cc5220b907d289cb25caefcc",
   "last_check": {
     "result": "success"
   },
   "path": "rules/core/project_rule.md",
-  "purpose": "",
   "references": [],
   "sections": [
     {
@@ -118,8 +115,5 @@
       "position": 11,
       "section_id": "dl-kvb5tk"
     }
-  ],
-  "summary": [],
-  "tasks": [],
-  "title": "AI対話・開発ルール"
+  ]
 }

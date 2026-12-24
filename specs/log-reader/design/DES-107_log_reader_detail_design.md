@@ -740,52 +740,52 @@ model: inherit
 [gls-001]: ../glossary/GLS-001_log_reader_glossary.md "8a69b5692434 dl-1bvvqh"
 [des-106]: DES-106_log_reader_basic_design.md "c9e193444838 dl-xxp8f0"
 [fnc-107]: ../requirements/functions/FNC-107_scene_detail_spec.md "345fa0ef86bd dl-mjgkd5"
-[dl-8gmed2]: DES-106_log_reader_basic_design.md#2-シナリオ表 "adbb0dedd542 dl-8gmed2"
-[dl-nttdhc]: DES-106_log_reader_basic_design.md#7-モジュール表 "43b65f6ee368 dl-nttdhc"
-[dl-t53ney]: DES-106_log_reader_basic_design.md#6-共有データ定義 "d1f29ef64202 dl-t53ney"
-[dl-1sjahr]: DES-106_log_reader_basic_design.md#53-セッションを探す "0ad78dc6511a dl-1sjahr"
-[dl-x8e7rj]: DES-106_log_reader_basic_design.md#54-セッションの全体を見る "7d74334875da dl-x8e7rj"
-[dl-1hxvfj]: DES-106_log_reader_basic_design.md#51-読む対象を決める共通 "4ffa80e2e849 dl-1hxvfj"
-[dl-h08pqy]: DES-106_log_reader_basic_design.md#55-起点区切りの作業区間を詳しく見る "f326f0be8f59 dl-h08pqy"
-[dl-fbxn24]: DES-106_log_reader_basic_design.md#56-ツール呼び出し却下記録とツール呼び出し実行エラー記録を抽出する "4927f19c9c5d dl-fbxn24"
-[dl-bww261]: DES-106_log_reader_basic_design.md#57-ファイルから逆引きする "4d9c7b339cf8 dl-bww261"
-[dl-y3yzak]: DES-106_log_reader_basic_design.md#58-量を先に得る続きを得る "fa18e09aa9bb dl-y3yzak"
-[dl-89f9hj]: ../../shared/CLAUDE_CODE_LOG_SPEC.md#11-この文書の位置づけ-mandatory "3f537b35ad1f dl-89f9hj"
-[dl-6vb4vk]: ../../shared/CLAUDE_CODE_LOG_SPEC.md#13-プロジェクトディレクトリ名 "4e7903219013 dl-6vb4vk"
-[dl-n1mgr6]: ../../shared/CLAUDE_CODE_LOG_SPEC.md#14-ファイルとセッションの対応 "bb662ed8ca51 dl-n1mgr6"
-[dl-ymkbaj]: ../../shared/CLAUDE_CODE_LOG_SPEC.md#2-ファイル形式 "ae17e92f4416 dl-ymkbaj"
-[dl-p2v9em]: ../../shared/CLAUDE_CODE_LOG_SPEC.md#4-会話系の共通フィールド "f5cb0f7fe9cc dl-p2v9em"
-[dl-f2xn12]: ../../shared/CLAUDE_CODE_LOG_SPEC.md#512-人間の入力の見分け方 "5c20d22eaf9b dl-f2xn12"
-[dl-41fjj2]: ../../shared/CLAUDE_CODE_LOG_SPEC.md#61-対応づけ "241f4f67e755 dl-41fjj2"
-[dl-t17b43]: ../../shared/CLAUDE_CODE_LOG_SPEC.md#64-structuredpatch "faa2d6b91aec dl-t17b43"
-[dl-vy77mk]: ../../shared/CLAUDE_CODE_LOG_SPEC.md#9-秘密情報個人情報-mandatory "977d36101f97 dl-vy77mk"
-[dl-wt40em]: ../../shared/CLAUDE_CODE_LOG_SPEC.md#101-返却範囲の実測python-021902026-12-10important "cbfc284b9464 dl-wt40em"
-[dl-4kyjf4]: #91-本文の構成
-[dl-vvgpnt]: #51-置き場とリポジトリ別ログの束ね方
-[dl-a3v687]: #82-量の見積り
-[dl-8hc5bm]: #83-続きの指定
-[dl-c42g1a]: #81-1-回に返す量
-[dl-jae3ma]: #37-終了コードと失敗の返し方
-[dl-a7vvnw]: #71-キーワードの照合
-[dl-e97mrs]: #62-起点区切りの作業区間と識別子
-[dl-czwz78]: #4-結果の構造
-[dl-9qbw7g]: #1-この文書の範囲
-[dl-6jfhy5]: #42-探すの結果
-[dl-w9cf33]: #46-逆引きの結果
-[dl-fjpbck]: #61-作業区間の起点の判定
-[dl-6dryxy]: #64-subagent-ログの帰属
-[dl-q48gkf]: #75-同じファイルの判定
-[dl-bs341n]: #73-詳細の並べ方
-[dl-6kv835]: #63-ツール呼び出し記録の対応づけとツール呼び出し却下記録ツール呼び出し実行エラー記録の見分け
-[dl-jnfnc5]: #74-直後の対処
-[dl-z9b4tw]: #52-セッションのファイルの列挙
-[dl-t9m936]: #65-セッションのメタデータ
-[dl-xxdm55]: #54-計画ファイル
-[dl-pk8wvs]: #43-全体を見るの結果
-[dl-wgnmdx]: #6-セッションの組み立て
-[dl-e4vj8y]: #3-窓口係scriptの呼び出し
-[dl-9tph6z]: #92-直接読むか任せるかの基準
-[dl-9agejm]: #10-調査係subagent
-[dl-cx36cj]: #102-出力スキーマと検証
-[dl-d34bd0]: #22-利用ライブラリ
-[dl-9pk3ez]: #53-記録の読み取りと使う種類項目
+[dl-8gmed2]: DES-106_log_reader_basic_design.md#2-シナリオ表- "adbb0dedd542 dl-8gmed2"
+[dl-nttdhc]: DES-106_log_reader_basic_design.md#7-モジュール表- "43b65f6ee368 dl-nttdhc"
+[dl-t53ney]: DES-106_log_reader_basic_design.md#6-共有データ定義- "d1f29ef64202 dl-t53ney"
+[dl-1sjahr]: DES-106_log_reader_basic_design.md#53-セッションを探す- "0ad78dc6511a dl-1sjahr"
+[dl-x8e7rj]: DES-106_log_reader_basic_design.md#54-セッションの全体を見る- "7d74334875da dl-x8e7rj"
+[dl-1hxvfj]: DES-106_log_reader_basic_design.md#51-読む対象を決める共通- "4ffa80e2e849 dl-1hxvfj"
+[dl-h08pqy]: DES-106_log_reader_basic_design.md#55-起点区切りの作業区間を詳しく見る- "f326f0be8f59 dl-h08pqy"
+[dl-fbxn24]: DES-106_log_reader_basic_design.md#56-ツール呼び出し却下記録とツール呼び出し実行エラー記録を抽出する- "4927f19c9c5d dl-fbxn24"
+[dl-bww261]: DES-106_log_reader_basic_design.md#57-ファイルから逆引きする- "4d9c7b339cf8 dl-bww261"
+[dl-y3yzak]: DES-106_log_reader_basic_design.md#58-量を先に得る続きを得る- "fa18e09aa9bb dl-y3yzak"
+[dl-89f9hj]: ../../shared/CLAUDE_CODE_LOG_SPEC.md#11-この文書の位置づけ-mandatory- "3f537b35ad1f dl-89f9hj"
+[dl-6vb4vk]: ../../shared/CLAUDE_CODE_LOG_SPEC.md#13-プロジェクトディレクトリ名- "4e7903219013 dl-6vb4vk"
+[dl-n1mgr6]: ../../shared/CLAUDE_CODE_LOG_SPEC.md#14-ファイルとセッションの対応- "bb662ed8ca51 dl-n1mgr6"
+[dl-ymkbaj]: ../../shared/CLAUDE_CODE_LOG_SPEC.md#2-ファイル形式- "ae17e92f4416 dl-ymkbaj"
+[dl-p2v9em]: ../../shared/CLAUDE_CODE_LOG_SPEC.md#4-会話系の共通フィールド- "f5cb0f7fe9cc dl-p2v9em"
+[dl-f2xn12]: ../../shared/CLAUDE_CODE_LOG_SPEC.md#512-人間の入力の見分け方- "5c20d22eaf9b dl-f2xn12"
+[dl-41fjj2]: ../../shared/CLAUDE_CODE_LOG_SPEC.md#61-対応づけ- "241f4f67e755 dl-41fjj2"
+[dl-t17b43]: ../../shared/CLAUDE_CODE_LOG_SPEC.md#64-structuredpatch- "faa2d6b91aec dl-t17b43"
+[dl-vy77mk]: ../../shared/CLAUDE_CODE_LOG_SPEC.md#9-秘密情報個人情報-mandatory- "977d36101f97 dl-vy77mk"
+[dl-wt40em]: ../../shared/CLAUDE_CODE_LOG_SPEC.md#101-返却範囲の実測python-021902026-12-10important- "cbfc284b9464 dl-wt40em"
+[dl-4kyjf4]: #91-本文の構成-
+[dl-vvgpnt]: #51-置き場とリポジトリ別ログの束ね方-
+[dl-a3v687]: #82-量の見積り-
+[dl-8hc5bm]: #83-続きの指定-
+[dl-c42g1a]: #81-1-回に返す量-
+[dl-jae3ma]: #37-終了コードと失敗の返し方-
+[dl-a7vvnw]: #71-キーワードの照合-
+[dl-e97mrs]: #62-起点区切りの作業区間と識別子-
+[dl-czwz78]: #4-結果の構造-
+[dl-9qbw7g]: #1-この文書の範囲-
+[dl-6jfhy5]: #42-探すの結果-
+[dl-w9cf33]: #46-逆引きの結果-
+[dl-fjpbck]: #61-作業区間の起点の判定-
+[dl-6dryxy]: #64-subagent-ログの帰属-
+[dl-q48gkf]: #75-同じファイルの判定-
+[dl-bs341n]: #73-詳細の並べ方-
+[dl-6kv835]: #63-ツール呼び出し記録の対応づけとツール呼び出し却下記録ツール呼び出し実行エラー記録の見分け-
+[dl-jnfnc5]: #74-直後の対処-
+[dl-z9b4tw]: #52-セッションのファイルの列挙-
+[dl-t9m936]: #65-セッションのメタデータ-
+[dl-xxdm55]: #54-計画ファイル-
+[dl-pk8wvs]: #43-全体を見るの結果-
+[dl-wgnmdx]: #6-セッションの組み立て-
+[dl-e4vj8y]: #3-窓口係scriptの呼び出し-
+[dl-9tph6z]: #92-直接読むか任せるかの基準-
+[dl-9agejm]: #10-調査係subagent-
+[dl-cx36cj]: #102-出力スキーマと検証-
+[dl-d34bd0]: #22-利用ライブラリ-
+[dl-9pk3ez]: #53-記録の読み取りと使う種類項目-

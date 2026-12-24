@@ -1,13 +1,10 @@
 {
-  "applied_hash": "680a2b311d3db7871c78ddddb404ed546fecafa22b2d44cd11c48c2b9b2f1136",
-  "content_hash": "",
   "doc_link_id": "dl-q6myca",
-  "keywords": [],
+  "indexed_hash": "680a2b311d3db7871c78ddddb404ed546fecafa22b2d44cd11c48c2b9b2f1136",
   "last_check": {
     "result": "success"
   },
   "path": "specs/shared/CLAUDE_CODE_LOG_SPEC.md",
-  "purpose": "",
   "references": [],
   "sections": [
     {
@@ -232,8 +229,5 @@
       "position": 31,
       "section_id": "dl-t17b43"
     }
-  ],
-  "summary": [],
-  "tasks": [],
-  "title": "Claude Code ログファイル仕様書"
+  ]
 }

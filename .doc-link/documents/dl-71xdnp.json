@@ -1,13 +1,10 @@
 {
-  "applied_hash": "55fb7c7d55cd91c874967368a79f05dae5f42f5c233afc171a88c4178e0c274d",
-  "content_hash": "",
   "doc_link_id": "dl-71xdnp",
-  "keywords": [],
+  "indexed_hash": "55fb7c7d55cd91c874967368a79f05dae5f42f5c233afc171a88c4178e0c274d",
   "last_check": {
     "result": "success"
   },
   "path": "specs/log-reader/requirements/functions/FNC-109_file_history_lookup_spec.md",
-  "purpose": "",
   "references": [
     {
       "check": {
@@ -30,7 +27,7 @@
       },
       "kind": "section",
       "position": 2,
-      "recorded_path": "../APP-002_log_reader_overview_spec.md#2-前提条件",
+      "recorded_path": "../APP-002_log_reader_overview_spec.md#2-前提条件-",
       "source_section_id": null,
       "target_doc_id": "dl-8n9m57",
       "target_section_id": "dl-wny0bb"
@@ -43,7 +40,7 @@
       },
       "kind": "section",
       "position": 3,
-      "recorded_path": "../APP-002_log_reader_overview_spec.md#6-守ること",
+      "recorded_path": "../APP-002_log_reader_overview_spec.md#6-守ること-",
       "source_section_id": null,
       "target_doc_id": "dl-8n9m57",
       "target_section_id": "dl-4bpaqz"
@@ -117,8 +114,5 @@
       "position": 7,
       "section_id": "dl-6wnk0v"
     }
-  ],
-  "summary": [],
-  "tasks": [],
-  "title": "FNC-109 ファイルから逆引きする 要件定義書"
+  ]
 }

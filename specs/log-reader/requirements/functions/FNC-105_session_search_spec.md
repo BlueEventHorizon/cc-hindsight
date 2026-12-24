@@ -81,5 +81,5 @@ compact より前の会話も検索対象に含める。
 [fnc-106]: FNC-106_session_overview_spec.md "482e687b2fc2 dl-3s1f03"
 [fnc-107]: FNC-107_scene_detail_spec.md "345fa0ef86bd dl-mjgkd5"
 [fnc-109]: FNC-109_file_history_lookup_spec.md "55fb7c7d55cd dl-71xdnp"
-[dl-wny0bb]: ../APP-002_log_reader_overview_spec.md#2-前提条件 "9ffaafa81fe7 dl-wny0bb"
-[dl-4bpaqz]: ../APP-002_log_reader_overview_spec.md#6-守ること "9cb0585b420e dl-4bpaqz"
+[dl-wny0bb]: ../APP-002_log_reader_overview_spec.md#2-前提条件- "9ffaafa81fe7 dl-wny0bb"
+[dl-4bpaqz]: ../APP-002_log_reader_overview_spec.md#6-守ること- "9cb0585b420e dl-4bpaqz"

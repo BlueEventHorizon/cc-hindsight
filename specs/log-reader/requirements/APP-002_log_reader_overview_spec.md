@@ -145,4 +145,4 @@ Claude は、セッションをまたぐと、以前のセッションで何を�
 [fnc-107]: functions/FNC-107_scene_detail_spec.md "345fa0ef86bd dl-mjgkd5"
 [fnc-108]: functions/FNC-108_denial_error_extraction_spec.md "f1811a631805 dl-a4b2yn"
 [fnc-109]: functions/FNC-109_file_history_lookup_spec.md "55fb7c7d55cd dl-71xdnp"
-[dl-vy77mk]: ../../shared/CLAUDE_CODE_LOG_SPEC.md#9-秘密情報個人情報-mandatory "977d36101f97 dl-vy77mk"
+[dl-vy77mk]: ../../shared/CLAUDE_CODE_LOG_SPEC.md#9-秘密情報個人情報-mandatory- "977d36101f97 dl-vy77mk"

@@ -1,13 +1,10 @@
 {
-  "applied_hash": "9f38f6c5eae62b09aa3ac9590c525958d728380008a6a2489c1f92245728565e",
-  "content_hash": "",
   "doc_link_id": "dl-xxp8f0",
-  "keywords": [],
+  "indexed_hash": "9f38f6c5eae62b09aa3ac9590c525958d728380008a6a2489c1f92245728565e",
   "last_check": {
     "result": "success"
   },
   "path": "specs/log-reader/design/DES-106_log_reader_basic_design.md",
-  "purpose": "",
   "references": [
     {
       "check": {
@@ -43,7 +40,7 @@
       },
       "kind": "section",
       "position": 4,
-      "recorded_path": "../requirements/APP-002_log_reader_overview_spec.md#6-守ること",
+      "recorded_path": "../requirements/APP-002_log_reader_overview_spec.md#6-守ること-",
       "source_section_id": null,
       "target_doc_id": "dl-8n9m57",
       "target_section_id": "dl-4bpaqz"
@@ -56,7 +53,7 @@
       },
       "kind": "section",
       "position": 5,
-      "recorded_path": "../requirements/APP-002_log_reader_overview_spec.md#7-非機能要件",
+      "recorded_path": "../requirements/APP-002_log_reader_overview_spec.md#7-非機能要件-",
       "source_section_id": null,
       "target_doc_id": "dl-8n9m57",
       "target_section_id": "dl-51f5dj"
@@ -95,7 +92,7 @@
       },
       "kind": "section",
       "position": 6,
-      "recorded_path": "../../shared/CLAUDE_CODE_LOG_SPEC.md#9-秘密情報個人情報-mandatory",
+      "recorded_path": "../../shared/CLAUDE_CODE_LOG_SPEC.md#9-秘密情報個人情報-mandatory-",
       "source_section_id": null,
       "target_doc_id": "dl-q6myca",
       "target_section_id": "dl-vy77mk"
@@ -108,7 +105,7 @@
       },
       "kind": "section",
       "position": 7,
-      "recorded_path": "../../shared/CLAUDE_CODE_LOG_SPEC.md#512-人間の入力の見分け方",
+      "recorded_path": "../../shared/CLAUDE_CODE_LOG_SPEC.md#512-人間の入力の見分け方-",
       "source_section_id": null,
       "target_doc_id": "dl-q6myca",
       "target_section_id": "dl-f2xn12"
@@ -223,8 +220,5 @@
       "position": 13,
       "section_id": "dl-y3yzak"
     }
-  ],
-  "summary": [],
-  "tasks": [],
-  "title": "DES-106 log-reader 基本設計"
+  ]
 }
