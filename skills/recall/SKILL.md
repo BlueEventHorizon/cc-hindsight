@@ -37,7 +37,7 @@ python3 "${CLAUDE_SKILL_DIR}/scripts/log_reader.py"
 
 ```text
 LR search [--keyword <語>]... [--include-tools] [--all-repos] [--since <時点>] [--until <時点>]
-LR overview <セッションの識別子>
+LR overview <セッションの識別子> [--sections <N>|<A>-<B>]
 LR detail <セッションの識別子> <作業区間の番号> [--neighbors] [--subagents] [--full]
 LR failures [--session <セッションの識別子>] [--kind denied|error|both] [--tool <ツール名>] [--all-repos] [--since <時点>] [--until <時点>]
 LR file-history <ファイル> [--include-reads] [--all-repos] [--since <時点>] [--until <時点>]
@@ -49,6 +49,7 @@ LR file-history <ファイル> [--include-reads] [--all-repos] [--since <時点>
 - `--keyword` は空白で語に分け、すべての語を同じ作業区間（またはタイトル）に含むものだけを一致とする。英字の大文字と小文字は区別しない。ツールの入力と結果も探すときは `--include-tools`
 - 時点は `YYYY-MM-DD`・ISO 8601 の日時・`<N>d`（N 日前）のいずれか。両端を含む
 - セッションの識別子は、先頭 8 文字以上でよい
+- `overview --sections 140-157` は、その番号の作業区間だけを返す（`session.section_count` は全体の数）。`search` の `matched_section_numbers` の周りだけを見るときに使う
 - `detail --neighbors` は前後の作業区間も、`--subagents` はその作業区間で起動した Subagent の記録も加える
 - `failures --session` は `--all-repos` と併用できない
 
@@ -61,7 +62,7 @@ LR file-history <ファイル> [--include-reads] [--all-repos] [--since <時点>
 | 機能 | 直接読む | 調査係（Subagent）に任せる |
 | ---- | -------- | -------------------------- |
 | search、failures、file-history | `items` が 30 以下 | 30 を超え、条件（期間・キーワード・種類・ツール）で絞っても 30 を超え、全件を見る必要があるとき |
-| overview | `sections` が 60 以下 | 60 を超え、目的が特定の作業区間を見つけることのとき |
+| overview | `sections` が 60 以下（`--sections` で範囲を絞った後の数でよい） | 範囲を絞っても 60 を超え、目的が特定の作業区間を見つけることのとき |
 | detail | 読む作業区間が 3 つ以下 | 4 つ以上の作業区間の中身を読む必要があるとき |
 
 - 超えるときは、まず条件を絞る。絞れば直接読めるなら任せない

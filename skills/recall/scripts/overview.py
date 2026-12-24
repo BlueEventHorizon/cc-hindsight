@@ -5,11 +5,29 @@
 Created by k2moons
 """
 
+import re
+
 import locations
+from locations import UsageError
 from session import (Session, AGENT_TOOLS, CHANGE_TOOLS, display_path, head, local_iso, tool_path)
 
 START_HEAD = 200
 ENDING_HEAD = 300
+_RANGE = re.compile(r"^\s*(\d+)\s*(?:-\s*(\d+)\s*)?$")
+
+
+def parse_sections(text):
+    """--sections の値（N か A-B）を (最初, 最後) にする（§3.3）。指定が無ければ None。"""
+    if text is None:
+        return None
+    match = _RANGE.match(text)
+    if not match:
+        raise UsageError("bad_arguments", "--sections は N か A-B の形で指定してください: %s" % text)
+    first = int(match.group(1))
+    last = int(match.group(2)) if match.group(2) else first
+    if first < 1 or first > last:
+        raise UsageError("bad_arguments", "--sections の範囲が正しくありません（1 以上で、最初 ≦ 最後）: %s" % text)
+    return first, last
 
 
 def start_info(section):
@@ -70,7 +88,10 @@ def ending(sess):
 
 
 def run(args, ctx):
+    span = parse_sections(getattr(args, "sections", None))
     conditions = {"session_id": args.session_id}
+    if span is not None:
+        conditions["sections"] = {"first": span[0], "last": span[1]}
     sess = find_and_build(args.session_id, ctx)
     if sess is None:
         return {"status": "not_found", "conditions": conditions, "frame": {}, "items": [], "item_ids": [],
@@ -88,10 +109,15 @@ def run(args, ctx):
         "continued_in": sess.continued_in,
         "plan": plan,
         "ending": ending(sess),
+        "section_count": len(sess.sections),
     }
-    items = [section_summary(sess, s) for s in sess.sections]
+    # 範囲の指定があれば、その番号の作業区間だけを返す（§3.3）
+    chosen = [s for s in sess.sections if span is None or span[0] <= s.number <= span[1]]
+    if span is not None and not chosen:
+        ctx.notes.append("指定した範囲に作業区間がありません（このセッションの作業区間は %d 件）" % len(sess.sections))
+    items = [section_summary(sess, s) for s in chosen]
     return {"status": "ok", "conditions": conditions, "frame": {"session": info}, "items": items,
-            "item_ids": [s.number for s in sess.sections],
+            "item_ids": [s.number for s in chosen],
             "quantity": {"items": len(items), "sections": len(items)},
             "first_page_only": [("session", "plan", "content")]}
 

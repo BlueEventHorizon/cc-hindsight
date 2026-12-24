@@ -99,10 +99,11 @@ log_reader.py search [--keyword <語>]... [--include-tools] [共通の指定]
 ### 3.3 全体を見る <!-- dl-8h7fy5 -->
 
 ```text
-log_reader.py overview <セッションの識別子> [--count-only] [--cursor <続きの指定>]
+log_reader.py overview <セッションの識別子> [--sections <N>|<A>-<B>] [--count-only] [--cursor <続きの指定>]
 ```
 
-- 入力はセッションの識別子だけである（dl-t0fcws）
+- 入力はセッションの識別子と、[起点区切りの作業区間]の範囲である（dl-t0fcws）
+- `--sections` は、返す[起点区切りの作業区間]を、[§6.2][dl-e97mrs] の番号の範囲で絞る。`N` は 1 つ、`A-B` は A から B まで（両端を含む）である。1 以上で A ≦ B でなければ、指定の誤り（`bad_arguments`）にする。範囲に[起点区切りの作業区間]が無いときは、0 件と、そのことの知らせ（`notes`）を返す。省略したときは、すべてを返す
 
 ### 3.4 詳しく見る <!-- dl-y3tkrg -->
 
@@ -217,7 +218,8 @@ log_reader.py file-history <ファイル> [--include-reads] [共通の指定]
     "prs": [{"number": 12, "url": "…", "repository": "…"}],
     "continued_in": null,
     "plan": {"status": "present", "path": "…/plans/xxx.md", "content": "…"},
-    "ending": "…"
+    "ending": "…",
+    "section_count": 157
   },
   "items": [
     {
@@ -232,6 +234,7 @@ log_reader.py file-history <ファイル> [--include-reads] [共通の指定]
 }
 ```
 
+- `section_count` は、そのセッションの[起点区切りの作業区間]の数のすべてである。`--sections` で絞っても変わらない。`items` と `quantity` は、絞った範囲の分である（dl-t0fcws）
 - `start.kind` は[作業区間の起点]の種類（[§6.1][dl-fjpbck]）、`head` は[作業区間の起点]の本文の冒頭 200 字である。[人手入力プロンプト]でない[作業区間の起点]にも `head` を付ける。種類だけでは、どのエージェントからのメッセージか分からないためである（dl-et400r）
 - `tools` は、その[起点区切りの作業区間]の[ツール呼び出し記録]のツールごとの件数である。[§6.4][dl-6dryxy] で属させた Subagent ログの分も含める（dl-et400r）
 - `changed_files` は、実行された（[ツール呼び出し却下記録]でも[ツール呼び出し実行エラー記録]でもない）変更のツール（[§7.5][dl-q48gkf] の表）のファイルである。[リポジトリ別ログ]のルートの下ならルートからの相対パス、それ以外は絶対パスで出す。Subagent ログの分も含める（dl-et400r）

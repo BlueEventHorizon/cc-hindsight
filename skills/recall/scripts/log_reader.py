@@ -75,6 +75,7 @@ def build_parser():
     _add_common(p, period=True, repos=True)
     p = sub.add_parser("overview")
     p.add_argument("session_id")
+    p.add_argument("--sections")
     _add_common(p)
     p = sub.add_parser("detail")
     p.add_argument("session_id")

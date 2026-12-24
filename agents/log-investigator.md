@@ -19,7 +19,7 @@ model: inherit
 
 ```text
 LR search [--keyword <語>]... [--include-tools] [--all-repos] [--since <時点>] [--until <時点>]
-LR overview <セッションの識別子>
+LR overview <セッションの識別子> [--sections <N>|<A>-<B>]
 LR detail <セッションの識別子> <作業区間の番号> [--neighbors] [--subagents] [--full]
 LR failures [--session <セッションの識別子>] [--kind denied|error|both] [--tool <ツール名>] [--all-repos] [--since <時点>] [--until <時点>]
 LR file-history <ファイル> [--include-reads] [--all-repos] [--since <時点>] [--until <時点>]
