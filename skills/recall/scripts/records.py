@@ -27,7 +27,9 @@ _METADATA_FIELDS = {
 }
 
 # 使う種類の記録の行に必ず含まれる形（"type":"<種類>"。コロンの後の空白の有無を問わない）
-_KEPT_TYPES = ("user", "assistant", "system") + tuple(_METADATA_FIELDS)
+# queued_command は付加情報（attachment）の中の種類で、Claude の作業中に入力された発言を持つ
+QUEUED = "queued_command"
+_KEPT_TYPES = ("user", "assistant", "system", QUEUED) + tuple(_METADATA_FIELDS)
 _KEPT_TYPE_MARK = re.compile(rb'"type":\s*"(?:' + b"|".join(re.escape(t.encode("ascii")) for t in _KEPT_TYPES)
                              + rb')"')
 
@@ -126,9 +128,32 @@ def _copy_message(src, dst, extra):
     dst["message"] = out
 
 
+def _extract_queued(raw):
+    """作業中に入力された発言（attachment の queued_command）を写す。それ以外の付加情報は None。
+
+    タスク完了の通知などは commandMode が prompt でないので写さない。
+    """
+    attachment = raw.get("attachment")
+    if not isinstance(attachment, dict) or attachment.get("type") != QUEUED \
+            or attachment.get("commandMode") != "prompt":
+        return None
+    rec = {}
+    _copy_fields(raw, rec, _COMMON_FIELDS)
+    rec["type"] = QUEUED
+    origin = attachment.get("origin")
+    if isinstance(origin, dict):
+        copied = {}
+        _copy_fields(origin, copied, _ORIGIN_FIELDS)
+        rec["origin"] = copied
+    rec["message"] = {"content": _copy_content(attachment.get("prompt"))}
+    return rec
+
+
 def extract(raw):
     """1 つの記録から使う項目を写す。使わない種類なら None を返す。"""
     kind = raw.get("type")
+    if kind == "attachment":
+        return _extract_queued(raw)
     if kind == "system":
         if raw.get("subtype") != "compact_boundary":
             return None

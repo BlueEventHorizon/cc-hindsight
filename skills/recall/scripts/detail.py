@@ -9,6 +9,7 @@ import copy
 import difflib
 
 import paging
+import records
 import starts
 from overview import find_and_build
 from session import CHANGE_TOOLS, AGENT_TOOLS, blocks
@@ -134,6 +135,10 @@ class _Builder:
                 elif rec.get("isCompactSummary"):
                     self.add(section, {"kind": "compact_summary", "text": text}, "%s:%s:0" % (prefix, uuid),
                              agent=agent)
+            elif kind == records.QUEUED:
+                self.add(section, {"kind": "queued_prompt", "input_kind": starts.queued_kind(rec),
+                                   "text": starts.body_text((rec.get("message") or {}).get("content"))},
+                         "%s:%s:0" % (prefix, uuid), agent=agent)
             elif kind == "assistant":
                 message_id = (rec.get("message") or {}).get("id") or uuid
                 for block_index, block in enumerate(blocks(rec)):

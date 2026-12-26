@@ -312,7 +312,7 @@ doc_link_id: dl-q6myca
 | `edited_text_file` | 1,299 | `filename`, `snippet` | 編集されたファイル |
 | `file` | 534 | `filename`, `content`, `displayPath` | 文脈に読み込まれたファイル |
 | `compact_file_reference` | 520 | `filename`, `displayPath` | 圧縮後に参照されたファイル |
-| `queued_command` | 1,839 | `prompt`, `origin`, `commandMode` | キューに入った入力 |
+| `queued_command` | 1,839 | `prompt`, `origin`, `commandMode` | キューに入った入力。Claude の作業中に入力された発言（`commandMode` が `prompt`）は、`user` の記録が作られず、ここにだけ残ることが多い |
 | `invoked_skills` | 232 | `skills` | 起動された Skill |
 | `nested_memory` | 525 | `path`, `content` | 読み込まれたメモリ・CLAUDE.md |
 | `hook_system_message` | 7,088 | `content`, `hookName`, `hookEvent` | hook が出したメッセージ |

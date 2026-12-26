@@ -59,6 +59,18 @@ def _has_tool_result(content):
         isinstance(b, dict) and b.get("type") == "tool_result" for b in content)
 
 
+def queued_kind(rec):
+    """作業中に入力された発言の種類。作業区間は始めない（DES-107 §6.1）。
+
+    origin が無いものは、起点の判定の 13 と同じく人手入力プロンプトにする。
+    """
+    origin = rec.get("origin") if isinstance(rec.get("origin"), dict) else {}
+    kind = origin.get("kind")
+    if kind in (None, "human"):
+        return HUMAN_PROMPT
+    return PEER_MESSAGE if kind == "peer" else str(kind)
+
+
 def start_kind(rec):
     """作業区間の起点なら種類の名前を、起点でなければ None を返す。"""
     if rec.get("type") != "user":
