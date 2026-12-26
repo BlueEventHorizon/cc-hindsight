@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.2.2] - 2026-12-27
+
+### cc-hindsight
+
+- **feat**: Claude の作業中に入力した発言を、`search` と `detail`（`queued_prompt`）で読めるようにした。他のセッションからのメッセージは `detail` で読める。
+- **feat**: `AskUserQuestion` への回答を、既定の検索対象にした。
+
+### marketplace
+
+- **chore**: cc-hindsight 0.2.2 のリリースに伴い marketplace バージョンをバンプ。
+
 ## [0.2.1] - 2026-12-26
 
 ### cc-hindsight

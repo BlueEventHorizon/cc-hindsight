@@ -5,13 +5,13 @@
   },
   "metadata": {
     "description": "Claude Code の会話ログを Claude 自身が読む plugin（cc-hindsight）を配布する",
-    "version": "0.2.1"
+    "version": "0.2.2"
   },
   "plugins": [
     {
       "name": "cc-hindsight",
       "source": "./",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "description": "Claude Code の会話ログを Claude 自身が読み、過去のセッションで決めたこと・実装したこと・失敗したことを思い出す",
       "author": {
         "name": "k2moons"
