@@ -205,7 +205,7 @@ log_reader.py file-history <ファイル> [--include-reads] [共通の指定]
 
 - `title_source` は `custom`（利用者が付けた）、`ai`（自動生成）、`first_prompt`（最初の[人手入力プロンプト]の冒頭 80 字）のいずれか（dl-fa3kgw）
 - キーワードを指定したときだけ、`title_matched`・`matched_sections`・`matched_section_count`・`matched_section_numbers` を付ける。セッションのタイトルに一致したときは `title_matched` を `true` にする（dl-fa3kgw）
-- `matched_sections` は、一致した[起点区切りの作業区間]を、番号の小さい順に 5 件まで出す。件数の全体は `matched_section_count` に出す。`source` は一致した箇所の種類（`prompt`（[人手入力プロンプト]）、`response`、`compact_summary`、`subagent`、`tool`）、`excerpt` は一致した箇所の前後 60 字ずつ（改行は空白にする）である（dl-fa3kgw）
+- `matched_sections` は、一致した[起点区切りの作業区間]を、番号の小さい順に 5 件まで出す。件数の全体は `matched_section_count` に出す。`source` は一致した箇所の種類（`prompt`（[人手入力プロンプト]）、`answer`（質問への回答）、`response`、`compact_summary`、`subagent`、`tool`）、`excerpt` は一致した箇所の前後 60 字ずつ（改行は空白にする）である（dl-fa3kgw）
 - `matched_section_numbers` は、一致した[起点区切りの作業区間]の番号のすべてを、小さい順に出す。抜粋の無い 6 件目以降も、番号から[詳しく見る][dl-y3tkrg]へ進めるようにするため（dl-fa3kgw）
 
 ### 4.3 全体を見るの結果 <!-- dl-pk8wvs -->
@@ -269,6 +269,7 @@ log_reader.py file-history <ファイル> [--include-reads] [共通の指定]
 | ------ | ---- |
 | `start` | [作業区間の起点]。`start_kind`（[§6.1][dl-fjpbck] の判定の結果）、スラッシュコマンドの名前 `command`（[§6.1][dl-fjpbck]。スラッシュコマンドの実行でなければ `null`）と本文 `text`（記録のとおり。省略しない）（dl-sby9mb） |
 | `subagent_prompt` | Subagent への指示。Subagent ログの最初の、ツールの結果でない `user` の記録の本文 `text`（省略しない）。[作業区間の起点]ではなく、新しい[起点区切りの作業区間]を始めない（dl-sby9mb、dl-keqn20） |
+| `queued_prompt` | 作業中の発言。`input_kind`（[§6.1][dl-fjpbck] の種類）と本文 `text`（省略しない）。[作業区間の起点]ではない（dl-sby9mb） |
 | `response` | Claude の応答の本文（省略しない）。同じ応答の text ブロックを 1 つにまとめる（dl-sby9mb） |
 | `tool` | [ツール呼び出し記録]。`name`、`input`、`diff`、`status`（`ok`・`denied`・`error`・`no_result`）、`denial_reason`（[ツール呼び出し却下記録]のとき）、`result`（結果の本文。[ツール呼び出し実行エラー記録]のときはその文面）（dl-sby9mb） |
 | `compact_summary` | compact で作られた要約の本文 |
@@ -366,6 +367,7 @@ log_reader.py file-history <ファイル> [--include-reads] [共通の指定]
 | `user` | `isMeta`、`isCompactSummary`、`promptSource`、`origin.kind`、`origin.handback`、`turnOrigin`、`toolDenialKind`、`sourceToolAssistantUUID`、`message.content`（下の「本文のブロック」のとおり）、`toolUseResult` の `type`・`filePath`・`structuredPatch`・`agentId`（`toolUseResult` がオブジェクトのときだけ） |
 | `assistant` | `message.id`、`message.content`（下の「本文のブロック」のとおり）、`apiBlockIndex` |
 | `system` | `subtype` が `compact_boundary` のときだけ、`subtype`、`compactMetadata.trigger` |
+| `attachment` のうち、`attachment.type` が `queued_command` で `commandMode` が `prompt` のもの（Claude の作業中に入力された発言。以下「作業中の発言」） | `origin.kind`、`origin.handback`、`prompt`（`message.content` として写す）。写した記録の種類は `queued_command` とする |
 | `custom-title` | `customTitle` |
 | `ai-title` | `aiTitle` |
 | `pr-link` | `prNumber`、`prUrl`、`prRepository` |
@@ -382,9 +384,11 @@ log_reader.py file-history <ファイル> [--include-reads] [共通の指定]
 | `image` | `"[画像]"` に置き換える |
 | `thinking` とそれ以外 | 捨てる |
 
+作業中の発言は、この付加情報にしか残らないので読む。ただし、同じ本文の `user` の記録（compact の要約を除く）が日時の差 5 秒未満にある場合は、重ねて出さないように除く（セッション構築係が行う）。
+
 Subagent のメタデータ（`.meta.json`）は `agentType`・`description`・`toolUseId`・`parentAgentId` を、`custom-title.json` は `customTitle` を写す。
 
-- [ログ仕様 §9][dl-vy77mk] の項目（`api-request` 系・`session-owner`・`bridge-session` の記録、付加情報の `credential_org`・`prompt_snapshot`）は、表に無いので写らない。付加情報（`attachment`）の記録は、どの機能も使わないので、種類ごと捨てる（[DES-106 §2][dl-8gmed2] の S-20）
+- [ログ仕様 §9][dl-vy77mk] の項目（`api-request` 系・`session-owner`・`bridge-session` の記録、付加情報の `credential_org`・`prompt_snapshot`）は、表に無いので写らない。付加情報（`attachment`）の記録は、作業中の発言のほかは、どの機能も使わないので捨てる（[DES-106 §2][dl-8gmed2] の S-20）。タスク完了の通知（`commandMode` が `task-notification`）も捨てる
 - 知らない種類の記録と、表に無い項目も写らない。止まらずに残りを読む（dl-4bpaqz、[DES-106 §2][dl-8gmed2] の S-18）
 - 画像のデータと `thinking` を捨てるのは、どの機能の結果にも使わず、量だけが大きいためである。`thinking` は応答の本文ではない（dl-sby9mb）
 
@@ -437,6 +441,7 @@ Subagent のメタデータ（`.meta.json`）は `agentType`・`description`・`
 | 13 | どの項目も無い | [人手入力プロンプト] |
 
 - 本文は、`content` が文字列ならその値、配列なら `text` ブロックの `text` をつなげたものである
+- 作業中の発言（[§5.3][dl-9pk3ez]）は、[作業区間の起点]にしない。届いた時点の[起点区切りの作業区間]に入れる。起点にすると、既にある[起点区切りの作業区間]の番号がずれる。種類は、`origin.kind` が無いか `human` なら[人手入力プロンプト]、`peer` なら他のエージェントからのメッセージ、それ以外は記録された値とする
 - 4 を 13 より先に判定する。中断の通知（Esc 等で応答を止めたときに差し込まれる）は、`isMeta`・`promptSource`・`origin` のどれも持たないので、4 が無いと 13 で[人手入力プロンプト]になる（観測 291 件。[ログ仕様 §5.1.2][dl-f2xn12]）
 - 5・6 は、そのセッションが始めた処理（バックグラウンドの処理、Subagent）の結果であり、新しい作業を始めない（[用語集][gls-001]）。6 を 8 より先に判定する。Subagent の報告は `origin.kind: peer` を持つためである（観測では `origin.kind: peer` の 2,685 件すべてが `origin.handback` を持つ）
 - 7・8 を 9 より先に判定する。他のエージェントからのメッセージと自動継続には `isMeta: true` が付くためである（[ログ仕様 §5.1.2][dl-f2xn12]）。9 を先にすると、これらが起点にならない
@@ -506,6 +511,8 @@ M-12（[DES-106 §7][dl-nttdhc]）の「Subagent ログを起動した[起点区
 - 英字の大文字と小文字は、照合する文字列と語の両方を `str.lower()` にして区別しない（dl-am5t6w）
 - [起点区切りの作業区間]の既定の検索対象（dl-sx49w4）
   - [人手入力プロンプト]の本文（[§6.1][dl-fjpbck] で[人手入力プロンプト]と判定した[作業区間の起点]）。スラッシュコマンドの実行は、「名前 引数」の形にした文を照合する。ほかの種類の[作業区間の起点]（他のエージェントからのメッセージなど）の本文は、要件の既定の検索対象に無いので照合しない
+  - 作業中の発言のうち[人手入力プロンプト]のもの（[§6.1][dl-fjpbck]）。`source` は `prompt` とする。他のエージェントからのメッセージは照合しない
+  - `AskUserQuestion` の、実行された[ツール呼び出し記録]の結果の本文（人が答えた内容）。`source` は `answer` とする
   - Claude の応答の本文（`text` ブロック）
   - compact で作られた要約（`isCompactSummary` の記録の本文）
   - その[起点区切りの作業区間]に属する Subagent ログの、Subagent への指示と応答の本文
@@ -526,7 +533,7 @@ M-12（[DES-106 §7][dl-nttdhc]）の「Subagent ログを起動した[起点区
 
 作業区間詳細係の M-18（[DES-106 §7][dl-nttdhc]）を、次のように実現する（dl-sby9mb）。
 
-1. 指定した[起点区切りの作業区間]の記録を、ファイルの順に項目にする。[作業区間の起点]は `start`、`text` ブロックは応答ごとにまとめて `response`、`tool_use` は [§6.3][dl-6kv835] で対応づけた結果と合わせて `tool`、compact の要約は `compact_summary` にする。上のどれにも当たらない `user` の記録（システムが差し込むメッセージ等）は、項目にしない
+1. 指定した[起点区切りの作業区間]の記録を、ファイルの順に項目にする。[作業区間の起点]は `start`、`text` ブロックは応答ごとにまとめて `response`、`tool_use` は [§6.3][dl-6kv835] で対応づけた結果と合わせて `tool`、compact の要約は `compact_summary`、作業中の発言は `queued_prompt` にする。上のどれにも当たらない `user` の記録（システムが差し込むメッセージ等）は、項目にしない
 2. ファイルの変更の差分は、次の順で作る
    - 結果の `toolUseResult.structuredPatch` があれば、ハンク（`oldStart`・`oldLines`・`newStart`・`newLines`・`lines`）を unified diff の形（`@@ -a,b +c,d @@` と各行）にする（[ログ仕様 §6.4][dl-t17b43]）
    - 無ければ、`Edit` は入力の `old_string` と `new_string` から、`MultiEdit` は `edits` の各組から、`difflib.unified_diff` で作る
@@ -763,9 +770,9 @@ model: inherit
 - **[起点区切りの作業区間]の識別子と続きの指定がずれない**: 会話ログは追記だけなので、[起点区切りの作業区間]の番号は変わらない（[§6.2][dl-e97mrs]）。続きの指定は項目の識別で位置を持つので、先頭に項目が増えてもずれない。search は、最初の呼び出しの時点より後の記録を使わずに求め直すので、追記で並びが変わってもずれない（[§8.3][dl-8hc5bm]）
 - **期間で開かずに除いても取りこぼさない**: ファイルの中の記録の日時は、ファイルの更新日時を超えない（[§5.2][dl-z9b4tw]）
 
-[gls-001]: ../glossary/GLS-001_log_reader_glossary.md "8a69b5692434 dl-1bvvqh"
+[gls-001]: ../glossary/GLS-001_log_reader_glossary.md "238da44adedb dl-1bvvqh"
 [des-106]: DES-106_log_reader_basic_design.md "10d2198f5a99 dl-xxp8f0"
-[fnc-107]: ../requirements/functions/FNC-107_scene_detail_spec.md "345fa0ef86bd dl-mjgkd5"
+[fnc-107]: ../requirements/functions/FNC-107_scene_detail_spec.md "14067fced136 dl-mjgkd5"
 [dl-8gmed2]: DES-106_log_reader_basic_design.md#2-シナリオ表- "adbb0dedd542 dl-8gmed2"
 [dl-nttdhc]: DES-106_log_reader_basic_design.md#7-モジュール表- "e7e201acd87c dl-nttdhc"
 [dl-t53ney]: DES-106_log_reader_basic_design.md#6-共有データ定義- "f7a0118efaa9 dl-t53ney"

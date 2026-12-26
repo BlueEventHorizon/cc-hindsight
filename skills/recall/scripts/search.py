@@ -15,6 +15,8 @@ import starts
 from session import Session, blocks, local_iso, parse_ts
 
 MATCHED_SECTIONS = 5
+# 回答を、ツール呼び出し記録を含めない検索でも照合するツール
+ANSWER_TOOL = "AskUserQuestion"
 EXCERPT_SIDE = 60
 
 
@@ -41,6 +43,8 @@ def section_parts(sess, section, include_tools):
             parts.extend(("response", t) for t in _texts(rec))
         elif rec.get("type") == "user" and rec.get("isCompactSummary"):
             parts.append(("compact_summary", starts.body_text((rec.get("message") or {}).get("content"))))
+        elif rec.get("type") == records.QUEUED and starts.queued_kind(rec) == starts.HUMAN_PROMPT:
+            parts.append(("prompt", starts.command_line(starts.body_text((rec.get("message") or {}).get("content")))))
     for agent_id in section.subagent_ids:
         sub = sess.subagents[agent_id]
         if sub.prompt_text:
@@ -48,7 +52,11 @@ def section_parts(sess, section, include_tools):
         for rec in sub.records:
             if rec.get("type") == "assistant":
                 parts.extend(("subagent", t) for t in _texts(rec))
-    if include_tools:
+    if not include_tools:
+        # 人が答えた内容は決定そのものなので、既定の検索対象にする（§7.1）
+        parts.extend(("answer", call.result.get("text") or "") for call in section.tool_calls
+                     if call.name == ANSWER_TOOL and call.status == "ok")
+    else:
         for call in section.tool_calls:
             parts.append(("tool", json.dumps(call.input, ensure_ascii=False)))
             if call.result is not None:

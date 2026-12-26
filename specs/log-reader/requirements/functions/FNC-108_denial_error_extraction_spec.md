@@ -68,7 +68,7 @@ Subagent ログの[ツール呼び出し却下記録]と[ツール呼び出し�
 
 なし。
 
-[gls-001]: ../../glossary/GLS-001_log_reader_glossary.md "8a69b5692434 dl-1bvvqh"
-[fnc-107]: FNC-107_scene_detail_spec.md "345fa0ef86bd dl-mjgkd5"
+[gls-001]: ../../glossary/GLS-001_log_reader_glossary.md "238da44adedb dl-1bvvqh"
+[fnc-107]: FNC-107_scene_detail_spec.md "14067fced136 dl-mjgkd5"
 [dl-wny0bb]: ../APP-002_log_reader_overview_spec.md#2-前提条件- "9ffaafa81fe7 dl-wny0bb"
 [dl-4bpaqz]: ../APP-002_log_reader_overview_spec.md#6-守ること- "9cb0585b420e dl-4bpaqz"

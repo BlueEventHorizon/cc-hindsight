@@ -25,7 +25,10 @@ DENIAL_REASONS = {
 }
 
 # 会話系の記録の種類（記録がある期間・作業区間の対象）
-CONVERSATION_TYPES = ("user", "assistant", "system")
+CONVERSATION_TYPES = ("user", "assistant", "system", records.QUEUED)
+
+# 作業中の発言が user の記録としても残ったとみなす日時の差（秒）
+QUEUED_DUPLICATE_SECONDS = 5
 
 TITLE_HEAD = 80
 
@@ -169,6 +172,29 @@ def _within(rec, cutoff):
     return ts is None or ts <= cutoff
 
 
+def _drop_duplicated_queued(recs):
+    """user の記録にも残った作業中の発言を除く（DES-107 §5.3）。
+
+    本文が同じで日時が近いものだけを重複とする。compact の要約は発言を引用するだけなので照らさない。
+    """
+    users = {}
+    for rec in recs:
+        if rec.get("type") == "user" and not rec.get("isCompactSummary"):
+            text = starts.body_text((rec.get("message") or {}).get("content")).strip()
+            if text:
+                users.setdefault(text, []).append(parse_ts(rec.get("timestamp")))
+
+    def duplicated(rec):
+        if rec.get("type") != records.QUEUED:
+            return False
+        moment = parse_ts(rec.get("timestamp"))
+        text = starts.body_text((rec.get("message") or {}).get("content")).strip()
+        return any(moment and other and abs((moment - other).total_seconds()) < QUEUED_DUPLICATE_SECONDS
+                   for other in users.get(text, []))
+
+    return [r for r in recs if not duplicated(r)]
+
+
 def _collect_tool_calls(recs, agent_id):
     """記録の並びから tool_use を対応づけ、結果を付ける（§6.3）。出現の順に返す。"""
     calls = []
@@ -209,7 +235,8 @@ class Session:
         self.session_id = files.session_id
         self.repo_key = repo_key
         self.notes = []
-        self.records = [r for r in records.read_records(files.path, skipped) if _within(r, cutoff)]
+        self.records = _drop_duplicated_queued(
+            [r for r in records.read_records(files.path, skipped) if _within(r, cutoff)])
         self._build_sections()
         self.tool_calls = _collect_tool_calls(self.records, None)
         for call in self.tool_calls:
@@ -219,7 +246,8 @@ class Session:
         self.subagents = {}
         for agent_id, info in files.subagents.items():
             meta = records.read_subagent_meta(info["meta"], skipped)
-            recs = [r for r in records.read_records(info["path"], skipped) if _within(r, cutoff)]
+            recs = _drop_duplicated_queued(
+                [r for r in records.read_records(info["path"], skipped) if _within(r, cutoff)])
             if not recs:
                 continue
             self.subagents[agent_id] = Subagent(agent_id, meta, recs)

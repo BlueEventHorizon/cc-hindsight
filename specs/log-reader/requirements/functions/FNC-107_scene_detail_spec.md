@@ -42,6 +42,7 @@ doc_link_id: dl-mjgkd5
 
 - [作業区間の起点]: [人手入力プロンプト]。[人手入力プロンプト]で始まらない[起点区切りの作業区間]では、[作業区間の起点]の種類と、記録された内容
 - Claude の応答の本文
+- Claude の作業中に入力された[人手入力プロンプト]と、他のエージェントからのメッセージ
 - [ツール呼び出し記録]の入力と結果。ファイルの変更は、変更前後の差分として得る
 - [ツール呼び出し却下記録]と[ツール呼び出し実行エラー記録]は、そのことと理由（[ツール呼び出し却下記録]の理由、または[ツール呼び出し実行エラー記録]の文面）
 - Subagent ログを含めると指定したとき: その[起点区切りの作業区間]で起動した Subagent への指示・応答・[ツール呼び出し記録]
@@ -58,8 +59,8 @@ compact より前の[起点区切りの作業区間]も読める。
 
 - 自動で削除されたセッションは読めない（[APP-002 §2][dl-wny0bb]）
 
-[gls-001]: ../../glossary/GLS-001_log_reader_glossary.md "8a69b5692434 dl-1bvvqh"
-[fnc-105]: FNC-105_session_search_spec.md "ec093923424d dl-vj0fv7"
+[gls-001]: ../../glossary/GLS-001_log_reader_glossary.md "238da44adedb dl-1bvvqh"
+[fnc-105]: FNC-105_session_search_spec.md "bd4e7e12e00c dl-vj0fv7"
 [fnc-106]: FNC-106_session_overview_spec.md "872811f73158 dl-3s1f03"
 [dl-wny0bb]: ../APP-002_log_reader_overview_spec.md#2-前提条件- "9ffaafa81fe7 dl-wny0bb"
 [dl-4bpaqz]: ../APP-002_log_reader_overview_spec.md#6-守ること- "9cb0585b420e dl-4bpaqz"

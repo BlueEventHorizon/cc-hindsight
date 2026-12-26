@@ -46,12 +46,13 @@ doc_link_id: dl-vj0fv7
 
 既定の検索対象は次のとおり。
 
-- [人手入力プロンプト]
+- [人手入力プロンプト]（Claude の作業中に入力されたものを含む）
+- Claude が人に選択肢で尋ね、人が答えた内容（`AskUserQuestion` の結果）。決定そのものであり、[ツール呼び出し記録]を含めなくても探せるようにするため
 - Claude の応答の本文
 - セッションのタイトルと、compact で作られた要約
 - Subagent ログの、Subagent への指示と Subagent の応答の本文
 
-[ツール呼び出し記録]の入力と結果は、既定では検索対象に含めない。量が多く、関係の薄い一致が大半になるためである。指定したときだけ含める。ファイルを手がかりに探すときは、[ファイルから逆引きする][fnc-109]を使う。
+[ツール呼び出し記録]の入力と結果は、上の人が答えた内容を除き、既定では検索対象に含めない。量が多く、関係の薄い一致が大半になるためである。指定したときだけ含める。ファイルを手がかりに探すときは、[ファイルから逆引きする][fnc-109]を使う。
 
 compact より前の会話も検索対象に含める。
 
@@ -78,9 +79,9 @@ compact より前の会話も検索対象に含める。
 - 自動で削除されたセッションは探せない（[APP-002 §2][dl-wny0bb]）
 - 会話ログの内容を外部のサービスへ送らない。検索は手元で行う
 
-[gls-001]: ../../glossary/GLS-001_log_reader_glossary.md "8a69b5692434 dl-1bvvqh"
+[gls-001]: ../../glossary/GLS-001_log_reader_glossary.md "238da44adedb dl-1bvvqh"
 [fnc-106]: FNC-106_session_overview_spec.md "872811f73158 dl-3s1f03"
-[fnc-107]: FNC-107_scene_detail_spec.md "345fa0ef86bd dl-mjgkd5"
+[fnc-107]: FNC-107_scene_detail_spec.md "14067fced136 dl-mjgkd5"
 [fnc-109]: FNC-109_file_history_lookup_spec.md "872295b38dda dl-71xdnp"
 [dl-wny0bb]: ../APP-002_log_reader_overview_spec.md#2-前提条件- "9ffaafa81fe7 dl-wny0bb"
 [dl-4bpaqz]: ../APP-002_log_reader_overview_spec.md#6-守ること- "9cb0585b420e dl-4bpaqz"
