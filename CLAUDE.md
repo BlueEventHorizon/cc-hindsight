@@ -13,7 +13,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 Claude Code の会話ログ（`~/.claude/projects/` 配下の JSONL）を Claude 自身が読み、過去の作業記録を思い出せるようにする Claude Code plugin（Skill + script）を開発する。
 
 - 旧来の macOS SwiftUI アプリ（CCMonitor）は廃止した。過去の実装は git 履歴に残っている
-- ログ形式の仕様は `specs/shared/CLAUDE_CODE_LOG_SPEC.md` にまとめてある。要件定義は `specs/log-reader/` にある。次の工程は設計（`/forge:start-design`）
+- ログ形式の仕様は `specs/shared/CLAUDE_CODE_LOG_SPEC.md` にまとめてある。要件定義は `specs/log-reader/` にある。
 
 ## Required Reading [MANDATORY]
 
@@ -35,25 +35,7 @@ specs/ から要件定義書・設計書を特定する（/forge:query-db-specs 
 
 ## Critical Documentation Structure
 
-```text
-specs/                              # プロジェクト仕様（要件定義書・設計書）
-├── {feature}/                      # Feature単位のディレクトリ
-│   ├── requirements/               # 要件定義書
-│   ├── glossary/                   # 用語集
-│   ├── design/                     # 設計書
-│   └── plan/                       # 開発計画
-└── shared/                         # 共有文書（ログ形式仕様）
-
-rules/                              # 開発ルール（遵守必須）
-└── core/project_rule.md            # このプロジェクト固有の決まり（言語・ファイルヘッダー・優先順位・役割分担）
-```
-
 文書の書式・書き方・レビュー観点は、forge の内蔵文書（要件・設計・計画の書式、文書スタイル指針、レビュー観点）に従う。`rules/` には、forge に無いこのプロジェクト固有の決まりだけを置く。
-
-```text
-
-.claude/.temp/                      # 一時ファイル保存（git管理外）
-```
 
 ## Important Constraints [MANDATORY]
 
