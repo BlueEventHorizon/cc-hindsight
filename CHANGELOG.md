@@ -1,0 +1,30 @@
+# Changelog
+
+## [0.2.1] - 2026-12-26
+
+### cc-hindsight
+
+- **feat**: `recall` skill に、引数のヒント（`argument-hint`）を付けた。
+
+### marketplace
+
+- **chore**: cc-hindsight 0.2.1 のリリースに伴い marketplace バージョンをバンプ。あわせて、marketplace に版（`metadata.version` と plugin 項目の `version`）を持たせた。
+
+## [0.2.0] - 2026-12-24
+
+### cc-hindsight
+
+- **feat**: `search` が、一致した作業区間の番号をすべて返す（`matched_section_numbers`）。
+- **feat**: `search` に、語のどれか 1 つを含めば一致とする指定（`--any-keyword`）を足した。
+- **feat**: `overview` に、作業区間の範囲の指定（`--sections`）を足した。
+- **feat**: `search`・`failures`・`file-history` に、今のセッションを除く指定（`--exclude-current`）を足した。
+- **feat**: スラッシュコマンドで始まる作業区間の起点を「/名前 引数」の形で示す。
+- **perf**: 使わない種類の行を読まず、結果に入りえないセッションを事前に除く。
+- **chore**: MIT ライセンスを追加した。
+
+## [0.1.0] - 2026-12-23
+
+### cc-hindsight
+
+- **feat**: 初版。過去の会話ログを読む `recall` skill（`search`・`overview`・`detail`・`failures`・`file-history`）と、調査を任せる agent `log-investigator`。
+- **fix**: 改名したリポジトリの会話ログを、今のリポジトリとして読む。

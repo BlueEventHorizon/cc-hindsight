@@ -1,6 +1,6 @@
 {
   "name": "cc-hindsight",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Claude Code の会話ログを Claude 自身が読み、過去のセッションで決めたこと・実装したこと・失敗したことを思い出す",
   "author": {
     "name": "k2moons"
