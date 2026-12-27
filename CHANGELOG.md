@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.2.3] - 2026-12-27
+
+### cc-hindsight
+
+- **fix**: `search` の期間指定を、記録の日時で絞るようにした。一致する作業区間は期間内の記録で一致したものになり、期間内の記録が無いセッションは返さない。
+- **fix**: `search` にキーワードを指定せず期間を指定したときも、期間内の作業区間の番号（`matched_section_numbers`）を返すようにした。
+
+### marketplace
+
+- **chore**: cc-hindsight 0.2.3 のリリースに伴い marketplace バージョンをバンプ
+
 ## [0.2.2] - 2026-12-27
 
 ### cc-hindsight
