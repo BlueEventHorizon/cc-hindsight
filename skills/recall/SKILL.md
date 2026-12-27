@@ -51,6 +51,7 @@ LR file-history <ファイル> [--include-reads] [--all-repos] [--exclude-curren
 - `--keyword` は空白で語に分け、すべての語を同じ作業区間（またはタイトル）に含むものだけを一致とする。英字の大文字と小文字は区別しない。ツールの入力と結果も探すときは `--include-tools`
 - 部分文字列の一致なので、同じことを別の言い方で書いた記録は見つからない。日本語・英語・言い換えを並べ、`--any-keyword` でどれか 1 つを含むものを探す（例: `--keyword "改名 rename リネーム" --any-keyword`）。絞り込みたいときは、`--any-keyword` を付けずに語を足す
 - 時点は `YYYY-MM-DD`・ISO 8601 の日時・`<N>d`（N 日前）のいずれか。両端を含む
+- 期間（`--since`・`--until`）は、`search`・`failures`・`file-history` のどれも記録の日時で絞る。`search` は期間内の記録だけをキーワードと照合する。キーワードを省くと、期間内の記録を持つ作業区間の番号が `matched_section_numbers` に返る。一致した作業区間は期間より前に始まっていることがあり（`timestamp` は始まりの日時）、`detail` は作業区間の全体を返す。`period` はセッション全体の期間である。`compact_summary` の一致は、要約より前の出来事を述べていることがある
 - セッションの識別子は、先頭 8 文字以上でよい
 - `overview --sections 140-157` は、その番号の作業区間だけを返す（`session.section_count` は全体の数）。`search` の `matched_section_numbers` の周りだけを見るときに使う
 - `detail --neighbors` は前後の作業区間も、`--subagents` はその作業区間で起動した Subagent の記録も加える

@@ -1,6 +1,6 @@
 {
   "doc_link_id": "dl-ryf8mk",
-  "indexed_hash": "c0eaa29c0c61bf4d2abb5be462674b874c304fb913a01b6b1c3bf890a7039cef",
+  "indexed_hash": "0d4a0a079dc94c48627fcca5e090c894048a0554cdc18d6dbb0549355fa50f22",
   "last_check": {
     "result": "success"
   },
@@ -338,10 +338,22 @@
       "section_id": "dl-90860d"
     },
     {
+      "content_hash": "11f4ab1e01603342598a2345b06660965b6f2d57e2e94c4563ed18c90703d82b",
+      "heading": "8. 量と続き",
+      "position": 38,
+      "section_id": "dl-ptwqd0"
+    },
+    {
       "content_hash": "1380fdde3b32860ce0fd1451765c6373cbdd21f16d06fa3fb135bf0097d532ca",
       "heading": "4.3 全体を見るの結果",
       "position": 16,
       "section_id": "dl-pk8wvs"
+    },
+    {
+      "content_hash": "1539fc4068f370030dc5596f0f091c21215fed94519125ea84219ff60fcbb494",
+      "heading": "7.1 キーワードの照合",
+      "position": 33,
+      "section_id": "dl-a7vvnw"
     },
     {
       "content_hash": "1d38bb0023c8c6a846ded09b57e09267e0834fdf62e21744fe46531b856bb176",
@@ -354,12 +366,6 @@
       "heading": "3.4 詳しく見る",
       "position": 9,
       "section_id": "dl-y3tkrg"
-    },
-    {
-      "content_hash": "269f72d42fb9c8de386383a2fbfd7b14cd383d29eba399cf4b417314f0451e3d",
-      "heading": "7. 機能ごとの処理",
-      "position": 32,
-      "section_id": "dl-etza1t"
     },
     {
       "content_hash": "28f9d501234bfbd77719cc3564d23670dddb0f591e238a17a3371ead558ebaf4",
@@ -392,10 +398,22 @@
       "section_id": "dl-s72cn2"
     },
     {
+      "content_hash": "41d42ff79494458191e926d511b25a41997dc4d3ff3f5280bacdeb0dd5ecce0e",
+      "heading": "7. 機能ごとの処理",
+      "position": 32,
+      "section_id": "dl-etza1t"
+    },
+    {
       "content_hash": "456331eed8f4ed6aaf00989a8d6cfb9444ded46342f9e51b829761a0e4e239c1",
       "heading": "3.3 全体を見る",
       "position": 8,
       "section_id": "dl-8h7fy5"
+    },
+    {
+      "content_hash": "4a7cf8aa0e343bac69303f59fc56e426e617227ef5834eb34d1ff9798ca82677",
+      "heading": "4.2 探すの結果",
+      "position": 15,
+      "section_id": "dl-6jfhy5"
     },
     {
       "content_hash": "4b47ed27d930923e76d011008ff279e177593e45f57ec07b9d30a065710af892",
@@ -428,12 +446,6 @@
       "section_id": "dl-9pk3ez"
     },
     {
-      "content_hash": "6cbcaba66fb09f3062b8dc86f0f819c1ad7bc48c5ccff0310a6caa15e31f5caa",
-      "heading": "4. 結果の構造",
-      "position": 13,
-      "section_id": "dl-czwz78"
-    },
-    {
       "content_hash": "6e02328910c940d302f3fa6f320ab386d2f4d72a3286abd1dfd10eea2a4db247",
       "heading": "5. 読み取り",
       "position": 20,
@@ -450,12 +462,6 @@
       "heading": "9. 読み方案内（Skill）",
       "position": 42,
       "section_id": "dl-qbrweb"
-    },
-    {
-      "content_hash": "7eaf6fe1b8b4c796f90d8620af9c04feeef6f058bd044515c38bd3d800a1e7e0",
-      "heading": "7.1 キーワードの照合",
-      "position": 33,
-      "section_id": "dl-a7vvnw"
     },
     {
       "content_hash": "886ed63391875ac3f9a146807658fc4ffa79dbc1167fa53f5f850160cdf22252",
@@ -488,10 +494,10 @@
       "section_id": "dl-w9cf33"
     },
     {
-      "content_hash": "a0da3c59db825d2d3a5c06d7515fd51dc1813e3ee9cc15fb474c757c38449eb9",
-      "heading": "8.2 量の見積り",
-      "position": 40,
-      "section_id": "dl-a3v687"
+      "content_hash": "9f12c31f5307df4d063cbeebb851d9a748951608447f3a636fd836a6d5e87bdd",
+      "heading": "DES-107 log-reader 詳細設計",
+      "position": 0,
+      "section_id": "dl-0cspkd"
     },
     {
       "content_hash": "ab05cd791936214c491c69787ebe97529c69f62f49233c0e9c725c79a7232768",
@@ -524,6 +530,12 @@
       "section_id": "dl-9tph6z"
     },
     {
+      "content_hash": "b7f37aee1838296e74fb4e757de58c632340d2978a37a65e0120cd86860c2d89",
+      "heading": "8.2 量の見積り",
+      "position": 40,
+      "section_id": "dl-a3v687"
+    },
+    {
       "content_hash": "c42329d7de34a165b30a113a634694f24f912c8280071fe3135117e3a6e10703",
       "heading": "7.4 直後の対処",
       "position": 36,
@@ -534,12 +546,6 @@
       "heading": "1. この文書の範囲",
       "position": 1,
       "section_id": "dl-9qbw7g"
-    },
-    {
-      "content_hash": "d5b69659565530a449f1e40930fb9defde5ad3e59aecd75988d5cafe98d67b59",
-      "heading": "DES-107 log-reader 詳細設計",
-      "position": 0,
-      "section_id": "dl-0cspkd"
     },
     {
       "content_hash": "d6ff4c147889a12a272bfecbd70c762e2faa873c53ba24a93d2d84197d0d6ed5",
@@ -572,28 +578,22 @@
       "section_id": "dl-e97mrs"
     },
     {
-      "content_hash": "ed123e4c9d901602d19d3e22891b060d09d986930673fe27e464ac75f731d530",
-      "heading": "4.2 探すの結果",
-      "position": 15,
-      "section_id": "dl-6jfhy5"
-    },
-    {
       "content_hash": "efbb82274b345c864e47353086aedfd24b6a80309af4a9f41787c89af7782234",
       "heading": "10. 調査係（Subagent）",
       "position": 45,
       "section_id": "dl-9agejm"
     },
     {
-      "content_hash": "f21016066798e3906e0e02f3fc68cfdca298ecf0bea85b494e14cafc506beb5c",
-      "heading": "8. 量と続き",
-      "position": 38,
-      "section_id": "dl-ptwqd0"
-    },
-    {
       "content_hash": "f2bbe5a768e687eda825177cbe171861892437ca8ff6158c9928d0eaecaf9c40",
       "heading": "7.5 同じファイルの判定",
       "position": 37,
       "section_id": "dl-q48gkf"
+    },
+    {
+      "content_hash": "f63ac1473c79043e67f93750e600948ec6c9de72ae985f7bca2d707665cf3dc3",
+      "heading": "4. 結果の構造",
+      "position": 13,
+      "section_id": "dl-czwz78"
     },
     {
       "content_hash": "feb91550b36e98d73744cc048b013ea2f16ff98a5cd2e0261e008b3eee171f51",
