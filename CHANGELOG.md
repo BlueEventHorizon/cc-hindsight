@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.2.4] - 2026-12-27
+
+### cc-hindsight
+
+- **docs**: `recall` skill と調査係の説明に、Bash で行った変更は `file-history` に出ないこと（`search --include-tools` で探すこと）を書いた。
+
+### marketplace
+
+- **chore**: cc-hindsight 0.2.4 のリリースに伴い marketplace バージョンをバンプ
+
 ## [0.2.3] - 2026-12-27
 
 ### cc-hindsight
