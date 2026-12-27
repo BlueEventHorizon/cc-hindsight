@@ -174,6 +174,74 @@ class TestSearch(unittest.TestCase):
         _, _, data = self.search("--all-repos")
         self.assertEqual(len(data["items"]), 3)
 
+    def long_session(self):
+        """12-01 から 12-20 まで続くセッション。作業区間 2 は、12-05 に始まって 12-10 も続く。"""
+        def at(day):
+            return "2026-12-%02dT12:00:00.000Z" % day
+
+        log = SyntheticLog(session_id="aaaaaaaa-1", cwd=self.repo)
+        log.user("needle-word 最初", promptSource="typed", timestamp=at(1))
+        log.user("続く作業", promptSource="typed", timestamp=at(5))
+        log.assistant_text("needle-word 期間前の応答", timestamp=at(5))
+        log.assistant_text("needle-word 期間中の応答", timestamp=at(10))
+        log.user("needle-word 後の依頼", promptSource="typed", timestamp=at(20))
+        log.raw({"type": "custom-title", "customTitle": "title-word の整理", "sessionId": log.session_id})
+        self.cfg.add_session("p", log)
+        return log
+
+    def test_period_narrows_records_and_sections(self):
+        self.long_session()
+        period = ("--since", "2026-12-09", "--until", "2026-12-11")
+        _, _, data = self.search("--keyword", "needle-word", *period)
+        item = data["items"][0]
+        # 期間前に始まった作業区間でも、期間内の記録に一致すれば返す
+        self.assertEqual(item["matched_section_numbers"], [2])
+        self.assertIn("期間中の応答", item["matched_sections"][0]["excerpt"])
+        self.assertEqual(data["quantity"]["sections"], 1)
+        # 同じ作業区間でも、期間外の記録にしか無い語は一致しない
+        _, _, data = self.search("--keyword", "期間前", *period)
+        self.assertEqual(data["items"], [])
+        _, _, data = self.search("--keyword", "title-word", *period)
+        self.assertTrue(data["items"][0]["title_matched"])
+        self.assertEqual(data["items"][0]["matched_section_numbers"], [])
+        _, _, data = self.search(*period)
+        self.assertEqual(data["quantity"], {"items": 1, "sections": 1})
+        # キーワードが無くても、期間内の記録を持つ作業区間の番号を返す
+        self.assertEqual(data["items"][0]["matched_section_numbers"], [2])
+        self.assertEqual(data["items"][0]["matched_section_count"], 1)
+        self.assertNotIn("matched_sections", data["items"][0])
+        _, _, data = self.search()
+        self.assertNotIn("matched_section_numbers", data["items"][0])
+
+    def test_period_without_records_excludes_session(self):
+        self.long_session()
+        # セッションは期間をまたぐが、期間内の記録が無い
+        for argv in ((), ("--keyword", "title-word")):
+            _, _, data = self.search("--since", "2026-12-13", "--until", "2026-12-15", *argv)
+            self.assertEqual(data["items"], [], argv)
+
+    def test_period_applies_to_tools_answers_and_subagents(self):
+        log = SyntheticLog(session_id="aaaaaaaa-1", cwd=self.repo, start="2026-12-01T12:00:00.000Z")
+        log.user("依頼", promptSource="typed")
+        ask = log.tool_use("AskUserQuestion", {"questions": []})
+        log.tool_result(ask, "answer-word")
+        agent = log.tool_use("Agent", {"subagent_type": "Explore", "description": "x"})
+        log.tool_result(agent, "done")
+        log.assistant_text("期間中", timestamp="2026-12-10T12:00:00.000Z")
+        self.cfg.add_session("p", log)
+        sub = SyntheticLog(session_id="aaaaaaaa-1", cwd=self.repo, start="2026-12-01T12:00:00.000Z")
+        sub.user("sub-word の指示")
+        sub.assistant_text("sub-word の応答", timestamp="2026-12-10T12:00:00.000Z")
+        self.cfg.add_subagent("p", "aaaaaaaa-1", "s1", sub, meta={"toolUseId": agent})
+        since = ("--since", "2026-12-09")
+        for argv in (("answer-word",), ("Explore", "--include-tools"), ("sub-word の指示",)):
+            _, _, every = self.search("--keyword", *argv)
+            _, _, data = self.search("--keyword", *argv, *since)
+            self.assertEqual(len(every["items"]), 1, argv)
+            self.assertEqual(data["items"], [], argv)
+        _, _, data = self.search("--keyword", "sub-word の応答", *since)
+        self.assertEqual(data["items"][0]["matched_section_numbers"], [1])
+
     def test_cursor_ignores_later_records(self):
         logs = []
         for n in range(80):

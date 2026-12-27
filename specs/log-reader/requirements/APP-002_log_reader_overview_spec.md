@@ -140,7 +140,7 @@ Claude は、セッションをまたぐと、以前のセッションで何を�
 
 [gls-001]: ../glossary/GLS-001_log_reader_glossary.md "238da44adedb dl-1bvvqh"
 [log-spec]: ../../shared/CLAUDE_CODE_LOG_SPEC.md "6ae2ae2cee0d dl-q6myca"
-[fnc-105]: functions/FNC-105_session_search_spec.md "bd4e7e12e00c dl-vj0fv7"
+[fnc-105]: functions/FNC-105_session_search_spec.md "58f33423fa2d dl-vj0fv7"
 [fnc-106]: functions/FNC-106_session_overview_spec.md "872811f73158 dl-3s1f03"
 [fnc-107]: functions/FNC-107_scene_detail_spec.md "14067fced136 dl-mjgkd5"
 [fnc-108]: functions/FNC-108_denial_error_extraction_spec.md "87968aa761d4 dl-a4b2yn"

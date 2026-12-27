@@ -12,7 +12,7 @@ import json
 import locations
 import records
 import starts
-from session import Session, blocks, local_iso, parse_ts
+from session import CONVERSATION_TYPES, Session, blocks, local_iso, parse_ts
 
 MATCHED_SECTIONS = 5
 # 回答を、ツール呼び出し記録を含めない検索でも照合するツール
@@ -32,13 +32,38 @@ def _texts(rec):
     return [b.get("text") or "" for b in blocks(rec) if isinstance(b, dict) and b.get("type") == "text"]
 
 
-def section_parts(sess, section, include_tools):
-    """作業区間の検索対象を (種類, 本文) の並びで返す（§7.1）。"""
+def in_period(timestamp, since, until):
+    """記録の日時が期間内か。期間の指定が無ければ常に真。日時を読めない記録は期間内にしない。"""
+    if since is None and until is None:
+        return True
+    moment = parse_ts(timestamp)
+    if moment is None:
+        return False
+    return (since is None or moment >= since) and (until is None or moment <= until)
+
+
+def has_records_in_period(sess, section, since, until):
+    """作業区間が、期間内の会話系の記録を持つか（属する Subagent ログを含む）。"""
+    if since is None and until is None:
+        return True
+    recs = [sess.records[i] for i in section.record_indexes]
+    for agent_id in section.subagent_ids:
+        recs.extend(sess.subagents[agent_id].records)
+    return any(r.get("type") in CONVERSATION_TYPES and in_period(r.get("timestamp"), since, until) for r in recs)
+
+
+def section_parts(sess, section, include_tools, since=None, until=None):
+    """作業区間の検索対象のうち、期間内の記録のものを (種類, 本文) の並びで返す（§7.1）。"""
+    def inside(timestamp):
+        return in_period(timestamp, since, until)
+
     parts = []
-    if section.start_kind == starts.HUMAN_PROMPT and section.start_text:
+    if section.start_kind == starts.HUMAN_PROMPT and section.start_text and inside(section.timestamp):
         parts.append(("prompt", section.start_text))
     for index in section.record_indexes:
         rec = sess.records[index]
+        if not inside(rec.get("timestamp")):
+            continue
         if rec.get("type") == "assistant":
             parts.extend(("response", t) for t in _texts(rec))
         elif rec.get("type") == "user" and rec.get("isCompactSummary"):
@@ -47,19 +72,20 @@ def section_parts(sess, section, include_tools):
             parts.append(("prompt", starts.command_line(starts.body_text((rec.get("message") or {}).get("content")))))
     for agent_id in section.subagent_ids:
         sub = sess.subagents[agent_id]
-        if sub.prompt_text:
+        if sub.prompt_text and inside(sub.records[sub.prompt_index].get("timestamp")):
             parts.append(("subagent", sub.prompt_text))
         for rec in sub.records:
-            if rec.get("type") == "assistant":
+            if rec.get("type") == "assistant" and inside(rec.get("timestamp")):
                 parts.extend(("subagent", t) for t in _texts(rec))
     if not include_tools:
         # 人が答えた内容は決定そのものなので、既定の検索対象にする（§7.1）
         parts.extend(("answer", call.result.get("text") or "") for call in section.tool_calls
-                     if call.name == ANSWER_TOOL and call.status == "ok")
+                     if call.name == ANSWER_TOOL and call.status == "ok" and inside(call.event_timestamp))
     else:
         for call in section.tool_calls:
-            parts.append(("tool", json.dumps(call.input, ensure_ascii=False)))
-            if call.result is not None:
+            if inside(call.timestamp):
+                parts.append(("tool", json.dumps(call.input, ensure_ascii=False)))
+            if call.result is not None and inside(call.result.get("timestamp")):
                 parts.append(("tool", call.result.get("text") or ""))
     return parts
 
@@ -79,8 +105,8 @@ def has_words(text, words, any_word):
     return any(w in text for w in words) if any_word else all(w in text for w in words)
 
 
-def match_section(sess, section, words, include_tools, any_word=False):
-    parts = section_parts(sess, section, include_tools)
+def match_section(sess, section, words, include_tools, any_word=False, since=None, until=None):
+    parts = section_parts(sess, section, include_tools, since, until)
     whole = "\n".join(text for _, text in parts).lower()
     if not has_words(whole, words, any_word):
         return None
@@ -92,16 +118,6 @@ def match_section(sess, section, words, include_tools, any_word=False):
             return {"section": section.number, "timestamp": local_iso(section.timestamp),
                     "source": source, "excerpt": found}
     return {"section": section.number, "timestamp": local_iso(section.timestamp), "source": None, "excerpt": None}
-
-
-def _overlaps(sess, since, until):
-    if sess.first_ts is None:
-        return False
-    if since is not None and sess.last_ts < since:
-        return False
-    if until is not None and sess.first_ts > until:
-        return False
-    return True
 
 
 def run(args, ctx):
@@ -135,14 +151,18 @@ def run(args, ctx):
         if needles and not records.files_may_contain(files.content_paths(), needles, lower=lower):
             continue
         sess = Session(files, ctx.skipped, key, cutoff)
-        if not _overlaps(sess, since, until):
+        if sess.first_ts is None:
+            continue
+        # 期間は記録ごとに判定する。期間をまたいでいても、期間内の記録が無いセッションは返さない
+        sections = [s for s in sess.sections if has_records_in_period(sess, s, since, until)]
+        if (since or until) and not sections:
             continue
         item = {"session_id": sess.session_id, "repo_log": key, "period": sess.period(),
                 "title": sess.title, "title_source": sess.title_source}
         if words:
             title_matched = bool(sess.title) and has_words(sess.title.lower(), words, any_word)
-            matched = [m for m in (match_section(sess, s, words, args.include_tools, any_word)
-                                   for s in sess.sections) if m]
+            matched = [m for m in (match_section(sess, s, words, args.include_tools, any_word, since, until)
+                                   for s in sections) if m]
             if not title_matched and not matched:
                 continue
             # 抜粋は量を絞るが、一致した番号はすべて返す（§4.2）
@@ -151,7 +171,11 @@ def run(args, ctx):
                          "matched_section_numbers": [m["section"] for m in matched]})
             total_sections += len(matched)
         else:
-            total_sections += len(sess.sections)
+            if since or until:
+                # 長いセッションでも時期の記録を特定できるように、期間内の作業区間の番号を返す
+                item.update({"matched_section_count": len(sections),
+                             "matched_section_numbers": [s.number for s in sections]})
+            total_sections += len(sections)
         if sess.notes:
             ctx.notes.extend("%s: %s" % (sess.session_id, n) for n in sess.notes)
         results.append((sess.last_ts, sess.session_id, item))
