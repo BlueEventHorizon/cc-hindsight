@@ -54,7 +54,7 @@ claude --plugin-dir <このリポジトリのルート>
 ## 使い方
 
 - `/cc-hindsight:recall <知りたいこと>` で呼び出します。「前にどうしたか」「このファイルの経緯」などを尋ねると、Claude が自動で呼び出すこともあります
-- 調査の量が多いときは、Claude が調査係 `cc-hindsight:log-investigator` に任せます
+- Claude は、検索で範囲を絞り、会話だけを読んでから、必要な箇所のツール記録を読みます。多くの記録をすべて読んで短い結論だけが要るときは、調査係 `cc-hindsight:log-investigator` に任せます
 - 機能は 5 つです: `search`（セッションを探す）・`overview`（セッションの全体）・`detail`（作業区間の中身）・`failures`（却下とエラー）・`file-history`（ファイルの経緯）。使い方は `skills/recall/SKILL.md` にあります
 
 会話ログには秘密情報が含まれえます。読んだ本文を commit・PR・文書へ写さないでください。

@@ -18,6 +18,22 @@ allowed-tools: Bash, Agent
 python3 "${CLAUDE_SKILL_DIR}/scripts/log_reader.py"
 ```
 
+## 読み方の順: 絞ってから深く読む
+
+会話ログは大きく、1 つの作業区間が数十万字になることもある。その大半はツールの記録である。最初から全体を読まず、次の順で範囲を狭める。
+
+1. 探す: `search --keyword` で、セッションと一致した作業区間を見つける。一致が多いセッションは、`search --session <識別子> --keyword …` で抜粋をすべて読み、読む作業区間を選ぶ
+2. 流れを見る（要るときだけ）: `overview --sections <A>-<B>` で、一致した番号の周りだけを見る。長いセッションの全体は読まない
+3. 会話を読む: `detail --talk-only`。人の発言・Claude の応答・質問への回答だけが返る。決定の経緯は、多くの場合これで足りる
+4. 中身を読む（要るときだけ）: `detail --keyword <語>` でツールの記録を含めて該当の項目だけを読む。`detail` の全体は、`--count-only` で項目の数を確かめてから読む（十数件なら小さく、100 件を超えると数十万字になりうる）
+
+| 探すもの | 読み方 |
+| -------- | ------ |
+| 決定の経緯・理由 | 1 → 2 → 3 |
+| 実装の中身（コマンド・差分・結果） | 1 → 3 → 4 |
+| 過去の失敗 | `failures` を `--since`・`--tool`・`--session` で絞って読む。前後は 3 |
+| ファイルの経緯 | `file-history` → 3。差分は 4 |
+
 ## 機能の選び方
 
 | 場面 | 順に使う機能 |
@@ -26,7 +42,7 @@ python3 "${CLAUDE_SKILL_DIR}/scripts/log_reader.py"
 | 失敗を繰り返さない（作業の前に過去の却下・エラーを確かめる） | `failures`（必要なら `detail`） |
 | ファイルの経緯を知る | `file-history` → `detail` |
 
-- `search`: キーワード・期間でセッションを探す。どのセッションのどの作業区間に一致したかと抜粋が返る。抜粋は 5 件までだが、一致した作業区間の番号は `matched_section_numbers` にすべて入る
+- `search`: キーワード・期間でセッションを探す。どのセッションのどの作業区間に一致したかと抜粋が返る。抜粋はセッションごとに 5 件までだが、一致した作業区間の番号は `matched_section_numbers` にすべて入る。`--session` を付けると、そのセッションの一致した作業区間が 1 件ずつ、抜粋付きですべて返る（`--keyword` が要る。`--all-repos` は併用できない）
 - `overview`: 1 つのセッションの全体を見る。作業区間ごとの起点・ツールの件数・変更したファイル・却下とエラーの件数・Subagent、計画ファイル、終わり方が返る。スラッシュコマンドで始まる作業区間は、`start.command` にコマンドの名前が入り、`start.head` が「/名前 引数」の形になる
 - `detail`: 1 つの作業区間の中身を読む。依頼・応答・ツールの入力と結果・差分が記録の順に返る。Claude の作業中に人が入力した発言は、`kind` が `queued_prompt` の項目になる
 - `failures`: ツール呼び出しの却下（理由つき）と実行エラー（文面つき）を新しい順に、直後の対処と合わせて返す
@@ -37,9 +53,9 @@ python3 "${CLAUDE_SKILL_DIR}/scripts/log_reader.py"
 ## 呼び出し方
 
 ```text
-LR search [--keyword <語>]... [--any-keyword] [--include-tools] [--all-repos] [--exclude-current] [--since <時点>] [--until <時点>]
+LR search [--keyword <語>]... [--any-keyword] [--include-tools] [--session <セッションの識別子>] [--all-repos] [--exclude-current] [--since <時点>] [--until <時点>]
 LR overview <セッションの識別子> [--sections <N>|<A>-<B>]
-LR detail <セッションの識別子> <作業区間の番号> [--neighbors] [--subagents] [--full]
+LR detail <セッションの識別子> <作業区間の番号> [--neighbors] [--subagents] [--talk-only] [--keyword <語>]... [--any-keyword] [--full]
 LR failures [--session <セッションの識別子>] [--kind denied|error|both] [--tool <ツール名>] [--all-repos] [--exclude-current] [--since <時点>] [--until <時点>]
 LR file-history <ファイル> [--include-reads] [--all-repos] [--exclude-current] [--since <時点>] [--until <時点>]
 ```
@@ -55,24 +71,17 @@ LR file-history <ファイル> [--include-reads] [--all-repos] [--exclude-curren
 - セッションの識別子は、先頭 8 文字以上でよい
 - `overview --sections 140-157` は、その番号の作業区間だけを返す（`session.section_count` は全体の数）。`search` の `matched_section_numbers` の周りだけを見るときに使う
 - `detail --neighbors` は前後の作業区間も、`--subagents` はその作業区間で起動した Subagent の記録も加える
+- `detail --talk-only` は会話の項目（起点・作業中の発言・応答・質問への回答）だけを返し、`--keyword` は語を含む項目だけを返す（項目に `excerpt` が付く。省略される長い値の中の一致も拾う）。どちらも `seq` は絞る前の番号のままである
 - `failures --session` は `--all-repos` と併用できない
 - `--exclude-current` は、今のセッションを除く。今の作業の会話が一致して、過去の記録が埋もれるときに付ける
 
 ## 量を先に得る
 
-内容を読む前に、同じ条件で `--count-only` を付けて呼び、`quantity`（`items` は件数、`sections` は作業区間の数）を得る。次の基準で、直接読むか調査係に任せるかを決める。
+内容を読む前に、同じ条件で `--count-only` を付けて呼び、`quantity`（`items` は件数、`sections` は作業区間の数）を得る。多ければ、条件（期間・キーワード・種類・ツール）を足して絞る。
 
 ## 直接読むか任せるか
 
-| 機能 | 直接読む | 調査係（Subagent）に任せる |
-| ---- | -------- | -------------------------- |
-| search、failures、file-history | `items` が 30 以下 | 30 を超え、条件（期間・キーワード・種類・ツール）で絞っても 30 を超え、全件を見る必要があるとき |
-| overview | `sections` が 60 以下（`--sections` で範囲を絞った後の数でよい） | 範囲を絞っても 60 を超え、目的が特定の作業区間を見つけることのとき |
-| detail | 読む作業区間が 3 つ以下 | 4 つ以上の作業区間の中身を読む必要があるとき |
-
-- 超えるときは、まず条件を絞る。絞れば直接読めるなら任せない
-- 根拠を確かめる `detail` は、任せた後でも直接読む
-- これらの値は初期値で、使いながら見直す
+基本は、自分で絞って直接読む。作業区間の数が多くても、`--talk-only` で読めば量は小さい。調査係（Subagent）に任せるのは、絞っても多くの記録をすべて読む必要があり、要るのが短い結論だけのとき（過去の失敗の全件の洗い出し等）に限る。調査係は依頼文しか知らず、根拠は自分で読み直すことになる。
 
 ## 調査の任せ方
 

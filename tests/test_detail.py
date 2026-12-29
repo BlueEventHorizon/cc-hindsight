@@ -94,6 +94,50 @@ class TestDetail(unittest.TestCase):
                          ("subagent_prompt", "Subagent への指示", "ag1"))
         self.assertEqual(items[position + 2]["kind"], "response")
 
+    def test_talk_only(self):
+        with TempDir() as d, ConfigDir(d) as cfg:
+            make_session(cfg)
+            _, _, data = run_cli("detail", SID[:8], "2", "--talk-only")
+            _, _, with_sub = run_cli("detail", SID[:8], "2", "--talk-only", "--subagents")
+        self.assertEqual([i["kind"] for i in data["items"]], ["start", "response"])
+        self.assertEqual(data["quantity"]["items"], 2)
+        self.assertEqual(data["omitted_fields"], 0)
+        self.assertEqual([i["kind"] for i in with_sub["items"]],
+                         ["start", "response", "subagent_prompt", "response"])
+
+    def test_talk_only_keeps_answers(self):
+        with TempDir() as d, ConfigDir(d) as cfg:
+            log = SyntheticLog(session_id=SID)
+            log.user("依頼", promptSource="typed")
+            t = log.tool_use("AskUserQuestion", {"questions": []})
+            log.tool_result(t, "案 A にする")
+            log.user("compact の要約", isCompactSummary=True)
+            cfg.add_session("p", log)
+            _, _, data = run_cli("detail", SID[:8], "1", "--talk-only")
+        self.assertEqual([i["kind"] for i in data["items"]], ["start", "tool"])
+        self.assertEqual(data["items"][1]["result"], "案 A にする")
+
+    def test_keyword(self):
+        with TempDir() as d, ConfigDir(d) as cfg:
+            ids = make_session(cfg)
+            log = SyntheticLog(session_id=SID)
+            log.user("依頼", promptSource="typed")
+            t = log.tool_use("Bash", {"command": "cat big"})
+            log.tool_result(t, "x" * 3000 + " Needle-Word")
+            cfg.add_session("p", log)
+            _, _, data = run_cli("detail", SID[:8], "1", "--keyword", "needle-word")
+            _, _, none = run_cli("detail", SID[:8], "1", "--keyword", "needle-word 依頼")
+            _, _, either = run_cli("detail", SID[:8], "1", "--keyword", "needle-word 依頼", "--any-keyword")
+            _, _, talk = run_cli("detail", SID[:8], "1", "--keyword", "needle-word", "--talk-only")
+        self.assertTrue(ids)
+        # 省略される範囲の語にも一致し、抜粋で箇所が分かる
+        self.assertEqual([i["kind"] for i in data["items"]], ["tool"])
+        self.assertIn("Needle-Word", data["items"][0]["excerpt"])
+        self.assertEqual(data["items"][0]["seq"], 1)
+        self.assertEqual(none["items"], [])
+        self.assertEqual([i["kind"] for i in either["items"]], ["start", "tool"])
+        self.assertEqual(talk["items"], [])
+
     def test_not_found(self):
         with TempDir() as d, ConfigDir(d) as cfg:
             make_session(cfg)
