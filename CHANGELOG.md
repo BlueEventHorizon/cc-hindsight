@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.3.1] - 2026-12-29
+
+### cc-hindsight
+
+- **docs**: `--keyword` に空白を含む指定は語に分かれることと、`-` で始まる語は `--keyword=--all` の形で指定することを、`recall` skill と調査係の説明に書いた。
+
+### marketplace
+
+- **chore**: cc-hindsight 0.3.1 のリリースに伴い marketplace バージョンをバンプ
+
 ## [0.3.0] - 2026-12-29
 
 ### cc-hindsight
