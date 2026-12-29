@@ -26,6 +26,7 @@ LR file-history <ファイル> [--include-reads] [--all-repos] [--exclude-curren
 ```
 
 - `--session` は `--all-repos` と併用できない（`search`・`failures`）。`--session` はすべてのリポジトリからそのセッションを探すので、`--all-repos` は要らない
+- `--keyword` は空白で語に分ける。引用符で囲んでも分かれる（`--keyword "--dirs ."` は 2 語になる）。`-` で始まる語は、`--keyword=--all` のように `=` でつなぐ（`search`・`detail`）
 - `search` は部分文字列の一致。見つからないときは、日本語・英語・言い換えを並べて `--any-keyword` で探す
 - `file-history` は `Read`・`Write`・`Edit` などのツールの記録だけを見る。Bash で行った変更は出ないので、0 件でも変更が無いとは限らない。`search --include-tools` でファイル名を探す
 - すべての機能に `--count-only`（量だけ）と `--cursor <続きの指定>` を付けられる
