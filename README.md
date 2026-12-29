@@ -66,6 +66,7 @@ claude --plugin-dir <このリポジトリのルート>
 skills/recall/   # 読み方案内（SKILL.md）と script（scripts/）
 agents/          # 調査係（log-investigator）
 tests/           # script のテスト（python3 -m unittest discover -s tests）
+evals/           # Skill の eval（claude plugin eval . --scaffold --allow-tools Bash Skill --ablation none）
 specs/           # 要件定義書・設計書・用語集、ログ形式仕様
 rules/           # このプロジェクト固有の決まり
 ```
