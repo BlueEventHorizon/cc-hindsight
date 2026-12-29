@@ -120,5 +120,7 @@ def run(args, ctx):
     return {"status": "ok", "conditions": conditions, "frame": {"session": info}, "items": items,
             "item_ids": [s.number for s in chosen],
             "quantity": {"items": len(items), "sections": len(items)},
-            "first_page_only": [("session", "plan", "content")]}
+            "first_page_only": [("session", "plan", "content")],
+            # 量だけの結果には、内容を持つ session を含めない（DES-107 §8.2）
+            "count_only_drop": ["session"]}
 

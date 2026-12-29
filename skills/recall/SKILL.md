@@ -77,7 +77,7 @@ LR file-history <ファイル> [--include-reads] [--all-repos] [--exclude-curren
 
 ## 量を先に得る
 
-内容を読む前に、同じ条件で `--count-only` を付けて呼び、`quantity`（`items` は件数、`sections` は作業区間の数）を得る。多ければ、条件（期間・キーワード・種類・ツール）を足して絞る。
+内容を読む前に、同じ条件で `--count-only` を付けて呼び、`quantity`（`items` は件数、`sections` は作業区間の数）を得る。多ければ、条件（期間・キーワード・種類・ツール）を足して絞る。`detail --keyword` もよく出る語ではツールの記録がまとめて返るので、先に件数を確かめ、多ければ `--talk-only` を併用するか語を足す。
 
 ## 直接読むか任せるか
 

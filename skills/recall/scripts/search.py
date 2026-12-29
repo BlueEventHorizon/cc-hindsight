@@ -147,7 +147,8 @@ def run_session(args, ctx, words, any_word, since, until, t):
             "title_matched": bool(sess.title) and has_words(sess.title.lower(), words, any_word)}
     return {"status": "ok", "conditions": conditions, "frame": {"session": info}, "items": items,
             "item_ids": [i["section"] for i in items],
-            "quantity": {"items": len(items), "sections": len(items)}, "t": t}
+            "quantity": {"items": len(items), "sections": len(items)}, "t": t,
+            "count_only_drop": ["session"]}
 
 
 def run(args, ctx):

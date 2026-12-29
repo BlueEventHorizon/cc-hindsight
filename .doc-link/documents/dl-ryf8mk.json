@@ -1,6 +1,6 @@
 {
   "doc_link_id": "dl-ryf8mk",
-  "indexed_hash": "0ac641733102dcb1508e6fedbbc0e8d15c4f9bea9b4778997c70e41f1a3d4fe2",
+  "indexed_hash": "fc7a5e4fc5c33e31624a5958aa14d2f05e02c15952501d309d1c9896685d320a",
   "last_check": {
     "result": "success"
   },
@@ -368,12 +368,6 @@
       "section_id": "dl-8hc5bm"
     },
     {
-      "content_hash": "2debfd286461c5217a943986c5533718d55ffe0649899cbb7744e33494f65cea",
-      "heading": "DES-107 log-reader 詳細設計",
-      "position": 0,
-      "section_id": "dl-0cspkd"
-    },
-    {
       "content_hash": "354b283eea2f786c47a91a00ea344ace37ff850e103b2f7ebe23a7054a624c20",
       "heading": "3.2 探す",
       "position": 7,
@@ -506,12 +500,6 @@
       "section_id": "dl-9avg39"
     },
     {
-      "content_hash": "abd4c2774a5d87130c8f7357f361ec860a1118d8b6dfd4bdf516456fcbbc18b2",
-      "heading": "8.2 量の見積り",
-      "position": 40,
-      "section_id": "dl-a3v687"
-    },
-    {
       "content_hash": "ac00534287f158705ca3ad153f9c67b6f0d27e9d26ca4c7ecc629fa41ec36655",
       "heading": "6.4 Subagent ログの帰属",
       "position": 30,
@@ -524,7 +512,7 @@
       "section_id": "dl-6kv835"
     },
     {
-      "content_hash": "b5ff800c823d123b3fe532714acbe624eade18fc805e286b3df33df151066f2b",
+      "content_hash": "ba3ddd111d542e75dc4ab1b338b52d083705f76e6d89bae8b3b34620d968c345",
       "heading": "8. 量と続き",
       "position": 38,
       "section_id": "dl-ptwqd0"
@@ -554,6 +542,12 @@
       "section_id": "dl-t9m936"
     },
     {
+      "content_hash": "dc50fa5f7e628fff490c9a19135c2f29ed8d1e4d1488b3a50e4333872f3a0e82",
+      "heading": "DES-107 log-reader 詳細設計",
+      "position": 0,
+      "section_id": "dl-0cspkd"
+    },
+    {
       "content_hash": "e5744c447624bd1eb88c348f7a14eb90945c17ff6c134af8be38de94708f7537",
       "heading": "6. セッションの組み立て",
       "position": 26,
@@ -570,6 +564,12 @@
       "heading": "6.2 起点区切りの作業区間と識別子",
       "position": 28,
       "section_id": "dl-e97mrs"
+    },
+    {
+      "content_hash": "eca27aaff74558a93b35c41c15a7c5454ea7a9d0db7846e9eb45cb30499539e9",
+      "heading": "8.2 量の見積り",
+      "position": 40,
+      "section_id": "dl-a3v687"
     },
     {
       "content_hash": "efbb82274b345c864e47353086aedfd24b6a80309af4a9f41787c89af7782234",

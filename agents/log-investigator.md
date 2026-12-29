@@ -25,6 +25,7 @@ LR failures [--session <セッションの識別子>] [--kind denied|error|both]
 LR file-history <ファイル> [--include-reads] [--all-repos] [--exclude-current] [--since <時点>] [--until <時点>]
 ```
 
+- `--session` は `--all-repos` と併用できない（`search`・`failures`）。`--session` はすべてのリポジトリからそのセッションを探すので、`--all-repos` は要らない
 - `search` は部分文字列の一致。見つからないときは、日本語・英語・言い換えを並べて `--any-keyword` で探す
 - `file-history` は `Read`・`Write`・`Edit` などのツールの記録だけを見る。Bash で行った変更は出ないので、0 件でも変更が無いとは限らない。`search --include-tools` でファイル名を探す
 - すべての機能に `--count-only`（量だけ）と `--cursor <続きの指定>` を付けられる
