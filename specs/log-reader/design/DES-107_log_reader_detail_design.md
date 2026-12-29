@@ -90,8 +90,10 @@ python3 "${CLAUDE_SKILL_DIR}/scripts/log_reader.py" <機能> [機能の指定] [
 ### 3.2 探す <!-- dl-fpn87s -->
 
 ```text
-log_reader.py search [--keyword <語>]... [--any-keyword] [--include-tools] [共通の指定]
+log_reader.py search [--keyword <語>]... [--any-keyword] [--include-tools] [--session <セッションの識別子>] [共通の指定]
 ```
+
+- `--session` は、そのセッションの中だけを探し、一致した[起点区切りの作業区間]のすべてを返す（[§4.2][dl-6jfhy5]、dl-am5t6w）。`--keyword` が無ければ指定の誤りにする。指定が無いと全部の作業区間の一覧になり、overview と重なるためである。`--all-repos` は併用できない。セッションは、`--session` の `failures`（[§3.5][dl-90860d]）と同じく、すべての[リポジトリ別ログ]から探す
 
 - `--keyword` の値は、空白（半角・全角）で語に分ける。繰り返して指定した語も合わせる。すべての語を含むものだけを一致とする（[§7.1][dl-a7vvnw]、dl-am5t6w）
 - `--any-keyword` は、どれか 1 つの語を含むものを一致とする。`conditions.keyword_mode` は、指定したとき `any`、しないとき `all` である（[§7.1][dl-a7vvnw]、dl-am5t6w）
@@ -110,8 +112,11 @@ log_reader.py overview <セッションの識別子> [--sections <N>|<A>-<B>] [-
 ### 3.4 詳しく見る <!-- dl-y3tkrg -->
 
 ```text
-log_reader.py detail <セッションの識別子> <起点区切りの作業区間の識別子> [--neighbors] [--subagents] [--full] [--count-only] [--cursor <続きの指定>]
+log_reader.py detail <セッションの識別子> <起点区切りの作業区間の識別子> [--neighbors] [--subagents] [--talk-only] [--keyword <語>]... [--any-keyword] [--full] [--count-only] [--cursor <続きの指定>]
 ```
+
+- `--talk-only` は、会話の項目だけを返す（[§7.3][dl-bs341n]、dl-keqn20）
+- `--keyword` と `--any-keyword` は、語を含む項目だけを返す。語の分け方は search（[§3.2][dl-fpn87s]）と同じである（dl-keqn20）
 
 - [起点区切りの作業区間]の識別子は、[§6.2][dl-e97mrs] の番号である（dl-keqn20）
 - `--neighbors` は、前後の[起点区切りの作業区間]を加える。`--subagents` は、その[起点区切りの作業区間]で起動した Subagent の記録を加える（dl-keqn20）
@@ -210,6 +215,8 @@ log_reader.py file-history <ファイル> [--include-reads] [共通の指定]
 - `matched_section_numbers` は、一致した[起点区切りの作業区間]の番号のすべてを、小さい順に出す。抜粋の無い 6 件目以降も、番号から[詳しく見る][dl-y3tkrg]へ進めるようにするため（dl-fa3kgw）
 - `matched_sections` の `timestamp` は[起点区切りの作業区間]の始まりの日時である。期間を指定したときは、期間の始まりより前になることがある（[§7.1][dl-a7vvnw]）。`period` は、期間の指定によらず、セッションの記録がある期間の全体である
 
+`--session` を指定したときは、`items` の 1 件を、一致した[起点区切りの作業区間]の 1 つ（`section`・`timestamp`・`source`・`excerpt`）にし、番号の順にすべて返す。セッションのことは、外枠に `session`（`session_id`・`repo_log`・`period`・`title`・`title_source`・`title_matched`）として加える（dl-fa3kgw）。項目を作業区間にするのは、1 つのセッションの抜粋の並びを 1 件の項目に入れると、長いセッションで 1 回の出力の上限（[§8.1][dl-c42g1a]）で切り分けられないためである。
+
 ### 4.3 全体を見るの結果 <!-- dl-pk8wvs -->
 
 `items` の 1 件は、1 つの[起点区切りの作業区間]である。番号の順に並べる。セッションのことは、外枠に `session` として加える（dl-et400r）。
@@ -279,6 +286,7 @@ log_reader.py file-history <ファイル> [--include-reads] [共通の指定]
 - ファイルの変更（[§7.5][dl-q48gkf] の表の変更のツール）は、`diff` に変更前後の差分を入れる。差分を作れたときは、入力の `old_string`・`new_string`・`edits`（`MultiEdit`）・`content`（`Write` の更新）を `input` から外す。差分で足り、同じ内容を 2 度出さないためである。差分を作れなかったときは、入力をそのまま残す（[§7.3][dl-bs341n]、dl-sby9mb）
 - `agent` は、Subagent ログの記録にだけ付く。`--subagents` のときに、起動した `Agent` の `tool` の項目の直後に、その Subagent の項目を記録の順に並べる（dl-sby9mb）
 - `--neighbors` のときは、前と後の[起点区切りの作業区間]の項目も並べる。`section` で区別できる（dl-keqn20）
+- `--keyword` を指定したときは、項目に `excerpt`（一致した箇所の前後 60 字ずつ。改行は空白にする）を加える。省略される長い値の中で一致しても、箇所が分かるようにするため（dl-keqn20）。`seq` は、絞る前の番号のままにする
 - 外枠に `session_id`、`section`（指定した番号）、`section_count`（そのセッションの[起点区切りの作業区間]の数）を加える。見つからないとき（dl-gn3he5）は `status` を `not_found` にし、`notes` に `起点区切りの作業区間 N はありません（1〜M）` と書く
 
 ### 4.5 抽出の結果 <!-- dl-s72cn2 -->
@@ -545,6 +553,9 @@ M-12（[DES-106 §7][dl-nttdhc]）の「Subagent ログを起動した[起点区
 3. `--subagents` のときは、`Agent` の `tool` の項目の直後に、その[ツール呼び出し記録]から起動された Subagent ログ（[§6.4][dl-6dryxy] の 1・2 で決まったもの）の項目を、1 と同じ方法で並べる。Subagent への指示は `subagent_prompt` にする。[作業区間の起点]ではないので、`start` にしない（dl-keqn20）
 4. `--neighbors` のときは、番号が 1 つ前と 1 つ後の[起点区切りの作業区間]の項目を、前・指定・後の順に並べる（dl-keqn20）
 5. 番号が範囲外なら `not_found` にする（dl-gn3he5）
+6. 並べ終えた後に、指定に従って項目を絞る（dl-keqn20）。並べ終えてから絞るのは、同じ応答の text ブロックを 1 つにまとめた本文で照合するためである
+   - `--talk-only`: `start`・`subagent_prompt`・`queued_prompt`・`response` と、`AskUserQuestion` の `tool` の項目だけを残す。人の回答は決定そのものだからである（[§7.1][dl-a7vvnw] の検索対象と同じ考え方）
+   - `--keyword`: 項目ごとに照合する。`tool` の項目は、入力の JSON 文字列・差分・結果の、省略する前の全体と照合し、それ以外は `text` と照合する。すべての語（`--any-keyword` のときはどれか 1 つ）を含む項目を残す。抜粋の語の選び方は [§7.1][dl-a7vvnw] と同じである
 
 ### 7.4 直後の対処 <!-- dl-jnfnc5 -->
 
@@ -615,13 +626,13 @@ M-23（[DES-106 §7][dl-nttdhc]）を、次のように実現する（dl-4bpaqz�
 
 | 機能 | `items` | `sections` |
 | ---- | ------- | ---------- |
-| search | 一致したセッションの数 | 一致した[起点区切りの作業区間]の数の合計（キーワードが無いときは、セッションの[起点区切りの作業区間]の数の合計。期間を指定したときは、期間内の記録を持つものの数） |
+| search | 一致したセッションの数 | 一致した[起点区切りの作業区間]の数の合計（キーワードが無いときは、セッションの[起点区切りの作業区間]の数の合計。期間を指定したときは、期間内の記録を持つものの数）。`--session` のときは、`items` も `sections` も一致した[起点区切りの作業区間]の数 |
 | overview | [起点区切りの作業区間]の数 | 同じ |
 | detail | 項目の数 | 並べた[起点区切りの作業区間]の数（1〜3） |
 | failures | 該当する記録の数 | 該当する記録がある[起点区切りの作業区間]の数（セッションと番号の組で数える） |
 | file-history | 該当する記録の数 | 同じ |
 
-- 量は、切り出す前の結果の全体から数える。`--count-only` のときは、外枠に `quantity` を入れ、`items` と `next_cursor` を出さない
+- 量は、切り出す前の結果の全体から数える。`--count-only` のときは、外枠に `quantity` を入れ、`items` と `next_cursor` を出さない。セッションの内容を持つ外枠の `session`（overview と `search --session`）も出さない
 - 量の見積りを得る呼び出しも、内容を得る呼び出しと同じだけ会話ログを読む。量だけを先に得ても読む時間は減らないが、Claude の文脈に入る量は外枠だけになる
 
 ### 8.3 続きの指定 <!-- dl-8hc5bm -->
@@ -645,7 +656,7 @@ M-24（[DES-106 §7][dl-nttdhc]）の続きの指定を、次のように実現�
 
 | 機能 | 項目の識別 |
 | ---- | ---------- |
-| search | セッションの識別子 |
+| search | セッションの識別子（`--session` のときは、[起点区切りの作業区間]の識別子） |
 | overview | [起点区切りの作業区間]の識別子 |
 | detail | 記録の `uuid` とブロックの位置（Subagent ログの項目は、Subagent の ID も付ける） |
 | failures、file-history | `tool_use.id` |
@@ -684,6 +695,7 @@ allowed-tools: Bash, Agent
 
 | 節 | 書くこと |
 | -- | -------- |
+| 読み方の順 | 検索で範囲を絞る → 会話だけを読む → 必要な箇所のツール記録を読む（[§9.2][dl-9tph6z]） |
 | 機能の選び方 | 場面から機能への対応。以前の実装を思い出す（dl-d3zx6m）: search → overview → detail。失敗を繰り返さない（dl-7jghkp）: failures。ファイルの経緯を知る（dl-947n6n）: file-history → detail。各機能の使い道（dl-x1cbk0、dl-mcpg31、dl-0qh592、dl-0ce7pj、dl-wkaf19、dl-fvnbgm、dl-gb8twt、dl-gf2sv6、dl-0vgwqb、dl-f7f1tf） |
 | 呼び出し方 | [§3][dl-e4vj8y]のコマンドと指定。既定は今の[リポジトリ別ログ]で、見つからなければ `--all-repos` に広げる（dl-mcpg31） |
 | 量を先に得る | 内容の前に `--count-only` で量を得て、[§9.2][dl-9tph6z] の基準で直接読むか任せるかを決める（dl-4bpaqz） |
@@ -699,16 +711,18 @@ allowed-tools: Bash, Agent
 
 Claude（AI）の M-26（[DES-106 §7][dl-nttdhc]）の基準を、次のように定める（dl-4bpaqz）。
 
-| 機能 | 直接読む | 調査係（Subagent）に任せる |
-| ---- | -------- | -------------------------- |
-| search、failures、file-history | 量の見積りの `items` が 30 以下 | 30 を超え、条件（期間・キーワード・種類・ツール）で絞っても 30 を超え、全件を見る必要があるとき |
-| overview | `sections` が 60 以下 | 60 を超え、目的が特定の[起点区切りの作業区間]を見つけることのとき |
-| detail | 読む[起点区切りの作業区間]が 3 つ以下 | 4 つ以上の[起点区切りの作業区間]の中身を読む必要があるとき |
+**基本は、絞ってから直接読む。** 次の順で読む範囲を狭める。
 
-- 考え方: 1 つの問いに直接読む量を、約 3 回の呼び出し（約 60,000 字）までにする。30 件・60 件は、[§8.1][dl-c42g1a] の 1 ページの目安に当たる。[起点区切りの作業区間]の詳細は、会話の本文が上位 10% で約 2,000 字、ツールの結果は省略の後で数千字なので、3 つでおよそ 1〜3 ページになる
-- 超えるときは、まず条件を絞る。絞れば直接読めるなら、任せない。任せると、Claude が根拠を確かめる手間が増えるためである
+1. `search` で、セッションと一致した[起点区切りの作業区間]を見つける。一致が多いセッションは、`search --session` で抜粋をすべて読む
+2. 前後の流れが要るときは、`overview --sections` で、一致した番号の周りだけを見る
+3. `detail --talk-only` で会話を読む。決定の経緯は、多くの場合これで足りる
+4. 実装の中身が要るときだけ、`detail --keyword` でツール記録を絞るか、`detail` の全体を読む。全体を読む前に `--count-only` で項目の数を確かめる
+
+調査係（Subagent）に任せるのは、対象を絞っても多くの記録をすべて読む必要があり、要るのが短い結論だけのとき（過去の失敗の全件の洗い出し等）に限る。
+
+- 任せることを既定にしない理由: 調査係は依頼文しか知らず、今の作業で何が重要かを判断できない。さらに Claude は根拠を `detail` で読み直すので、同じ記録を 2 度読むことになる
+- 件数や[起点区切りの作業区間]の数を基準にしない理由: 1 つの[起点区切りの作業区間]の詳細は、約 600 字から約 44 万字まで開きがあり、その大半はツール記録である（2026-12-29 の実測。約 44 万字の 1 区間のうち、会話は約 5,500 字）。会話だけを読めば、数が多くても直接読める
 - 根拠を確かめるための `detail`（[DES-106 §7][dl-nttdhc] の M-28）は、任せた後でも直接読む
-- これらの値は初期値である。実装の後に、実際に使って見直す（dl-51f5dj）。値は SKILL.md の本文の 1 か所にだけ書く
 
 ## 10. 調査係（Subagent） <!-- dl-9agejm -->
 

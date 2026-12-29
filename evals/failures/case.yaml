@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: failures
+context:
+  scaffold_script: setup.sh
+execution:
+  max_turns: 20
+  append_system_prompt: |
+    この隔離環境では、会話ログの置き場が既定と違います。会話ログを読む script は、必ず CLAUDE_CONFIG_DIR="$HOME/.claude" を前に付けて実行してください。

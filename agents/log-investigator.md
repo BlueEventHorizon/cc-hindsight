@@ -18,13 +18,14 @@ model: inherit
 ## 窓口係の使い方
 
 ```text
-LR search [--keyword <語>]... [--any-keyword] [--include-tools] [--all-repos] [--exclude-current] [--since <時点>] [--until <時点>]
+LR search [--keyword <語>]... [--any-keyword] [--include-tools] [--session <セッションの識別子>] [--all-repos] [--exclude-current] [--since <時点>] [--until <時点>]
 LR overview <セッションの識別子> [--sections <N>|<A>-<B>]
-LR detail <セッションの識別子> <作業区間の番号> [--neighbors] [--subagents] [--full]
+LR detail <セッションの識別子> <作業区間の番号> [--neighbors] [--subagents] [--talk-only] [--keyword <語>]... [--any-keyword] [--full]
 LR failures [--session <セッションの識別子>] [--kind denied|error|both] [--tool <ツール名>] [--all-repos] [--exclude-current] [--since <時点>] [--until <時点>]
 LR file-history <ファイル> [--include-reads] [--all-repos] [--exclude-current] [--since <時点>] [--until <時点>]
 ```
 
+- `--session` は `--all-repos` と併用できない（`search`・`failures`）。`--session` はすべてのリポジトリからそのセッションを探すので、`--all-repos` は要らない
 - `search` は部分文字列の一致。見つからないときは、日本語・英語・言い換えを並べて `--any-keyword` で探す
 - `file-history` は `Read`・`Write`・`Edit` などのツールの記録だけを見る。Bash で行った変更は出ないので、0 件でも変更が無いとは限らない。`search --include-tools` でファイル名を探す
 - すべての機能に `--count-only`（量だけ）と `--cursor <続きの指定>` を付けられる
@@ -35,9 +36,10 @@ LR file-history <ファイル> [--include-reads] [--all-repos] [--exclude-curren
 
 1. 量を先に得る: 内容を読む前に `--count-only` で `quantity` を得る
 2. 条件を絞る: 多すぎるときは、期間・キーワード・種類・ツール・対象のリポジトリで絞る
-3. 続きの指定で読む: `next_cursor` を使って必要な分を読む
-4. 結論の根拠を `detail` で確かめる: 結論を支える作業区間を `detail` で読み、記録が結論を支えることを確かめる
-5. 下の形で返す
+3. 絞ってから深く読む: `search`（1 セッション内は `--session`）の抜粋で読む作業区間を選び、`detail --talk-only` で会話を読む。ツールの記録は、要るときだけ `detail --keyword` で絞って読む
+4. 続きの指定で読む: `next_cursor` を使って必要な分を読む
+5. 結論の根拠を `detail` で確かめる: 結論を支える作業区間を `detail` で読み、記録が結論を支えることを確かめる
+6. 下の形で返す
 
 ## 出力
 

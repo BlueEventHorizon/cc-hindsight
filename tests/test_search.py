@@ -7,7 +7,7 @@ import os
 import unittest
 
 import logfixture  # noqa: F401
-from logfixture import SyntheticLog, TempDir, ConfigDir, run_cli
+from logfixture import SyntheticLog, TempDir, ConfigDir, run_cli, follow_pages
 
 
 class InRepo:
@@ -79,6 +79,29 @@ class TestSearch(unittest.TestCase):
         self.assertEqual(found["aaaaaaaa-1"]["matched_sections"][0]["source"], "prompt")
         self.assertIn("Doc-Link", found["aaaaaaaa-1"]["matched_sections"][0]["excerpt"])
         self.assertEqual(data["conditions"]["repo_log"], self.repo)
+
+    def test_session_returns_every_matched_section(self):
+        log = session(self.repo, "aaaaaaaa-1", "2026-12-01T10:00:00.000Z", "needle の依頼")
+        for n in range(200):
+            log.user("needle その %d " % n + "あ" * 200, promptSource="typed")
+        log.user("別の話", promptSource="typed")
+        self.cfg.add_session("p", log)
+        with InRepo(self.repo):
+            pages = follow_pages("search", "--keyword", "needle", "--session", "aaaaaaaa")
+        first = pages[0][1]
+        self.assertEqual(first["quantity"], {"items": 201, "sections": 201})
+        self.assertEqual(first["session"]["session_id"], "aaaaaaaa-1")
+        self.assertGreater(len(pages), 1)
+        self.assertTrue(all(len(text) <= 20000 for text, _ in pages))
+        self.assertEqual([i["section"] for _, p in pages for i in p["items"]], list(range(1, 202)))
+        self.assertIn("needle", first["items"][0]["excerpt"])
+
+    def test_session_errors(self):
+        self.cfg.add_session("p", session(self.repo, "aaaaaaaa-1", "2026-12-01T10:00:00.000Z", "依頼"))
+        self.assertEqual(self.search("--session", "aaaaaaaa")[0], 2)
+        self.assertEqual(self.search("--session", "aaaaaaaa", "--keyword", "x", "--all-repos")[0], 2)
+        code, _, data = self.search("--session", "ffffffff", "--keyword", "x")
+        self.assertEqual((code, data["status"]), (0, "not_found"))
 
     def test_include_tools(self):
         log = session(self.repo, "aaaaaaaa-1", "2026-12-01T10:00:00.000Z", "依頼")

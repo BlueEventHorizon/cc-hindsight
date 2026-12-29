@@ -12,6 +12,7 @@ import json
 import locations
 import records
 import starts
+from locations import UsageError
 from session import CONVERSATION_TYPES, Session, blocks, local_iso, parse_ts
 
 MATCHED_SECTIONS = 5
@@ -120,6 +121,36 @@ def match_section(sess, section, words, include_tools, any_word=False, since=Non
     return {"section": section.number, "timestamp": local_iso(section.timestamp), "source": None, "excerpt": None}
 
 
+def run_session(args, ctx, words, any_word, since, until, t):
+    """1 つのセッションの中を探し、一致した作業区間を 1 件ずつ、番号の順にすべて返す。"""
+    import log_reader
+    conditions = {"session_id": args.session, "repo_log": None, "excluded_session": None,
+                  "since": local_iso(since), "until": local_iso(until),
+                  "keywords": words, "keyword_mode": "any" if any_word else "all",
+                  "include_tools": bool(args.include_tools)}
+    empty = {"status": "not_found", "conditions": conditions, "items": [], "item_ids": [],
+             "quantity": {"items": 0, "sections": 0}, "t": t}
+    files = locations.find_session(args.session)
+    if files is None:
+        return dict(empty, notes=["セッション %s はありません" % args.session])
+    key, _is_git, _cwd = locations.repo_of_dir(files.project_dir, ctx.skipped, ctx.git)
+    conditions["repo_log"] = key
+    conditions["excluded_session"] = log_reader.excluded_session(args, ctx)
+    sess = Session(files, ctx.skipped, key, parse_ts(t))
+    if sess.first_ts is None or sess.session_id == conditions["excluded_session"]:
+        return dict(empty, status="ok")
+    ctx.notes.extend("%s: %s" % (sess.session_id, n) for n in sess.notes)
+    items = [m for m in (match_section(sess, s, words, args.include_tools, any_word, since, until)
+                         for s in sess.sections if has_records_in_period(sess, s, since, until)) if m]
+    info = {"session_id": sess.session_id, "repo_log": key, "period": sess.period(),
+            "title": sess.title, "title_source": sess.title_source,
+            "title_matched": bool(sess.title) and has_words(sess.title.lower(), words, any_word)}
+    return {"status": "ok", "conditions": conditions, "frame": {"session": info}, "items": items,
+            "item_ids": [i["section"] for i in items],
+            "quantity": {"items": len(items), "sections": len(items)}, "t": t,
+            "count_only_drop": ["session"]}
+
+
 def run(args, ctx):
     import log_reader
     since, until = log_reader.period_of(args, ctx)
@@ -128,6 +159,12 @@ def run(args, ctx):
     cutoff = parse_ts(t)
     words = split_keywords(args.keyword)
     any_word = bool(getattr(args, "any_keyword", False))
+    if args.session:
+        if args.all_repos:
+            raise UsageError("bad_arguments", "--session と --all-repos は同時に指定できません")
+        if not words:
+            raise UsageError("bad_arguments", "--session には --keyword の指定が要ります（全体を見るには overview を使います）")
+        return run_session(args, ctx, words, any_word, since, until, t)
     found, label = locations.sessions_in_scope(args.all_repos, ctx.skipped, ctx.git,
                                                since.timestamp() if since else None)
     excluded = log_reader.excluded_session(args, ctx)

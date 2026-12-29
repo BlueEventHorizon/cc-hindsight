@@ -7,15 +7,19 @@ Created by k2moons
 
 import copy
 import difflib
+import json
 
 import paging
 import records
 import starts
 from overview import find_and_build
+from search import ANSWER_TOOL, excerpt, has_words, split_keywords
 from session import CHANGE_TOOLS, AGENT_TOOLS, blocks
 
 # 差分を作れたときに入力から外す項目（同じ内容を 2 度出さない）
 DIFF_INPUT_KEYS = ("old_string", "new_string", "edits", "content")
+# 会話だけの指定で返す項目の種類（このほかに、質問への回答の記録を返す）
+TALK_KINDS = ("start", "subagent_prompt", "queued_prompt", "response")
 
 
 def patch_to_diff(patch):
@@ -97,6 +101,8 @@ class _Builder:
         self.full = bool(args.full)
         self.with_subagents = bool(args.subagents)
         self.items, self.ids, self.omitted = [], [], []
+        # ツール呼び出し記録の、省略する前の本文。キーワードの照合に使う
+        self.raw = {}
         self.calls = {}
         for call in sess.all_tool_calls():
             self.calls[(call.agent_id, call.use_uuid, call.block_index)] = call
@@ -156,7 +162,10 @@ class _Builder:
                         if call is None:
                             continue
                         item, omitted = tool_item(call, self.full)
-                        self.add(section, item, "%s:%s:%d" % (prefix, uuid, block_index), omitted, agent=agent)
+                        item_id = "%s:%s:%d" % (prefix, uuid, block_index)
+                        self.raw[item_id] = "\n".join((json.dumps(call.input, ensure_ascii=False), make_diff(call) or "",
+                                                       (call.result or {}).get("text") or ""))
+                        self.add(section, item, item_id, omitted, agent=agent)
                         if self.with_subagents and call.name in AGENT_TOOLS:
                             for sub in self.launched.get(call.id, []):
                                 self.records(section, sub.records, range(len(sub.records)), sub)
@@ -165,10 +174,34 @@ class _Builder:
         self.seq = 0
         self.records(section, self.sess.records, section.record_indexes)
 
+    def narrow(self, talk_only, words, any_word):
+        """会話だけ・キーワードの指定で項目を絞る。seq は絞る前の番号のまま残す。
+
+        同じ応答の text ブロックをまとめ終えてから照合するので、項目を並べた後に呼ぶ。
+        """
+        kept = []
+        for item, item_id, omitted in zip(self.items, self.ids, self.omitted):
+            if talk_only and item["kind"] not in TALK_KINDS and item.get("name") != ANSWER_TOOL:
+                continue
+            if words:
+                text = self.raw[item_id] if item["kind"] == "tool" else item.get("text") or ""
+                lowered = text.lower()
+                if not has_words(lowered, words, any_word):
+                    continue
+                word = next(w for w in words if w in lowered)
+                item["excerpt"] = excerpt(text, word)
+            kept.append((item, item_id, omitted))
+        self.items = [k[0] for k in kept]
+        self.ids = [k[1] for k in kept]
+        self.omitted = [k[2] for k in kept]
+
 
 def run(args, ctx):
+    words = split_keywords(args.keyword)
+    any_word = bool(args.any_keyword)
     conditions = {"session_id": args.session_id, "section": args.section, "neighbors": bool(args.neighbors),
-                  "subagents": bool(args.subagents), "full": bool(args.full)}
+                  "subagents": bool(args.subagents), "full": bool(args.full), "talk_only": bool(args.talk_only),
+                  "keywords": words, "keyword_mode": "any" if any_word else "all"}
     sess = find_and_build(args.session_id, ctx)
     empty = {"status": "not_found", "conditions": conditions, "items": [], "item_ids": [],
              "quantity": {"items": 0, "sections": 0}}
@@ -187,6 +220,7 @@ def run(args, ctx):
     builder = _Builder(sess, args)
     for number in numbers:
         builder.section(sess.section(number))
+    builder.narrow(args.talk_only, words, any_word)
     return {"status": "ok", "conditions": conditions, "frame": frame, "items": builder.items,
             "item_ids": builder.ids, "omitted_counts": builder.omitted,
             "quantity": {"items": len(builder.items), "sections": len(numbers)}}

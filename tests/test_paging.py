@@ -129,6 +129,13 @@ class TestCommonOptions(unittest.TestCase):
             self.assertEqual(data["quantity"], {"items": 300, "sections": 300})
             self.assertNotIn("items", data)
             self.assertNotIn("next_cursor", data)
+            # 量だけの結果は、セッションの内容（タイトル・計画ファイル・終わり方）を持たない
+            self.assertNotIn("session", data)
+            self.assertNotIn("依頼", text)
+            self.assertNotIn("応答", text)
+            _, searched_text, searched = run_cli("search", "--session", "11111111", "--keyword", "依頼", "--count-only")
+            self.assertEqual(searched["quantity"]["items"], 300)
+            self.assertNotIn("session", searched)
             pages = follow_pages("overview", "11111111")
         self.assertGreater(len(pages), 1)
         self.assertTrue(all(len(t) <= 20000 for t, _ in pages))
