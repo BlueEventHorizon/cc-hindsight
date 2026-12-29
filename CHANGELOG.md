@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.3.0] - 2026-12-29
+
+### cc-hindsight
+
+- **feat**: `detail` に `--talk-only`（人の発言・応答・質問への回答だけ）と `--keyword`（語を含む項目だけ）を追加した。
+- **feat**: `search` に `--session` を追加し、1 つのセッションで一致した作業区間を、抜粋付きですべて読めるようにした。
+- **docs**: `recall` skill の読み方を「探す → 会話を読む → 必要な箇所のツール記録を読む」にし、作業区間の数で調査係に任せる基準をやめた。
+- **fix**: `--count-only` が、`overview` でセッションのタイトル・計画ファイル・終わり方を返していたのを直した。
+- **test**: `recall` skill の eval（`evals/`）を追加した。
+
+### marketplace
+
+- **chore**: cc-hindsight 0.3.0 のリリースに伴い marketplace バージョンをバンプ
+
 ## [0.2.4] - 2026-12-27
 
 ### cc-hindsight
